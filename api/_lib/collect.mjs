@@ -152,20 +152,37 @@ function priceBands(prices) {
 }
 
 /**
+ * Read a store's catalogue without summarising it: { host, found } where found holds the
+ * platform, name, currency and every product as { title, handle, url, type, price, compareAt,
+ * discount, available, createdAt }. Unsupported stores return { host, unsupported: reason }.
+ * Used by the daily tracker, which needs the full list to see what changed.
+ */
+export async function readCatalogue(input) {
+  const { host, origin } = normaliseSite(input);
+  const rules = await loadRobots(origin);
+  let found = await shopify(origin, rules).catch((e) => { if (e instanceof FetchError && ['blocked', 'unreachable', 'input'].includes(e.code)) throw e; return null; });
+  if (found && found.blocked) return { host, unsupported: 'robots' };
+  if (!found) {
+    const w = await woo(origin, rules).catch(() => null);
+    if (w && w.blocked) return { host, unsupported: 'robots' };
+    found = w;
+  }
+  if (!found) return { host, unsupported: 'platform' };
+  if (!found.items.length) return { host, unsupported: 'empty' };
+  return { host, found };
+}
+
+/**
  * The whole lookup. Returns a summary, or { ok: true, supported: false, reason, message } for a
  * store we can't read, and throws FetchError for bad input or an unreachable site.
  */
 export async function collect(input) {
-  const { host, origin } = normaliseSite(input);
-  const rules = await loadRobots(origin);
-  let found = await shopify(origin, rules).catch((e) => { if (e instanceof FetchError && ['blocked', 'unreachable', 'input'].includes(e.code)) throw e; return null; });
-  if (found && found.blocked) return { ok: true, supported: false, reason: 'robots', host, message: 'This store asks automated tools not to read its catalogue, so we don’t.' };
-  if (!found) {
-    const w = await woo(origin, rules).catch(() => null);
-    if (w && w.blocked) return { ok: true, supported: false, reason: 'robots', host, message: 'This store asks automated tools not to read its catalogue, so we don’t.' };
-    found = w;
-  }
-  if (!found) return { ok: true, supported: false, reason: 'platform', host, message: 'We can read Shopify and WooCommerce stores instantly. This one runs on something else.' };
-  if (!found.items.length) return { ok: true, supported: false, reason: 'empty', host, message: 'This store’s public catalogue is empty or switched off.' };
-  return summarise(host, found);
+  const r = await readCatalogue(input);
+  const messages = {
+    robots: 'This store asks automated tools not to read its catalogue, so we don’t.',
+    platform: 'We can read Shopify and WooCommerce stores instantly. This one runs on something else.',
+    empty: 'This store’s public catalogue is empty or switched off.',
+  };
+  if (r.unsupported) return { ok: true, supported: false, reason: r.unsupported, host: r.host, message: messages[r.unsupported] };
+  return summarise(r.host, r.found);
 }

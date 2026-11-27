@@ -8,3 +8,6 @@ src/
 next-env.d.ts
 tsconfig.tsbuildinfo
 .impeccable/hook.cache.json
+
+# Tracker snapshots are customer work, not site content
+data/trackers/
