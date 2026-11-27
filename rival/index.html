@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rival Watch: see any rival's shop right now · Flittle</title>
+<meta name="description" content="Type a competitor's website and see their real catalogue in seconds: how many products, price range, how much is on sale and how deep, and what they launched this month.">
+<meta name="theme-color" content="#06070a">
+<link rel="canonical" href="https://flittle.space/rival/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flittle">
+<meta property="og:title" content="Rival Watch by Flittle">
+<meta property="og:description" content="Type a competitor's website and see their real catalogue in seconds: prices, sales and new launches.">
+<meta property="og:url" content="https://flittle.space/rival/">
+<meta property="og:image" content="https://flittle.space/rival/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/products.css">
+<link rel="stylesheet" href="/rival/rival.css">
+<script type="module" src="/rival/rival.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 20 20"><path d="M8 4H4.5v11.5H16V12M11 4h5v5M16 4l-7 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="9.5" height="9.5" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hd">
+  <div class="hd__bar">
+    <a class="hd__tile" href="/" aria-label="Flittle home"><img src="/favicon.svg" alt="" width="22" height="22"></a>
+    <nav class="hd__prod" aria-label="Flittle products"><a href="/rival/" aria-current="page">Rival Watch</a><a href="/dashboard/">Dashboard</a><a href="/panels/">Panels</a></nav>
+    <i class="hd__rule" aria-hidden="true"></i>
+    <nav class="hd__nav" aria-label="Sections">
+      <a href="#how">How it works</a><a href="#more">Full dashboard</a>
+    </nav>
+    <a class="btn btn--main btn--sm" href="#contact">Talk to us</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="rw-hero wrap" aria-labelledby="rw-title">
+    <h1 class="rw-title" id="rw-title">See any rival's shop, right now.<span> Prices, sales and launches, from their public catalogue.</span></h1>
+
+    <form class="rw-form" data-form autocomplete="off" novalidate>
+      <label class="rw-form__label" for="rw-url">Your competitor's website</label>
+      <div class="rw-form__row">
+        <svg class="ic rw-form__ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="rw-form__input" id="rw-url" name="u" type="text" inputmode="url" spellcheck="false" autocapitalize="off"
+               placeholder="yourbiggestrival.com" aria-describedby="rw-help" required>
+        <input class="rw-hp" type="text" name="website" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <button class="btn btn--main rw-form__go" type="submit" data-go>Look them up <svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+      <p class="rw-form__help" id="rw-help">Works instantly with Shopify and WooCommerce stores, which is most Indian D2C brands. We read only what the store already shows the public.</p>
+    </form>
+
+    <div class="rw-status" data-status aria-live="polite"></div>
+  </section>
+
+  <section class="rw-result wrap" data-result hidden aria-label="Result"></section>
+
+  <section class="sec wrap" id="how">
+    <div class="sec__head">
+      <h2>What you're looking at</h2>
+      <p>Most online stores publish their whole catalogue in a machine-readable feed: every product, its price and its original price. Rival Watch reads that feed once and sums it up. Nothing is guessed, and nothing is behind a login.</p>
+    </div>
+    <ul class="rw-facts">
+      <li><b>Public data only</b><span>The same product list any shopper can browse. We follow each store's robots.txt and skip stores that ask tools not to read them.</span></li>
+      <li><b>Live, not cached for long</b><span>A lookup reads the store when you ask. Repeat lookups within the hour reuse the same answer.</span></li>
+      <li><b>We don't keep your searches</b><span>Nobody at Flittle sees which competitor you looked up unless you tell us.</span></li>
+    </ul>
+  </section>
+
+  <section class="sec wrap" id="more">
+    <div class="sec__head">
+      <h2>This is one snapshot. The Dashboard is every morning.</h2>
+      <p>Rival Watch shows a store as it is right now. Flittle Dashboard watches all your rivals every day, keeps the history, and tells your team when something moves.</p>
+    </div>
+    <ul class="rw-more">
+      <li><b>History</b><span>Every price, every day, so you see trends and sale patterns, not one moment.</span></li>
+      <li><b>Alerts</b><span>On WhatsApp, Slack or email when a rival cuts a price, starts a sale or launches.</span></li>
+      <li><b>Marketplaces and stock</b><span>Beyond their own site: marketplace listings, quick-commerce stock by city, reviews.</span></li>
+      <li><b>Logins for your team</b><span>Each person sees what they need. Hosted for you, repaired when sites change.</span></li>
+    </ul>
+    <a class="btn btn--ghost rw-more__cta" href="/dashboard/">See the Dashboard demo <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </section>
+
+  <section class="close wrap" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Want this every morning?</h2>
+    <p>We'll track any store you name for 14 days, free, and send you what changed each morning. Message us with the store's website.</p>
+    <div class="close__ctas" data-contact></div>
+  </section>
+</main>
+
+<footer class="ft wrap">
+  <span>© <span data-year>2026</span> Flittle</span>
+  <span>Rival Watch shows live public data. Store names belong to their owners.</span>
+  <span>Also from Flittle: <a href="/dashboard/">Dashboard</a> · <a href="/panels/">Panels</a></span>
+  <a href="/">flittle.space</a>
+</footer>
+</body>
+</html>
