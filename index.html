@@ -264,6 +264,7 @@
 <link rel="stylesheet" href="intro.css?v=mascot-handoff-1">
 <link rel="stylesheet" href="arcade-motion.css">
 <link rel="stylesheet" href="portfolio-mobile.css">
+<link rel="stylesheet" href="catalogue.css">
 <script type="importmap">
 { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
@@ -338,7 +339,7 @@
     <span class="hd__status"><i class="hd__dot" aria-hidden="true"></i>Taking on new projects</span>
     <i class="hd__rule hd__rule--status" aria-hidden="true"></i>
     <nav class="hd__nav" aria-label="Sections">
-      <a href="#services">Services</a><a href="#approach">Approach</a><a href="#work">Work</a>
+      <a href="#services">Services</a><a href="#approach">Approach</a><a href="#work">Work</a><a href="#products">Products</a>
     </nav>
     <a class="hd__btn hd__btn--card" href="#work" data-sq>Our work</a>
     <a class="hd__btn hd__btn--main" href="#contact" data-sq>Start a project</a>
@@ -496,10 +497,52 @@
         <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></i>
         <span>Approach</span>
       </button>
-      <button class="portfolio__arrow" type="button" data-next aria-label="On down to: connect with us">
-        <span>Connect with us</span>
+      <button class="portfolio__arrow" type="button" data-next aria-label="On down to: our products">
+        <span>Our products</span>
         <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></i>
       </button>
+    </div>
+  </section>
+
+  <!-- The catalogue: the two packaged products. Each row links to the product's own page and demo. -->
+  <section class="catalogue" id="products" aria-labelledby="products-title">
+    <div class="catalogue__inner">
+      <header class="catalogue__head" data-reveal>
+        <p class="screen__eyebrow"><span class="badge" data-sq><i class="badge__dot badge__dot--live" aria-hidden="true"></i>Ready to order</span><span>Products</span></p>
+        <h2 class="screen__title catalogue__title" id="products-title">Two things you can order today. <span class="screen__sub">Each one comes with a demo you can click through.</span></h2>
+      </header>
+      <ul class="catalogue__list">
+        <li data-reveal>
+          <a class="product" href="/dashboard/">
+            <span class="product__shot">
+              <img src="assets/products/dashboard.jpg" width="1980" height="1052" loading="lazy" decoding="async" alt="The Flittle Dashboard demo showing competitor prices, stock and reviews for an example skincare brand">
+              <span class="product__live"><i aria-hidden="true"></i>Live demo, example data</span>
+            </span>
+            <span class="product__copy">
+              <b class="product__name">Flittle Dashboard</b>
+              <span class="product__line">Your market on one screen, fresh every morning.</span>
+              <span class="product__text">We build the pipelines that collect competitor prices, stock and reviews, repair themselves when a website changes, and feed one dashboard your whole team logs into.</span>
+              <span class="chips"><span class="chip" data-sq>Live in 14 days</span><span class="chip" data-sq>A login for everyone</span><span class="chip" data-sq>Alerts on WhatsApp, Slack, email</span></span>
+              <span class="product__cta">Open the Dashboard demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="product" href="/panels/">
+            <span class="product__shot">
+              <img src="assets/products/panels.jpg" width="1980" height="1394" loading="lazy" decoding="async" alt="The Flittle Panels demo showing AI persona answers and ranked ad lines for an example spice brand">
+              <span class="product__live"><i aria-hidden="true"></i>Live demo, example data</span>
+            </span>
+            <span class="product__copy">
+              <b class="product__name">Flittle Panels</b>
+              <span class="product__line">Test ideas on AI shoppers, checked against real ones.</span>
+              <span class="product__text">Run ad lines, product ideas and prices past AI personas built from real Indian consumer data. Real people answer the same questions, so every report says how close the panel came.</span>
+              <span class="chips"><span class="chip" data-sq>Real anchor sample</span><span class="chip" data-sq>Accuracy score per study</span><span class="chip" data-sq>Misses published</span></span>
+              <span class="product__cta">Open the Panels demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 

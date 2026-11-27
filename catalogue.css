@@ -1,0 +1,73 @@
+/* The catalogue: the two packaged products, between the portfolio orbit and the sketchbook
+   sign-off. Each row is one link to the product's own page, led by a still of its working demo.
+   Opaque ground, so the fixed stage behind the page never shows through. */
+
+.catalogue {
+  position: relative; z-index: 3;
+  padding: clamp(96px, 16vh, 180px) var(--gutter) clamp(96px, 14vh, 160px);
+  background: var(--site);
+}
+.catalogue__inner { width: 100%; max-width: calc(var(--u) * 1280); margin: 0 auto; display: grid; gap: clamp(56px, 9vh, 104px); }
+.catalogue__head { display: grid; gap: var(--s24); max-width: calc(var(--u) * 760); }
+.catalogue__title { font-size: clamp(30px, calc(var(--u) * 44), 56px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+
+.catalogue__list { display: grid; gap: clamp(48px, 8vh, 96px); }
+
+/* one product: a still of the demo and the pitch, the whole row is the link */
+.product {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, calc(var(--u) * 72), 96px); align-items: center;
+  color: inherit; text-decoration: none; border-radius: var(--r-l);
+}
+.catalogue__list > li:nth-child(even) .product { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.catalogue__list > li:nth-child(even) .product__shot { order: 2; }
+
+.product__shot {
+  position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-l);
+  background: #12141a;
+  box-shadow: inset 0 0 0 1px var(--rule), 0 50px 100px -50px rgba(0, 0, 0, .9);
+  transition: transform 700ms var(--ease-expo), box-shadow 700ms var(--ease-expo);
+}
+.product__shot img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0;
+  transition: transform 1200ms var(--ease-expo), filter 700ms var(--ease-out);
+  filter: saturate(.92) brightness(.94);
+}
+/* the inset ring is drawn over the image, so the screenshot's own edge never shows */
+.product__shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(236, 240, 255, .12); pointer-events: none; }
+.product__live {
+  position: absolute; left: var(--s16); bottom: var(--s16); z-index: 1;
+  display: inline-flex; align-items: center; gap: var(--s8); height: calc(var(--u) * 30); padding: 0 var(--s12);
+  border-radius: var(--r-pill); background: rgba(10, 12, 18, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font-size: var(--t-s); color: var(--ink-1); box-shadow: inset 0 0 0 1px var(--rule);
+}
+.product__live i { width: calc(var(--u) * 6); height: calc(var(--u) * 6); border-radius: 50%; background: var(--glow); }
+
+.product__copy { display: grid; gap: var(--s16); align-content: center; }
+.product__name { font-size: var(--d-2); line-height: var(--lh-d2); font-weight: 400; letter-spacing: -.035em; color: var(--ink-1); }
+.product__line { font-size: var(--t-l); line-height: var(--lh-l); letter-spacing: var(--tr-l); color: var(--ink-3); text-wrap: balance; }
+.product__text { max-width: 44ch; color: var(--ink-2); }
+.product .chips { margin-top: var(--s8); }
+.product__cta {
+  display: inline-flex; align-items: center; gap: var(--s8); margin-top: var(--s8); width: max-content;
+  font-size: var(--t-m); font-weight: 500; color: var(--glow);
+}
+.product__cta svg { width: calc(var(--u) * 18); height: calc(var(--u) * 18); transition: transform var(--dur-ui) var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .product:hover .product__shot { transform: translateY(calc(var(--u) * -6)); box-shadow: inset 0 0 0 1px var(--rule), 0 60px 110px -50px rgba(0, 0, 0, .95); }
+  .product:hover .product__shot img { transform: scale(1.025); filter: none; }
+  .product:hover .product__cta svg { transform: translateX(4px); }
+  .product:hover .product__name { color: #fff; }
+}
+.product:focus-visible { outline: 2px solid var(--glow); outline-offset: 10px; }
+
+@media (max-width: 767px) {
+  .catalogue { padding-inline: var(--gutter); }
+  .product, .catalogue__list > li:nth-child(even) .product { grid-template-columns: 1fr; gap: 24px; }
+  .catalogue__list > li:nth-child(even) .product__shot { order: 0; }
+  .product__name { font-size: 40px; }
+  .product__line { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product__shot, .product__shot img, .product__cta svg { transition: none; }
+}
