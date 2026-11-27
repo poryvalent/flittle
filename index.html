@@ -3,14 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flittle — tech consultancy</title>
+<title>Flittle: see your market, test your ideas</title>
 <meta name="theme-color" content="#f4f4f2">
 <style>
   /* Keep the unfinished cover out of the first paint, even if modules are slow. */
-  .site-loader { display: none; }
-  .site-loader[hidden] { display: none !important; }
   html.is-loading { overflow: hidden; scrollbar-gutter: stable; }
-  .is-loading .site-loader { position: fixed; z-index: 100; inset: 0; width: 100vw; display: grid; place-items: center; background: #000; color: #f1f3ee; opacity: 1; }
   .is-loading .hd, .is-loading .ink-cursor { visibility: hidden; }
   .js:not(.is-hero-ready) #wordBase, .js:not(.is-hero-ready) #reveal { visibility: hidden; }
   .is-hero-fallback #wordSpan { visibility: hidden; }
@@ -31,208 +28,36 @@
   (function () {
     var root = document.documentElement;
     root.classList.add('js', 'is-loading', 'is-cover');
-    // A new visit always begins at the colour cover, never a restored story offset.
+    // No entrance gate: the cover shows as soon as it is drawn, and the heavier scenes (the
+    // bust, the portfolio orbit) keep loading behind it. A link with a #section lands there.
+    var loader = window.__flittleLoader = { released: false, ready: false, coverReady: false, siteReady: false };
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    // Prepare the whole website before the invitation and arcade become available.
-    var loader = window.__flittleLoader = { released: false, ready: false, coverReady: false, siteReady: false, requested: false, exitComplete: false, entering: false, started: false, complete: false, gameAttached: false };
-    loader.resetHome = function () {
-      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      root.classList.add('is-cover');
-    };
-    loader.updateLoading = function () {
-      var indicator = document.querySelector('[data-intro-loading]');
-      if (indicator) {
-        indicator.hidden = loader.ready;
-        indicator.classList.toggle('is-waiting', loader.requested && !loader.ready);
-      }
-      var button = document.querySelector('[data-begin]');
-      if (button) {
-        button.hidden = !loader.ready;
-        button.disabled = !loader.ready || loader.started;
-      }
-      var skip = document.querySelector('[data-skip-game]');
-      if (skip) skip.disabled = !loader.ready || loader.requested;
-      var overlay = document.querySelector('[data-loader]');
-      if (overlay && !loader.started && !loader.complete) overlay.dataset.introPhase = loader.ready ? 'idle' : 'loading';
-    };
-    loader.resetHome();
+    var target = location.hash.length > 1 ? location.hash : '';
+    if (!target) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     loader.showHero = function () {
       var cat = document.getElementById('catBase');
       root.classList.toggle('is-hero-fallback', !cat || !cat.complete || !cat.naturalWidth || cat.style.visibility === 'hidden');
       root.classList.add('is-hero-ready');
     };
-    loader.lockSite = function () {
-      var overlay = document.querySelector('[data-loader]');
-      Array.from(document.body.children).forEach(function (el) {
-        if (el === overlay || el.tagName === 'SCRIPT' || el.inert) return;
-        el.inert = true;
-        el.setAttribute('data-loader-inert', '');
-      });
-    };
-    loader.restorePosition = function () {
-      if (loader.returning) window.scrollTo({ top: loader.returnTop || 0, left: 0, behavior: 'instant' });
-      else loader.resetHome();
-    };
-    loader.openArcade = function () {
-      if (!loader.released) return;
-      var overlay = document.querySelector('[data-loader]');
-      if (!overlay) return;
-      loader.returning = true;
-      loader.returnTop = window.scrollY;
-      loader.returnFocus = document.activeElement;
-      loader.released = loader.requested = loader.exitComplete = loader.entering = loader.complete = false;
-      loader.started = true;
-      overlay.hidden = false;
-      overlay.inert = false;
-      overlay.removeAttribute('aria-hidden');
-      overlay.classList.remove('is-leaving', 'game-unavailable');
-      root.classList.add('is-loading');
-      loader.updateLoading();
-      loader.lockSite();
-      document.dispatchEvent(new Event('flittle:arcade'));
-      overlay.focus({ preventScroll: true });
-      document.dispatchEvent(new Event('flittle:replay'));
-    };
     loader.release = function () {
       if (loader.released) return;
+      loader.released = loader.ready = true;
+      clearTimeout(loader.watchdog);
       loader.showHero();
-      loader.released = true;
-      clearTimeout(loader.watchdog);
-      clearTimeout(loader.gameWatchdog);
-      root.classList.remove('is-loading');
-      loader.restorePosition();
-      var overlay = document.querySelector('[data-loader]');
-      if (overlay) {
-        overlay.hidden = true;
-        overlay.inert = true;
-        overlay.setAttribute('aria-hidden', 'true');
-      }
-      document.querySelectorAll('[data-loader-inert]').forEach(function (el) {
-        el.inert = false;
-        el.removeAttribute('data-loader-inert');
-      });
-      document.dispatchEvent(new Event('flittle:loaded'));
-      var firstLink = loader.returning ? loader.returnFocus : document.querySelector('[data-hero-cycle]');
-      if (firstLink) firstLink.focus({ preventScroll: true });
-    };
-    loader.enter = function () {
-      if (!loader.coverReady || !loader.siteReady || !loader.requested || !loader.exitComplete || loader.entering || loader.released) return;
-      loader.entering = true;
-      loader.restorePosition();
-      // The hero remains laid out behind the entrance. Refresh before revealing it.
       document.dispatchEvent(new Event('flittle:enter'));
-      requestAnimationFrame(function () { requestAnimationFrame(function () {
-        loader.restorePosition();
-        loader.showHero();
-        var overlay = document.querySelector('[data-loader]');
-        function fadeIntoSite() {
-          if (overlay) overlay.classList.add('is-leaving');
-          var revealMs = overlay ? parseFloat(getComputedStyle(overlay).getPropertyValue('--arcade-reveal-duration')) || 620 : 0;
-          setTimeout(loader.release, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : revealMs + 30);
-        }
-        // The final sprite becomes the real, measured homepage mascot. Missing
-        // optional effects always keep a plain fade into the prepared page.
-        var reveal;
-        try { reveal = loader.revealSite ? loader.revealSite() : null; } catch (e) {}
-        if (reveal && typeof reveal.then === 'function') Promise.resolve(reveal).then(loader.release, loader.release);
-        else fadeIntoSite();
-      }); });
-    };
-    loader.checkReady = function () {
-      if (loader.released || !loader.coverReady || !loader.siteReady) return;
-      loader.ready = true;
-      loader.updateLoading();
-      clearTimeout(loader.watchdog);
-      var overlay = document.querySelector('[data-loader]');
-      if (overlay) overlay.classList.add('is-ready');
-      var status = document.querySelector('[data-game-entry-status]');
-      if (status) status.textContent = '';
-      loader.enter();
+      root.classList.remove('is-loading');
+      document.dispatchEvent(new Event('flittle:loaded'));
+      var el = target && document.getElementById(target.slice(1));
+      if (el) requestAnimationFrame(function () { el.scrollIntoView({ behavior: 'instant' }); });
     };
     loader.markReady = function () {
       loader.coverReady = true;
-      loader.checkReady();
       document.dispatchEvent(new Event('flittle:cover-ready'));
+      loader.release();
     };
-    loader.markSiteReady = function () { loader.siteReady = true; loader.checkReady(); };
-    loader.requestEntry = function () {
-      if (!loader.complete || loader.requested || loader.released) return;
-      loader.requested = true;
-      var next = document.querySelector('[data-enter-site]');
-      if (next) next.disabled = true;
-      loader.updateLoading();
-      // All assets are ready already. The final attack leads directly into the site.
-      var departure;
-      try { departure = loader.playExit ? loader.playExit() : null; } catch (e) {}
-      Promise.resolve(departure).catch(function () {}).then(function () {
-        if (loader.released) return;
-        loader.exitComplete = true;
-        loader.enter();
-      });
-    };
-    loader.finishGame = function (score, failed) {
-      if (loader.complete || loader.released) return;
-      loader.complete = true;
-      clearTimeout(loader.gameWatchdog);
-      var overlay = document.querySelector('[data-loader]');
-      if (overlay) {
-        overlay.dataset.introPhase = 'complete';
-        overlay.classList.toggle('game-unavailable', Boolean(failed));
-      }
-      var scoreEl = document.querySelector('[data-final-score]');
-      if (scoreEl) scoreEl.textContent = Math.round(score || 0).toLocaleString('en-US');
-      var failure = document.querySelector('[data-game-fallback]');
-      if (failure) failure.hidden = !failed;
-      var next = document.querySelector('[data-skip-game]');
-      if (next) next.focus({ preventScroll: true });
-    };
-    loader.mount = function () {
-      var overlay = document.querySelector('[data-loader]');
-      var button = document.querySelector('[data-begin]');
-      if (!overlay || !button || loader.mounted) return;
-      loader.mounted = true;
-      loader.resetHome();
-      loader.updateLoading();
-      loader.lockSite();
-      loader.begin = function () {
-        if (loader.started || !loader.ready) return;
-        loader.started = true;
-        button.disabled = true;
-        overlay.dataset.introPhase = 'launching';
-        overlay.focus({ preventScroll: true });
-        loader.gameWatchdog = setTimeout(function () {
-          if (!loader.gameAttached) loader.finishGame(0, true);
-        }, 5000);
-        document.dispatchEvent(new Event('flittle:begin'));
-      };
-      button.addEventListener('click', loader.begin);
-      overlay.addEventListener('click', function (event) {
-        if (event.button === 0 && overlay.dataset.introPhase === 'idle') loader.begin();
-      });
-      overlay.addEventListener('keydown', function (event) {
-        if (overlay.dataset.introPhase !== 'idle' || !['Enter', ' '].includes(event.key)) return;
-        event.preventDefault();
-        loader.begin();
-      });
-      document.querySelector('[data-enter-site]').addEventListener('click', loader.requestEntry);
-      document.querySelector('[data-skip-game]').addEventListener('click', function () {
-        if (!loader.ready || loader.requested || loader.released) return;
-        if (loader.skipGame) loader.skipGame();
-        else {
-          loader.started = true;
-          loader.finishGame(0, false);
-          loader.requestEntry();
-        }
-      });
-      overlay.focus({ preventScroll: true });
-      if (loader.ready) loader.markReady();
-    };
-    // A local cover failure can use its static artwork. Heavy scene readiness is
-    // tracked separately and is never fabricated by this invitation watchdog.
-    loader.watchdog = setTimeout(function () {
-      loader.markReady();
-    }, 18000);
+    loader.markSiteReady = function () { loader.siteReady = true; };
+    // If the interactive cover never reports in, show the static one rather than nothing.
+    loader.watchdog = setTimeout(function () { loader.markReady(); }, 6000);
     try {
       var ctx = document.createElement('canvas').getContext('2d');
       var sample = 'mmmmmlliiWWQ@';
@@ -261,8 +86,6 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="contact.css">
-<link rel="stylesheet" href="intro.css?v=mascot-handoff-1">
-<link rel="stylesheet" href="arcade-motion.css">
 <link rel="stylesheet" href="portfolio-mobile.css">
 <link rel="stylesheet" href="catalogue.css">
 <script type="importmap">
@@ -274,63 +97,6 @@
 <link rel="preload" href="assets/scene/zaghetto.pcd" as="fetch" crossorigin="anonymous">
 </head>
 <body>
-<div class="site-loader" data-loader data-intro-phase="loading" data-arcade-game="dodge" role="dialog" aria-modal="true" aria-label="Flittle arcade" tabindex="-1">
-  <button class="intro-begin" type="button" data-begin aria-label="Begin your journey" aria-describedby="intro-anywhere-hint" hidden disabled>
-    <span class="intro-begin__text" aria-hidden="true"><img src="assets/begin-journey.svg" alt="" width="103" height="7"></span>
-  </button>
-  <span class="intro-anywhere" id="intro-anywhere-hint"><span class="intro-anywhere__desktop">CLICK ANYWHERE TO BEGIN</span><span class="intro-anywhere__touch">TAP ANYWHERE TO BEGIN</span></span>
-  <div class="intro-pointer" data-intro-pointer aria-hidden="true"><span class="intro-pointer__cross"><i></i><i></i><i></i><i></i></span><span class="intro-pointer__label">CLICK ANYWHERE <b>↗</b></span></div>
-  <div class="intro-pointer__pixels" data-intro-sparks aria-hidden="true"></div>
-  <div class="arcade-transition" aria-hidden="true"><span class="arcade-transition__label">A LITTLE PLAY BEFORE THE POSSIBILITIES</span><div class="arcade-transition__pixels" data-transition-pixels></div></div>
-  <canvas class="intro-game__canvas" data-game-canvas aria-hidden="true"></canvas>
-  <div class="arcade-selector" aria-label="Choose a minigame">
-    <span class="arcade-selector__count" data-arcade-index>01 / 05</span>
-    <strong data-arcade-title>STAR DODGE</strong>
-    <div class="arcade-selector__dots">
-      <button type="button" data-select-game="0" aria-label="Play Star Dodge" aria-pressed="true"></button>
-      <button type="button" data-select-game="1" aria-label="Play Flittle Flight" aria-pressed="false"></button>
-      <button type="button" data-select-game="2" aria-label="Play Brick Break" aria-pressed="false"></button>
-      <button type="button" data-select-game="3" aria-label="Play Cosmic Flittle" aria-pressed="false"></button>
-      <button type="button" data-select-game="4" aria-label="Play Little Runner" aria-pressed="false"></button>
-    </div>
-  </div>
-  <button class="arcade-nav arcade-nav--prev" type="button" data-arcade-prev aria-label="Previous game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2h4v4h-4v4h-4v4h4v4h4v4h-4v-4h-4v-4H6v-4h4V6h4z" fill="currentColor"/></svg><span class="arcade-nav__label">PREV</span></button>
-  <button class="arcade-nav arcade-nav--next" type="button" data-arcade-next aria-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h4v4h4v4h4v4h-4v4h-4v4H6v-4h4v-4h4v-4h-4V6H6z" fill="currentColor"/></svg><span class="arcade-nav__label">NEXT</span></button>
-  <div class="intro-game__hud">
-    <div class="intro-game__identity"><span class="intro-game__name">FLITTLE<span class="intro-game__dot">.</span></span><span class="intro-game__eyebrow">PLAY YOUR WAY</span><span class="intro-game__progress" data-game-progress>SCORE 0000 · 3 LIVES</span></div>
-    <div class="intro-game__legend" aria-label="Game controls">
-      <span class="intro-game__legend-title">MAKE YOUR MOVE</span>
-      <span><kbd>←</kbd><kbd>→</kbd><i>/</i><kbd>A</kbd><kbd>D</kbd><em>move</em></span>
-      <span><kbd>DRAG</kbd><em>move</em></span>
-      <span><kbd>SHIFT</kbd><i>/</i><kbd>SPACE</kbd><em>shield dash</em></span>
-    </div>
-  </div>
-  <p class="intro-game__instruction">Dodge the blocks. Catch the stars. Five waves to shine.</p>
-  <button class="intro-game__skip" type="button" data-skip-game aria-label="Enter website without playing" disabled>ENTER WEBSITE <span aria-hidden="true">&rarr;</span></button>
-  <div class="intro-game__touch" role="group" aria-label="Touch game controls">
-    <button type="button" data-game-action="left" aria-label="Move left">←</button>
-    <button type="button" data-game-action="primary" aria-label="Shield dash">DASH ✦</button>
-    <button type="button" data-game-action="right" aria-label="Move right">→</button>
-  </div>
-  <div class="intro-game__result" role="status" aria-live="polite">
-    <span class="intro-game__eyebrow intro-game__complete">ROUND COMPLETE</span>
-    <span class="intro-game__score-label">FINAL SCORE</span>
-    <strong class="intro-game__score" data-final-score>0</strong>
-    <button class="arcade-retry" type="button" data-arcade-retry>PLAY AGAIN <span aria-hidden="true">&#8635;</span></button>
-    <button class="intro-game__next" type="button" data-enter-site aria-label="Enter the main website"><span>ENTER FLITTLE</span><svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h58M42 2l18 18-18 18"/></svg></button>
-    <span class="intro-game__entry-status" data-game-entry-status></span>
-  </div>
-  <div class="intro-loading" data-intro-loading>
-    <span class="intro-loading__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <span data-intro-loading-label>LOADING FLITTLE <span data-initial-percent>0%</span></span>
-    <div class="intro-loading__progress" data-initial-progress role="progressbar" aria-label="Loading the website" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i aria-hidden="true"></i></div>
-    <span class="intro-loading__detail" data-initial-message role="status">Preparing your world</span>
-    <button class="intro-loading__retry" type="button" data-initial-retry hidden>RETRY LOADING <span aria-hidden="true">↻</span></button>
-  </div>
-  <p class="intro-game__fallback" data-game-fallback hidden>The game couldn't load.<br>You can still step inside.</p>
-  <span class="intro-game__sr" data-game-live aria-live="polite"></span>
-</div>
-<button class="arcade-launcher" type="button" data-open-arcade aria-label="Open Flittle arcade" aria-haspopup="dialog"><canvas data-arcade-mascot width="32" height="32" aria-hidden="true"></canvas><span>ARCADE</span><span aria-hidden="true">&#8599;</span></button>
 <header class="hd" data-header>
   <div class="hd__bar" data-sq>
     <a class="hd__tile" href="#top" aria-label="Flittle" data-sq><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
@@ -339,10 +105,10 @@
     <span class="hd__status"><i class="hd__dot" aria-hidden="true"></i>Taking on new projects</span>
     <i class="hd__rule hd__rule--status" aria-hidden="true"></i>
     <nav class="hd__nav" aria-label="Sections">
-      <a href="#services">Services</a><a href="#approach">Approach</a><a href="#products">Products</a><a href="#work">Work</a>
+      <a href="#services">See</a><a href="#approach">Test</a><a href="#products">Products</a><a href="#work">Work</a>
     </nav>
-    <a class="hd__btn hd__btn--card" href="#work" data-sq>Our work</a>
-    <a class="hd__btn hd__btn--main" href="#contact" data-sq>Start a project</a>
+    <a class="hd__btn hd__btn--card" href="#contact" data-sq>Start a project</a>
+    <a class="hd__btn hd__btn--main" href="/rival/" data-sq>Look up a rival</a>
   </div>
 </header>
 
@@ -363,38 +129,38 @@
 
 <main id="top">
   <section class="hero">
-    <h2 class="sr-only">Flittle, a tech consultancy</h2>
+    <h2 class="sr-only">Flittle</h2>
     <div class="hero__note" data-sq>
       <div class="hero__meta">
         <span class="badge" data-sq><i class="badge__dot" aria-hidden="true"></i>Now booking</span>
-        <span>Flittle · tech consultancy</span>
+        <span>Flittle · market intelligence</span>
       </div>
-      <p class="hero__lead">Flittle is the tech team you call<br> when it has to work. <span>From the first audit to the last deploy.</span></p>
+      <p class="hero__lead">See your market. Test your ideas.<br> Know what to do next. <span>Data tools for Indian consumer brands.</span></p>
     </div>
   </section>
 
   <section class="os" id="os" data-screen="os" aria-labelledby="os-title">
-    <h2 class="sr-only" id="os-title">Everything your company runs on, handled by one team.</h2>
+    <h2 class="sr-only" id="os-title">See your market, test your ideas, know what to do next.</h2>
     <div class="os__pin">
       <figure class="ow ow--img ow--img-b" data-at=".42" data-drift="12" data-sq><img class="ph" src="assets/scene/engineers.webp" alt="" width="640" height="430" decoding="async" data-sq><figcaption>Team <span>8</span></figcaption></figure>
       <figure class="ow ow--img ow--img-c" data-at=".48" data-drift="16" data-sq><img class="ph" src="assets/scene/launches.webp" alt="" width="640" height="430" decoding="async" data-sq><figcaption>Projects <span>18</span></figcaption></figure>
-      <div class="ow ow--add" data-at=".50" data-drift="18" data-sq><span>New request</span><span class="lkey" data-sq aria-hidden="true"><i class="plus"></i></span></div>
+      <div class="ow ow--add" data-at=".50" data-drift="18" data-sq><span>Track a rival</span><span class="lkey" data-sq aria-hidden="true"><i class="plus"></i></span></div>
       <div class="ow ow--tools" data-at=".40" data-drift="9" data-sq>
-        <span class="lchip" data-sq>Audit<kbd data-sq>⌘A</kbd></span>
-        <span class="lchip" data-sq>Build<kbd data-sq>⌘B</kbd></span>
-        <span class="lchip" data-sq>Scale<kbd data-sq>S</kbd></span>
+        <span class="lchip" data-sq>See<kbd data-sq>⌘S</kbd></span>
+        <span class="lchip" data-sq>Test<kbd data-sq>⌘T</kbd></span>
+        <span class="lchip" data-sq>Decide<kbd data-sq>D</kbd></span>
       </div>
       <article class="ow ow--chart" data-at=".46" data-drift="14" data-sq>
-        <div class="ow__head"><span>Delivery this quarter</span><span class="ow__up">Example</span></div>
+        <div class="ow__head"><span>Rival discounts this month</span><span class="ow__up">Example</span></div>
         <div class="minibars" aria-hidden="true"><i style="--h:46"></i><i style="--h:62"></i><i style="--h:34"></i><i style="--h:28"></i><i style="--h:74"></i><i style="--h:58"></i><i class="now" style="--h:66"></i></div>
         <div class="minibars__axis"><span>Jan</span><span>Now</span></div>
       </article>
       <div class="ow ow--composer" data-at=".58" data-drift="6" data-sq>
-        <p class="composer__text" data-type="Move our platform to the cloud and cut the monthly bill in half."><span data-typed>Ask flittle anything…</span><i class="caret-text" aria-hidden="true"></i></p>
+        <p class="composer__text" data-type="Tell me when a rival cuts prices on my bestsellers."><span data-typed>Ask flittle anything…</span><i class="caret-text" aria-hidden="true"></i></p>
         <div class="composer__bar">
           <span class="lkey" data-sq aria-hidden="true"><i class="plus"></i></span>
-          <span class="lchip" data-sq>Brief</span>
-          <span class="lchip" data-sq>Codebase</span>
+          <span class="lchip" data-sq>Rivals</span>
+          <span class="lchip" data-sq>Catalogue</span>
           <span class="composer__end">
             <span class="lkey" data-sq aria-hidden="true"><i class="mic"></i></span>
             <span class="lkey lkey--send" data-sq aria-hidden="true"><i class="arrow arrow--up"></i></span>
@@ -403,7 +169,7 @@
         <i class="composer__glow" aria-hidden="true"></i>
       </div>
       <div class="ow ow--toast" data-at=".72" data-drift="11" data-sq role="status">
-        <span class="done" aria-hidden="true"></span>Done. Migration plan ready for review.
+        <span class="done" aria-hidden="true"></span>Done. Watching 5 rivals from tomorrow, 7 am.
       </div>
     </div>
   </section>
@@ -411,39 +177,28 @@
   <section class="screen screen--right" id="services" data-screen="memory">
     <div class="screen__col">
       <header class="screen__head" data-reveal data-depth="0.04">
-        <p class="screen__eyebrow"><span class="badge" data-sq><i class="badge__dot" aria-hidden="true"></i>End to end</span><span>Services</span></p>
-        <h2 class="screen__title">We handle the whole stack, so you don't have to. <span class="screen__sub">Strategy, build, launch, run.</span></h2>
-        <p class="screen__text">Product, engineering, cloud, data and security, delivered by one accountable team from the first audit to the last deploy.</p>
+        <p class="screen__eyebrow"><span class="badge" data-sq><i class="badge__dot badge__dot--live" aria-hidden="true"></i>Free and live</span><span>See your market</span></p>
+        <h2 class="screen__title">Type a rival's website. <span class="screen__sub">See their whole shop in seconds.</span></h2>
+        <p class="screen__text">Their prices, what's on sale and how deep, what they launched this month and what's out of stock, read live from their public catalogue.</p>
       </header>
-      <ul class="chips" data-reveal data-depth="0.06">
-        <li class="chip" data-sq>Software</li><li class="chip" data-sq>Cloud</li><li class="chip" data-sq>Data</li><li class="chip" data-sq>Security</li>
+      <form class="panel lookup" data-sq data-reveal data-depth="0.08" action="/rival/" method="get" autocomplete="off">
+        <label class="lookup__label" for="home-rival">Your competitor's website</label>
+        <div class="lookup__row" data-sq>
+          <input class="lookup__input" id="home-rival" name="u" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="yourbiggestrival.com" required>
+          <button class="hd__btn hd__btn--main lookup__go" type="submit" data-sq>Look them up</button>
+        </div>
+        <p class="panel__note">Works instantly with Shopify and WooCommerce stores, which is most Indian D2C brands.</p>
+      </form>
+      <ul class="chips" data-reveal data-depth="0.08">
+        <li class="chip" data-sq>Prices</li><li class="chip" data-sq>Sales</li><li class="chip" data-sq>Launches</li><li class="chip" data-sq>Stock-outs</li>
       </ul>
       <article class="panel" data-sq data-reveal data-depth="0.1">
         <div class="panel__head">
-          <h3 class="panel__title">Shipped <span class="badge badge--quiet" data-sq>Illustration</span></h3>
-          <div class="seg" data-sq role="tablist" aria-label="Range">
-            <button class="seg__btn" data-sq role="tab" aria-selected="false" type="button" data-range="Day">Day</button>
-            <button class="seg__btn is-on" data-sq role="tab" aria-selected="true" type="button" data-range="Week">Week</button>
-            <button class="seg__btn" data-sq role="tab" aria-selected="false" type="button" data-range="Month">Month</button>
-          </div>
+          <h3 class="panel__title">Every morning, not just once</h3>
+          <span class="badge badge--quiet" data-sq>Dashboard</span>
         </div>
-        <div class="bars" data-bars='{"Day":{"values":[14,22,46,38,18,26,58,44,30,62,40,72],"axis":["8 AM","10 AM","12 PM","2 PM","4 PM","Now"],"now":11},"Week":{"values":[48,62,30,24,70,56,66],"axis":["Thu","Fri","Sat","Sun","Mon","Tue","Now"],"now":6},"Month":{"values":[34,52,28,61,44,22,57,70,38,26,49,63,31,55,72,40,24,58,66,35,47,69,29,53,74,42,36,60,51,68],"axis":["Sep 22","Sep 29","Oct 6","Oct 13","Now"],"now":29}}'>
-          <div class="bars__plot" aria-hidden="true"></div>
-          <div class="bars__axis"></div>
-        </div>
-        <p class="panel__note">Illustration only. Your dashboard shows your own releases.</p>
-      </article>
-      <article class="panel" data-sq data-reveal data-depth="0.1">
-        <div class="panel__head">
-          <h3 class="panel__title">How we work</h3>
-          <span class="badge badge--quiet" data-sq>Embedded</span>
-        </div>
-        <div class="track" aria-hidden="true"><i style="--w:100;--c:var(--glow)"></i></div>
-        <div class="legend"><span><i style="--c:var(--glow)"></i>With your team · 100%</span><span><i style="--c:var(--fill-3)"></i>Hand-offs · 0%</span></div>
-        <ul class="chips">
-          <li class="chip" data-sq>Fixed scope<kbd data-sq>⌘F</kbd></li>
-          <li class="chip" data-sq>Retainer<kbd data-sq>⌘R</kbd></li>
-        </ul>
+        <p class="panel__copy">Flittle Dashboard watches all your rivals every day, keeps the history and tells your team on WhatsApp, Slack or email when something moves.</p>
+        <a class="panel__link" href="/dashboard/">See the Dashboard demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       </article>
     </div>
   </section>
@@ -451,47 +206,59 @@
   <section class="screen screen--left" id="approach" data-screen="agents">
     <div class="screen__col">
       <header class="screen__head" data-reveal data-depth="0.04">
-        <p class="screen__eyebrow"><span class="badge" data-sq><i class="badge__dot badge__dot--live" aria-hidden="true"></i>On call</span><span>Approach</span></p>
-        <h2 class="screen__title">We own the outcome. <span class="screen__sub">And we keep you in the loop.</span></h2>
-        <p class="screen__text">Our teams take the roadmap, the backlog and the pager, and stop at anything that's yours to decide.</p>
+        <p class="screen__eyebrow"><span class="badge" data-sq><i class="badge__dot" aria-hidden="true"></i>Checked against real people</span><span>Test your ideas</span></p>
+        <h2 class="screen__title">Ask a thousand shoppers before lunch. <span class="screen__sub">Then check them against real ones.</span></h2>
+        <p class="screen__text">Flittle Panels runs your ad lines, product ideas and prices past AI shoppers built from real Indian consumer data. Real people answer too, so every report says how close the panel came.</p>
       </header>
       <ul class="chips" data-reveal data-depth="0.06">
-        <li class="chip" data-sq>Audit<kbd data-sq>⌘K</kbd></li><li class="chip" data-sq>Roadmap<kbd data-sq>⌘S</kbd></li><li class="chip" data-sq>Pager<kbd data-sq>L</kbd></li>
+        <li class="chip" data-sq>Ad lines</li><li class="chip" data-sq>Pack designs</li><li class="chip" data-sq>Price ladders</li>
       </ul>
       <article class="panel" data-sq data-reveal data-depth="0.1">
         <div class="panel__head">
-          <h3 class="panel__title">Hours saved this month</h3>
-          <span class="badge" data-sq>Illustration</span>
+          <h3 class="panel__title">Which line makes you want to buy?</h3>
+          <span class="badge" data-sq>Example</span>
         </div>
-        <div class="bars" data-bars='{"Today":{"values":[10,10,10,10,10,10,10,10,10,10,84,10,10,10,10,24,24,24,66,40,10,10,10,52,10,92,30,10,10,48,64],"axis":["6 AM","8 AM","10 AM","12 PM","2 PM","Now"],"now":30}}'>
-          <div class="bars__plot" aria-hidden="true"></div>
-          <div class="bars__axis"></div>
-        </div>
-        <p class="panel__note">Illustration only. Real numbers come from your own tickets.</p>
+        <ol class="mini-rank" aria-label="Example study result">
+          <li style="--v:31;--lo:25;--hi:37"><span>“Real spices. Nothing added.”</span><i aria-hidden="true"><b></b></i><em>31%</em></li>
+          <li style="--v:27;--lo:21;--hi:33"><span>“Home food, without the fuss.”</span><i aria-hidden="true"><b></b></i><em>27%</em></li>
+          <li style="--v:22;--lo:16;--hi:28"><span>“Stone-ground in small batches.”</span><i aria-hidden="true"><b></b></i><em>22%</em></li>
+        </ol>
+        <p class="panel__note">Made-up example. Bars show the panel's estimate and its likely range.</p>
+        <a class="panel__link" href="/panels/">Try the Panels demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       </article>
       <article class="panel" data-sq data-reveal data-depth="0.1">
         <div class="panel__head">
-          <h3 class="panel__title">Focus time</h3>
-          <span class="badge badge--ember" data-sq>Illustration</span>
+          <h3 class="panel__title">Then: know what's next</h3>
+          <span class="badge badge--quiet" data-sq>In the works</span>
         </div>
-        <div class="stat">
-          <p class="stat__value"><span data-count="78">78</span><small>%</small></p>
-          <p class="stat__label">handled without a meeting</p>
-        </div>
-        <div class="ticks" data-ticks="48" data-on="37" aria-hidden="true"></div>
-        <p class="panel__note">Illustration only. Example figures, not client results.</p>
+        <p class="panel__copy">From the market data we collect, we're building forecasts: when a rival is likely to start a sale, where prices are heading. Each one published with its track record, misses included.</p>
       </article>
     </div>
   </section>
 
-  <!-- The catalogue: the two packaged products. Each row links to the product's own page and demo. -->
+  <!-- The catalogue: the products, each linking to its own page and demo, then custom work. -->
   <section class="catalogue" id="products" aria-labelledby="products-title">
     <div class="catalogue__inner">
       <header class="catalogue__head" data-reveal>
         <p class="screen__eyebrow"><span class="badge" data-sq><i class="badge__dot badge__dot--live" aria-hidden="true"></i>Ready to order</span><span>Products</span></p>
-        <h2 class="screen__title catalogue__title" id="products-title">Two things you can order today. <span class="screen__sub">Each one comes with a demo you can click through.</span></h2>
+        <h2 class="screen__title catalogue__title" id="products-title">Start free. Grow into the full tools. <span class="screen__sub">Every product has a demo you can click through.</span></h2>
       </header>
       <ul class="catalogue__list">
+        <li data-reveal>
+          <a class="product" href="/rival/">
+            <span class="product__shot">
+              <img src="assets/products/rival.jpg" width="1980" height="1238" loading="lazy" decoding="async" alt="Rival Watch: a single box where you type a competitor's website">
+              <span class="product__live"><i aria-hidden="true"></i>Free, works on real stores</span>
+            </span>
+            <span class="product__copy">
+              <b class="product__name">Rival Watch</b>
+              <span class="product__line">Any rival's shop, right now.</span>
+              <span class="product__text">Type a competitor's website and see their real catalogue in seconds: prices, what's on sale and how deep, new launches and stock-outs.</span>
+              <span class="chips"><span class="chip" data-sq>Free</span><span class="chip" data-sq>Live public data</span><span class="chip" data-sq>No sign-up</span></span>
+              <span class="product__cta">Look up a rival <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </span>
+          </a>
+        </li>
         <li data-reveal>
           <a class="product" href="/dashboard/">
             <span class="product__shot">
@@ -523,6 +290,10 @@
           </a>
         </li>
       </ul>
+      <a class="catalogue__custom" href="#contact" data-reveal>
+        <span><b>Need something else built?</b> We also take on custom software: products, data pipelines, cloud and security, by one accountable team.</span>
+        <span class="product__cta">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      </a>
     </div>
   </section>
 
@@ -556,7 +327,7 @@
       </div>
       <div class="connect__message">
         <h2 id="contact-title">Connect with us<span>.</span></h2>
-        <p>Got an idea? A question? We'd love to hear it. Message the Flittle page and we'll reply there.</p>
+        <p>Want a rival tracked, an idea tested, or something built? Message the Flittle page and we'll reply there.</p>
         <a class="connect__mail" href="https://www.linkedin.com/company/flittle/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
           <span>Message us on LinkedIn</span>
@@ -583,12 +354,10 @@
 <div class="stage" data-stage aria-hidden="true">
   <div class="frame-head" data-frame-head>
     <span class="badge" data-sq><i class="badge__dot" aria-hidden="true"></i>Flittle</span>
-    <p class="frame-head__title">Everything your company runs on, <span>handled by one team.</span></p>
+    <p class="frame-head__title">See your market, test your ideas, <span>know what to do next.</span></p>
   </div>
 </div>
 
-<script>window.__flittleLoader.mount();</script>
-<script type="module" src="lib/intro.js?v=mascot-handoff-1"></script>
 <script type="module" src="lib/boot.js"></script>
 <script type="module" src="main.js"></script>
 </body>
