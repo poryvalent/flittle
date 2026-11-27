@@ -1,3 +1,10 @@
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Old Next.js build leftovers and local design-tool cache
+.next/
+src/
+next-env.d.ts
+tsconfig.tsbuildinfo
+.impeccable/hook.cache.json
