@@ -51,12 +51,11 @@ const sceneReady = trackSiteTask('model', () => cloud.load(MODEL_URL))
 sceneReady.catch(() => {});
 
 // ---- the portfolio orbit, the hold that gives it the wheel, and the closing invitation ----
-// The up arrow lands on the approach screen with its column this far down the viewport.
-const PREV_INSET = 0.14;
+// The portfolio sits last, after the product catalogue: its up arrow goes back to the catalogue,
+// its down arrow on to the sign-off.
 const work = document.querySelector('.portfolio');
 const contact = document.querySelector('.contact');
-// The portfolio's down arrow leads to the product catalogue, then the sign-off.
-const afterWork = document.querySelector('#products') || contact;
+const beforeWork = document.querySelector('#products');
 const approach = document.querySelector('#approach .screen__col') || document.querySelector('#approach');
 let focus = null, orbit = null, hold = null, mobilePortfolio = null, orbitReady;
 // Keep the initial interaction mode through phone rotation. Only the native
@@ -64,8 +63,8 @@ let focus = null, orbit = null, hold = null, mobilePortfolio = null, orbitReady;
 const mobileWork = matchMedia('(pointer: coarse), (max-width: 767px)').matches;
 if (mobileWork) {
   mobilePortfolio = initMobilePortfolio(work, {
-    next: afterWork,
-    prev: () => approach.getBoundingClientRect().top + window.scrollY - PREV_INSET * window.innerHeight,
+    next: contact,
+    prev: () => beforeWork ? beforeWork.getBoundingClientRect().top + window.scrollY : approach.getBoundingClientRect().top + window.scrollY - 0.14 * window.innerHeight,
   });
   orbitReady = trackSiteTask('orbit', () => mobilePortfolio.prepare());
 } else {
@@ -80,8 +79,8 @@ orbitReady = trackSiteTask('orbit', async () => {
 focus = initFocus(document.querySelector('[data-focus]'), { orbit, total: PROJECTS.length });
 hold = initHold(work, {
   onWheel: (dy) => orbit?.kick(dy),
-  next: afterWork,
-  prev: () => approach.getBoundingClientRect().top + window.scrollY - PREV_INSET * window.innerHeight,
+  next: contact,
+  prev: () => beforeWork ? beforeWork.getBoundingClientRect().top + window.scrollY : approach.getBoundingClientRect().top + window.scrollY - 0.14 * window.innerHeight,
   nextButton: work.querySelector('[data-next]'),
   prevButton: work.querySelector('[data-prev]'),
 });

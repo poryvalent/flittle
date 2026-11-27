@@ -7,6 +7,12 @@
   padding: clamp(96px, 16vh, 180px) var(--gutter) clamp(96px, 14vh, 160px);
   background: var(--site);
 }
+/* a fade above the section, so the bust behind the approach screen dissolves into the catalogue
+   instead of being sliced by its top edge */
+.catalogue::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 42vh; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(6, 7, 10, 0), rgba(6, 7, 10, .55) 45%, var(--site));
+}
 .catalogue__inner { width: 100%; max-width: calc(var(--u) * 1280); margin: 0 auto; display: grid; gap: clamp(56px, 9vh, 104px); }
 .catalogue__head { display: grid; gap: var(--s24); max-width: calc(var(--u) * 760); }
 .catalogue__title { font-size: clamp(30px, calc(var(--u) * 44), 56px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }

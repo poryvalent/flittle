@@ -339,7 +339,7 @@
     <span class="hd__status"><i class="hd__dot" aria-hidden="true"></i>Taking on new projects</span>
     <i class="hd__rule hd__rule--status" aria-hidden="true"></i>
     <nav class="hd__nav" aria-label="Sections">
-      <a href="#services">Services</a><a href="#approach">Approach</a><a href="#work">Work</a><a href="#products">Products</a>
+      <a href="#services">Services</a><a href="#approach">Approach</a><a href="#products">Products</a><a href="#work">Work</a>
     </nav>
     <a class="hd__btn hd__btn--card" href="#work" data-sq>Our work</a>
     <a class="hd__btn hd__btn--main" href="#contact" data-sq>Start a project</a>
@@ -484,26 +484,6 @@
     </div>
   </section>
 
-  <section class="portfolio" id="work" data-screen="work" aria-labelledby="work-title">
-    <canvas class="portfolio__canvas" data-orbit aria-label="Orbit of project cards; spin it with the wheel, drag to turn, click a card to read about the project"></canvas>
-    <div class="portfolio__ui" data-reveal>
-      <p class="screen__eyebrow"><span class="badge" data-sq><i class="badge__dot" aria-hidden="true"></i>Selected work</span><span>Portfolio</span></p>
-      <h2 class="screen__title" id="work-title">Projects we have built. <span class="screen__sub">Wheel to spin, drag to orbit, click a card for its story.</span></h2>
-    </div>
-    <div class="portfolio__caption" data-orbit-caption aria-live="polite"><span class="portfolio__name"></span><span class="portfolio__meta"></span></div>
-    <p class="portfolio__hint"><span>Our projects · click a card for the story</span><span class="portfolio__spin">Your wheel turns the orbit</span></p>
-    <div class="portfolio__nav" role="group" aria-label="Leave the portfolio">
-      <button class="portfolio__arrow" type="button" data-prev aria-label="Back up to our approach">
-        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></i>
-        <span>Approach</span>
-      </button>
-      <button class="portfolio__arrow" type="button" data-next aria-label="On down to: our products">
-        <span>Our products</span>
-        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></i>
-      </button>
-    </div>
-  </section>
-
   <!-- The catalogue: the two packaged products. Each row links to the product's own page and demo. -->
   <section class="catalogue" id="products" aria-labelledby="products-title">
     <div class="catalogue__inner">
@@ -543,6 +523,26 @@
           </a>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <section class="portfolio" id="work" data-screen="work" aria-labelledby="work-title">
+    <canvas class="portfolio__canvas" data-orbit aria-label="Orbit of project cards; spin it with the wheel, drag to turn, click a card to read about the project"></canvas>
+    <div class="portfolio__ui" data-reveal>
+      <p class="screen__eyebrow"><span class="badge" data-sq><i class="badge__dot" aria-hidden="true"></i>Selected work</span><span>Portfolio</span></p>
+      <h2 class="screen__title" id="work-title">Projects we have built. <span class="screen__sub">Wheel to spin, drag to orbit, click a card for its story.</span></h2>
+    </div>
+    <div class="portfolio__caption" data-orbit-caption aria-live="polite"><span class="portfolio__name"></span><span class="portfolio__meta"></span></div>
+    <p class="portfolio__hint"><span>Our projects · click a card for the story</span><span class="portfolio__spin">Your wheel turns the orbit</span></p>
+    <div class="portfolio__nav" role="group" aria-label="Leave the portfolio">
+      <button class="portfolio__arrow" type="button" data-prev aria-label="Back up to our products">
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></i>
+        <span>Products</span>
+      </button>
+      <button class="portfolio__arrow" type="button" data-next aria-label="On down to: connect with us">
+        <span>Connect with us</span>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></i>
+      </button>
     </div>
   </section>
 
