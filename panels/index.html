@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flittle Panels: synthetic consumer panels you can check</title>
+<meta name="description" content="Test ad lines, product ideas, prices and offers on AI personas built from real Indian consumer data, checked against real people and your own past campaigns, so you know how much to trust the answer.">
+<meta name="theme-color" content="#06070a">
+<link rel="canonical" href="https://flittle.space/panels/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flittle">
+<meta property="og:title" content="Flittle Panels">
+<meta property="og:description" content="Test ad lines, product ideas, prices and offers on AI personas built from real Indian consumer data, checked against real people and your own past campaigns, so you know how much to trust the answer.">
+<meta property="og:url" content="https://flittle.space/panels/">
+<meta property="og:image" content="https://flittle.space/panels/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/products.css">
+<link rel="stylesheet" href="/panels/panels.css">
+<script type="module" src="/panels/panels.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-quote" viewBox="0 0 20 20"><path d="M3.5 5.5h13v8h-7l-4 3v-3h-2Z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 20 20"><path d="M3.5 6.5 10 3l6.5 3.5v7L10 17l-6.5-3.5Z"/><path d="M3.5 6.5 10 10l6.5-3.5M10 10v7"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 20 20"><path d="M6 4h9M6 7.5h9M6 4h3a3.5 3.5 0 0 1 0 7H6l7 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path d="M6.5 4.5v11l9-5.5Z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 20 20"><path d="M5 17.5V3.5M5 4h9.5l-2 3.5 2 3.5H5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
+    <symbol id="i-x" viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 20 20"><circle cx="7.5" cy="7" r="2.8"/><path d="M2.5 16.5c.5-2.8 2.5-4.3 5-4.3s4.5 1.5 5 4.3"/><path d="M12.8 4.5a2.6 2.6 0 0 1 0 5M14.5 12.4c1.6.5 2.7 1.9 3 4.1"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hd">
+  <div class="hd__bar">
+    <a class="hd__tile" href="/" aria-label="Flittle home"><img src="/favicon.svg" alt="" width="22" height="22"></a>
+    <nav class="hd__prod" aria-label="Flittle products"><a href="/dashboard/">Dashboard</a><a href="/panels/" aria-current="page">Panels</a></nav>
+    <i class="hd__rule" aria-hidden="true"></i>
+    <nav class="hd__nav" aria-label="Sections">
+      <a href="#personas">Personas</a><a href="#validation">Validation</a><a href="#record">Track record</a><a href="#simulator">Simulator</a><a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn btn--main btn--sm" href="#contact">Talk to us</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- hero: the study is the hero -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <h1 class="hero__title" id="hero-title">Test ideas on AI shoppers.<span> Checked against real ones.</span></h1>
+      <div class="hero__side">
+        <p>Run ad lines, product ideas, prices and offers past AI personas built from real Indian consumer data, and from your own sales history if you share it. Real people answer the same questions in every anchored study, so your report says how close the panel came.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--main" href="#contact">Talk to us <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#record">See the accuracy record</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="app" data-app aria-label="Interactive example study with made-up data" role="region">
+      <div class="app__top">
+        <div class="app__org">
+          <span class="app__logo" aria-hidden="true">DM</span>
+          <span><b>Demo Masala Co.</b><small>Example brand · made-up data</small></span>
+        </div>
+        <div class="app__status" data-status><i class="live-dot is-idle" aria-hidden="true"></i><span data-statustext>Panel ready</span></div>
+        <p class="sr-only" aria-live="polite" data-announce></p>
+      </div>
+
+      <div class="app__setup">
+        <fieldset class="step">
+          <legend><span class="step__n">1</span>What are you testing?</legend>
+          <div class="types">
+            <label class="type"><input type="radio" name="study" value="ad" checked><svg class="ic"><use href="#i-quote"/></svg><span><b>Ad line test</b><small>4 taglines</small></span></label>
+            <label class="type"><input type="radio" name="study" value="concept"><svg class="ic"><use href="#i-box"/></svg><span><b>Concept test</b><small>2 pack designs</small></span></label>
+            <label class="type"><input type="radio" name="study" value="price"><svg class="ic"><use href="#i-rupee"/></svg><span><b>Price ladder</b><small>₹49 to ₹79</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="step__n">2</span>Who should answer?</legend>
+          <div class="segs" data-segs></div>
+          <p class="seg-count" data-segcount aria-live="polite"></p>
+        </fieldset>
+
+        <div class="step step--run">
+          <p class="step__legend"><span class="step__n">3</span>Run it</p>
+          <button class="switch" type="button" role="switch" aria-checked="false" data-anchor aria-describedby="anchor-help">
+            <span class="switch__track" aria-hidden="true"><i></i></span>
+            <span class="switch__label">Add real anchor sample</span>
+          </button>
+          <p class="switch__help" id="anchor-help">About 100 real people answer the same questions. Corrects the panel and adds an accuracy score.</p>
+          <button class="btn btn--run" type="button" data-run><svg class="ic"><use href="#i-play"/></svg><span data-runlabel>Run study</span></button>
+        </div>
+      </div>
+
+      <div class="app__main">
+        <div class="res">
+          <figure class="panel res__chart">
+            <figcaption class="res__cap">
+              <b data-qtitle>Which line makes you most likely to buy?</b>
+              <span data-qsub>share choosing it first</span>
+            </figcaption>
+            <div class="ranks" data-ranks></div>
+            <div class="res__foot">
+              <ul class="key" data-key aria-label="Chart key"></ul>
+              <p class="res__verdict" data-verdict aria-live="polite"></p>
+            </div>
+          </figure>
+
+          <div class="res__meters">
+            <div class="panel meter">
+              <span class="meter__k">How much personas disagreed</span>
+              <div class="meter__bar" data-disbar aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <b class="meter__v" data-disval>–</b>
+              <span class="meter__note" data-disnote>Run the study to see this.</span>
+            </div>
+            <div class="panel meter meter--acc" data-acc>
+              <span class="meter__k">Accuracy for this study</span>
+              <b class="meter__v" data-accval>Needs the anchor sample</b>
+              <span class="meter__note" data-accnote>Turn on “Add real anchor sample” to compare the panel with real answers.</span>
+            </div>
+          </div>
+
+          <div class="panel res__segs">
+            <div class="panel__h"><b>By segment</b><span data-segsub>persona answers</span></div>
+            <div class="tbl-wrap" tabindex="0" role="group" aria-label="Results by segment, scrollable"><table class="tbl seg-tbl" data-segtbl></table></div>
+            <p class="flag" data-flag hidden></p>
+          </div>
+
+          <div class="panel quotes">
+            <div class="panel__h"><b>Persona answers</b><span data-qcount>0 shown</span></div>
+            <ol class="quotes__list" data-quotes aria-live="off"></ol>
+          </div>
+        </div>
+      </div>
+      <span class="app__tag">Example data</span>
+    </div>
+    <p class="hero__hint">This is a working demo with made-up data. Pick a test, change who answers, run it, then add the real anchor sample.</p>
+  </section>
+
+  <!-- how personas are built -->
+  <section class="sec wrap" id="personas" aria-labelledby="personas-h">
+    <div class="sec__head">
+      <h2 id="personas-h">Built from how Indians actually shop, not from a prompt.</h2>
+      <p>A generic AI asked to “act like a homemaker in Indore” gives you a stereotype. Our personas start from real consumer signals: what people buy, what they pay, what they complain about and in which language. Each one has a city tier, region, language, age, income and household role, mixed in the proportions of the people you sell to. If you share your order history, we weight the panel to match your actual customers.</p>
+    </div>
+    <div class="flow" data-flow>
+      <ul class="flow__col flow__in">
+        <li data-node="in">Product reviews on Indian marketplaces</li>
+        <li data-node="in">Prices and pack sizes, online and in stores</li>
+        <li data-node="in">Public forum and social posts, names removed</li>
+        <li data-node="in">Census-style demographics by city tier</li>
+        <li data-node="in">Text in Hindi, Marathi, Tamil, Bengali, English…</li>
+        <li data-node="in" class="is-own">Your own orders and campaigns, if you share them</li>
+      </ul>
+      <div class="flow__core" data-node="core">
+        <b>Persona profile</b>
+        <dl class="profile">
+          <div><dt>City</dt><dd>Indore · Tier 2 · Central</dd></div>
+          <div><dt>Language</dt><dd>Hindi, some English</dd></div>
+          <div><dt>Age</dt><dd>38</dd></div>
+          <div><dt>Household</dt><dd>cooks for 5, decides groceries</dd></div>
+          <div><dt>Income</dt><dd>₹6–9 lakh a year</dd></div>
+          <div><dt>Habits</dt><dd>buys masala monthly at the kirana; switches brands for offers</dd></div>
+        </dl>
+        <p class="profile__note">Example persona. Built from patterns across many people, never from one real person.</p>
+      </div>
+      <ul class="flow__col flow__out">
+        <li data-node="out"><b>Your panel</b>the segments you sell to, weighted to match your real customers</li>
+        <li data-node="out"><b>Answers in their language</b>with an English gloss</li>
+        <li data-node="out"><b>Ranges, not single numbers</b>and how much personas disagreed</li>
+        <li data-node="out"><b>Low-confidence flags</b>where synthetic answers are weak</li>
+      </ul>
+      <svg class="flow__wires" data-wires aria-hidden="true"></svg>
+    </div>
+  </section>
+
+  <!-- validation protocol -->
+  <section class="sec wrap" id="validation" aria-labelledby="validation-h">
+    <div class="sec__head">
+      <h2 id="validation-h">Proved on your own past campaigns before you use it.</h2>
+      <p>Don’t take the panel on faith. Before your first live decision, we test it on decisions you have already made, with the outcomes hidden from it, and show you predicted next to actual.</p>
+    </div>
+    <div class="proto">
+      <ol class="proto__steps">
+        <li><span class="steps__n">1</span><b>Distribution fit</b><p>We check that the synthetic population looks like your real customers: order frequency, basket size, how long they have bought from you, and where they live. You see the comparison side by side.</p></li>
+        <li><span class="steps__n">2</span><b>Blind backtest</b><p>We hide the results of two or three of your past price changes or promotions, run them on the panel, and compare its predicted range with what actually happened. Misses are reported.</p></li>
+        <li><span class="steps__n">3</span><b>Live calibration</b><p>After you run your first real campaign with the panel’s advice, its results go back in. The ranges tighten as your own evidence builds up.</p></li>
+      </ol>
+      <figure class="panel bt" data-backtest>
+        <figcaption class="bt__cap"><span><b>Historical validation report</b><span>Demo Masala Co. · three past decisions, outcomes hidden from the panel</span></span><span class="app__tag app__tag--inline">Example data</span></figcaption>
+        <div class="bt__rows" data-btrows></div>
+        <ul class="key key--bt">
+          <li><i class="k-band"></i>Panel’s predicted range</li>
+          <li><i class="k-est"></i>Expected</li>
+          <li><i class="k-real"></i>What actually happened</li>
+        </ul>
+        <p class="bt__sum" data-btsum></p>
+      </figure>
+    </div>
+    <p class="audit"><b>No data, or not enough?</b> In the first week we audit what you have, usually 6 to 12 months of order and campaign history. If it is too thin to backtest, we tell you then, and the panel runs on public signals plus a real anchor sample instead.</p>
+  </section>
+
+  <!-- anchor sample -->
+  <section class="sec sec--split wrap" id="anchor" aria-labelledby="anchor-h">
+    <div class="sec__head">
+      <h2 id="anchor-h">A hundred real people keep the panel honest.</h2>
+      <p>In every anchored study, a small group of real respondents, usually about 100, answers exactly the same questions as the personas. We use their answers twice: to correct the panel where it drifted, and to measure how close it came before the correction.</p>
+      <p>That measurement is the accuracy score in your report. If the panel was far off for your category, you see it, and so do we.</p>
+      <p class="promise">Synthetic answers tell you where to look. Real answers tell you how far to trust them.</p>
+    </div>
+    <figure class="corr" data-corr>
+      <figcaption class="corr__cap"><b>Price ladder · Tier-2 homemakers</b><span>would buy at this price, % · example data</span></figcaption>
+      <div class="corr__grid">
+        <div class="corr__pane">
+          <p class="corr__title">Before: synthetic only</p>
+          <div class="mini" data-mini="before"></div>
+        </div>
+        <div class="corr__pane">
+          <p class="corr__title">After: corrected with real answers</p>
+          <div class="mini" data-mini="after"></div>
+        </div>
+      </div>
+      <ul class="key key--corr">
+        <li><i class="k-ghost"></i>Synthetic estimate</li>
+        <li><i class="k-real"></i>Real anchor sample</li>
+        <li><i class="k-est"></i>Corrected estimate</li>
+        <li><i class="k-band"></i>80% range</li>
+      </ul>
+      <p class="corr__take">In this example the panel overstated how many would buy at ₹69 and ₹79. The real sample caught it, and the ranges got narrower.</p>
+    </figure>
+  </section>
+
+  <!-- accuracy record -->
+  <section class="sec wrap" id="record" aria-labelledby="record-h">
+    <div class="sec__head">
+      <h2 id="record-h">Our track record, misses included.</h2>
+      <p>Weather forecasters publish how often their 70% days actually rain. We will do the same: every anchored study adds a row of what the panel predicted next to what real people said. When the panel picked the wrong winner, the row says miss.</p>
+    </div>
+    <div class="record">
+      <div class="record__note" role="note"><span class="app__tag app__tag--inline">Example data</span><p>The rows and chart below show the format with made-up studies. The real ledger will be published here as studies run, starting with the first one.</p></div>
+      <div class="panel ledger">
+        <div class="panel__h"><b>Ledger</b><span data-ledgersum></span></div>
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Example ledger, scrollable">
+          <table class="tbl ledger__tbl" data-ledger>
+            <caption class="sr-only">Example accuracy ledger: predicted versus real winner for ten made-up studies</caption>
+          </table>
+        </div>
+      </div>
+      <figure class="panel calib">
+        <figcaption class="calib__cap"><b>Predicted vs real share</b><span>every option in every example study · on the line means the panel was exactly right</span></figcaption>
+        <div class="calib__plot" data-calib></div>
+        <p class="calib__sum" data-calibsum></p>
+      </figure>
+    </div>
+    <p class="loop"><b>Closing the loop, if you want it.</b> After launch we can check whether the winning option actually won in the market, using your sales or ad results, and add that to the record too.</p>
+  </section>
+
+  <!-- what-if simulator -->
+  <section class="sec wrap" id="simulator" aria-labelledby="sim-h">
+    <div class="sec__head">
+      <h2 id="sim-h">Then keep it as a <span class="nowrap">what-if</span> simulator for your team.</h2>
+      <p>Once the panel is validated on your history, we can ship it as a private web app with a login for each person. Founders, pricing and growth leads move the levers and see revenue, margin and churn by segment, always as a range, before any change goes live.</p>
+    </div>
+    <div class="sim" data-sim>
+      <div class="sim__levers">
+        <div class="lever">
+          <label for="sim-price">List price change</label>
+          <output for="sim-price" data-out="price">+10%</output>
+          <input type="range" id="sim-price" min="-10" max="20" step="1" value="10" data-lever="price">
+          <span class="lever__ends"><span>−10%</span><span>+20%</span></span>
+        </div>
+        <div class="lever">
+          <label for="sim-disc">Festive discount depth</label>
+          <output for="sim-disc" data-out="disc">0%</output>
+          <input type="range" id="sim-disc" min="0" max="30" step="5" value="0" data-lever="disc">
+          <span class="lever__ends"><span>none</span><span>30% off</span></span>
+        </div>
+        <fieldset class="lever">
+          <legend>Pack</legend>
+          <div class="seg-ctl">
+            <label><input type="radio" name="sim-pack" value="single" checked><span>Single pack</span></label>
+            <label><input type="radio" name="sim-pack" value="bundle"><span>2-pack bundle</span></label>
+          </div>
+        </fieldset>
+        <p class="sim__flag" data-simflag hidden><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><span>Outside the range of your past price changes and offers. The range is wider here; treat it as a rough guide.</span></p>
+      </div>
+      <div class="sim__out">
+        <div class="sim__metrics" data-simmetrics aria-live="polite"></div>
+        <div class="tbl-wrap"><table class="tbl sim__tbl" data-simtbl><caption class="sr-only">Expected change by customer segment, example data</caption></table></div>
+        <p class="sim__note">Expected change over the next 90 days compared with today, with downside and best case. Example model with made-up numbers.</p>
+      </div>
+      <span class="app__tag">Example data</span>
+    </div>
+  </section>
+
+  <!-- good for / not good for -->
+  <section class="sec wrap" id="fit" aria-labelledby="fit-h">
+    <div class="sec__head">
+      <h2 id="fit-h">Use it to narrow down. Not to sign off.</h2>
+      <p>Panels are for early screening. They tell you what is worth testing with real people. They do not replace full market research, and every report says so.</p>
+    </div>
+    <div class="fit">
+      <div class="fit__col">
+        <h3><svg class="ic"><use href="#i-check"/></svg>Good for</h3>
+        <ul>
+          <li>Narrowing 20 ad lines down to the 3 worth producing</li>
+          <li>Comparing product concepts before you pay for design</li>
+          <li>Finding a rough price range and where demand drops</li>
+          <li>Comparing price changes, discounts and bundles on your own customers</li>
+          <li>Pack and name tests</li>
+          <li>Hearing likely objections, in the shopper’s own words</li>
+          <li>Deciding what to put in front of real people next</li>
+        </ul>
+      </div>
+      <div class="fit__col fit__col--no">
+        <h3><svg class="ic"><use href="#i-x"/></svg>Not good for</h3>
+        <ul>
+          <li>A final go or no-go on a national launch</li>
+          <li>Exact market sizes or sales forecasts</li>
+          <li>Groups with little online footprint, such as rural shoppers over 50, without real fieldwork</li>
+          <li>Health, safety or financial claims that need testing with real people</li>
+          <li>Watching how people actually use a product</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ordering -->
+  <section class="sec wrap" id="process" aria-labelledby="process-h">
+    <div class="sec__head">
+      <h2 id="process-h">How ordering works</h2>
+    </div>
+    <ol class="steps steps--5">
+      <li><span class="steps__n">1</span><b>Brief call</b><p>What you are choosing between, who you sell to and what decision the study should help with.</p></li>
+      <li><span class="steps__n">2</span><b>Data audit</b><p>In week one we check any order and campaign history you share. If it is too thin, we say so before building on it.</p></li>
+      <li><span class="steps__n">3</span><b>Panel design</b><p>We pick segments, languages and questions with you, backtest on your past decisions, and flag groups the panel can’t judge well.</p></li>
+      <li><span class="steps__n">4</span><b>Run</b><p>The synthetic panel answers. With an anchor, real respondents answer the same questions in parallel.</p></li>
+      <li><span class="steps__n">5</span><b>Report</b><p>Ranked results with ranges, the accuracy score, and our recommendation of what to test for real.</p></li>
+    </ol>
+  </section>
+
+  <!-- pricing -->
+  <section class="sec wrap" id="pricing" aria-labelledby="pricing-h">
+    <div class="sec__head">
+      <h2 id="pricing-h">Two study types, plus a simulator if you want to keep it.</h2>
+      <p>Studies are quoted per study. The price depends on how many options you test, how many segments and languages you need, and the size of the real sample. We quote after the call, before any work starts.</p>
+    </div>
+    <div class="plans plans--3">
+      <div class="plan">
+        <b>Synthetic only</b>
+        <span class="plan__time">usually within 48 hours</span>
+        <p>The fastest way to sort rough ideas. No accuracy score, because nothing is checked against real people.</p>
+        <ul>
+          <li>Persona panel across your segments</li>
+          <li>Ranked results with ranges</li>
+          <li>Disagreement and low-confidence flags</li>
+          <li>Persona quotes in their own language</li>
+        </ul>
+      </div>
+      <div class="plan plan--mid">
+        <b>Synthetic + real anchor <em>Recommended</em></b>
+        <span class="plan__time">longer, depending on fieldwork</span>
+        <p>Everything in synthetic only, checked and corrected against real people. We confirm the date before we start.</p>
+        <ul>
+          <li>About 100 paid, consenting real respondents</li>
+          <li>Results corrected with their answers</li>
+          <li>An accuracy score for your study</li>
+          <li>What we recommend testing for real next</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <b>Simulator + recalibration</b>
+        <span class="plan__time">a setup, then monthly or quarterly</span>
+        <p>Your panel, built on your own order history and kept as a what-if web app for your team.</p>
+        <ul>
+          <li>Week-one data audit</li>
+          <li>Historical validation report on 2 or 3 past decisions</li>
+          <li>What-if web app with a login for each person</li>
+          <li>Recalibration on fresh sales data, monthly or quarterly</li>
+        </ul>
+      </div>
+    </div>
+    <p class="plans__after">Optional for any of them: an after-launch check of whether the winner won in the market. Your study joins the public record only with your permission, by category, with no brand names.</p>
+  </section>
+
+  <!-- ground rules -->
+  <section class="sec wrap" id="rules" aria-labelledby="rules-h">
+    <div class="sec__head">
+      <h2 id="rules-h">Ground rules</h2>
+    </div>
+    <ul class="uses">
+      <li><b>Synthetic, and labelled as such</b><span>Every chart, quote and number from the panel is marked as synthetic, in the report and anywhere we show it.</span></li>
+      <li><b>No AI answers passed off as people</b><span>We never present a persona’s answer as something a real person said. Real respondents’ answers are kept separate.</span></li>
+      <li><b>No personal data in personas</b><span>Personas are built from aggregated and public signals with names and handles removed. No persona is a copy of a real person.</span></li>
+      <li><b>Your customer data stays yours</b><span>We ask for order history without names, phone numbers or addresses. It is used only for your panel, never for anyone else’s, and deleted when you ask.</span></li>
+      <li><b>Real respondents are paid and consent</b><span>They know what the study is for, they are paid for their time and they can stop at any point.</span></li>
+      <li><b>Misses get published</b><span>The accuracy record shows the studies where the panel was wrong, not only the ones where it was right.</span></li>
+    </ul>
+  </section>
+
+  <!-- close -->
+  <section class="close wrap" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">What do you want to test before you spend on it?</h2>
+    <p>Message us on LinkedIn with the ad lines, concepts or prices you are choosing between and who you sell to. We reply within a day.</p>
+    <div class="close__ctas">
+      <a class="btn btn--main btn--lg" href="https://www.linkedin.com/company/flittle/" target="_blank" rel="noopener">Message us on LinkedIn <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost btn--lg" href="/">More about Flittle</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ft wrap">
+  <span>© <span data-year>2026</span> Flittle</span>
+  <span>The demo study and the ledger are made-up example data.</span>
+  <span>Also from Flittle: <a href="/dashboard/">Dashboard</a></span>
+  <a href="/">flittle.space</a>
+</footer>
+</body>
+</html>

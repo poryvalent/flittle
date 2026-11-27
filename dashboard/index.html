@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flittle Dashboard: your market on one screen</title>
+<meta name="description" content="Flittle builds and runs a private data dashboard for your team: competitor prices, stock, reviews and more, collected by pipelines that repair themselves when websites change.">
+<meta name="theme-color" content="#06070a">
+<link rel="canonical" href="https://flittle.space/dashboard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flittle">
+<meta property="og:title" content="Flittle Dashboard">
+<meta property="og:description" content="Flittle builds and runs a private data dashboard for your team: competitor prices, stock, reviews and more, collected by pipelines that repair themselves when websites change.">
+<meta property="og:url" content="https://flittle.space/dashboard/">
+<meta property="og:image" content="https://flittle.space/dashboard/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/products.css">
+<link rel="stylesheet" href="/dashboard/dash.css">
+<script type="module" src="/dashboard/dash.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-grid" viewBox="0 0 20 20"><rect x="3" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 20 20"><path d="M3 4.2V9l7.6 7.6a1.4 1.4 0 0 0 2 0l4-4a1.4 1.4 0 0 0 0-2L9 3H4.2A1.2 1.2 0 0 0 3 4.2Z"/><circle cx="6.6" cy="6.6" r="1.2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 20 20"><path d="M5 2.8h6.5L15 6.3v10.5a.9.9 0 0 1-.9.9H5.9a.9.9 0 0 1-.9-.9Z"/><path d="M11.3 2.8v3.7H15M7.5 10h5M7.5 13h5"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 20 20"><path d="M10 17.5V9.5"/><path d="M10 10.5c0-3.5-2.4-5.5-6-5.5 0 3.5 2.4 5.5 6 5.5Z"/><path d="M10 9c0-3.2 2.2-5.2 6-5.2 0 3.2-2.2 5.2-6 5.2Z"/><path d="M6 17.5h8"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 20 20"><circle cx="4.5" cy="5" r="2"/><circle cx="4.5" cy="15" r="2"/><circle cx="15.5" cy="10" r="2"/><path d="M6.5 5h2.5a2 2 0 0 1 2 2v1a2 2 0 0 0 2 2M6.5 15h2.5a2 2 0 0 0 2-2v-1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 20 20"><circle cx="7.5" cy="7" r="2.8"/><path d="M2.5 16.5c.5-2.8 2.5-4.3 5-4.3s4.5 1.5 5 4.3"/><path d="M12.8 4.5a2.6 2.6 0 0 1 0 5M14.5 12.4c1.6.5 2.7 1.9 3 4.1"/></symbol>
+    <symbol id="i-box" viewBox="0 0 20 20"><path d="m10 2.8 6.5 3.3v7.8L10 17.2l-6.5-3.3V6.1Z"/><path d="m3.5 6.1 6.5 3.3 6.5-3.3M10 9.4v7.8"/></symbol>
+    <symbol id="i-star" viewBox="0 0 20 20"><path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 20 20"><path d="M5 13.5V9a5 5 0 0 1 10 0v4.5l1.3 1.5H3.7Z"/><path d="M8.3 17.2a1.9 1.9 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 20 20"><path d="M11 2.5 4.5 11h5l-1 6.5L15.5 9h-5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="hd">
+  <div class="hd__bar">
+    <a class="hd__tile" href="/" aria-label="Flittle home"><img src="/favicon.svg" alt="" width="22" height="22"></a>
+    <nav class="hd__prod" aria-label="Flittle products"><a href="/dashboard/" aria-current="page">Dashboard</a><a href="/panels/">Panels</a></nav>
+    <i class="hd__rule" aria-hidden="true"></i>
+    <nav class="hd__nav" aria-label="Sections">
+      <a href="#pipeline">How it works</a><a href="#alerts">Alerts</a><a href="#healing">Self-healing</a><a href="#pricing">Plans</a>
+    </nav>
+    <a class="btn btn--main btn--sm" href="#contact">Talk to us</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- hero: the product is the hero -->
+  <section class="hero wrap">
+    <div class="hero__copy">
+      <h1 class="hero__title">Your market on one screen.<span> Fresh every morning.</span></h1>
+      <div class="hero__side">
+        <p>Tell us what you track by hand today. We find the sources, build the pipelines and run a private dashboard your whole team logs into. Alerts reach you on WhatsApp, Slack or email, and when a website changes, the pipeline repairs itself.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--main" href="#contact">Talk to us <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#pricing">See plans</a>
+        </div>
+        <ul class="hero__terms"><li>Live in 14 days</li><li>Fixed quote</li><li>Your data, exportable any time</li></ul>
+      </div>
+    </div>
+
+    <div class="app" data-app data-role="owner" aria-label="Interactive example dashboard with made-up data">
+      <div class="app__top">
+        <div class="app__org">
+          <span class="app__logo" aria-hidden="true">DS</span>
+          <span><b>Demo Skin Co.</b><small>Example company · made-up data</small></span>
+        </div>
+        <div class="app__status" data-hstatus><i class="live-dot" aria-hidden="true"></i><span><b data-hhealthy>12/12</b> sources healthy</span><span class="app__next">verified <b data-verified>just now</b></span></div>
+        <button class="app__bell" type="button" aria-label="Alerts"><svg class="ic"><use href="#i-bell"/></svg><span data-bellcount>3</span></button>
+      </div>
+
+      <nav class="app__side" aria-label="Dashboard views" role="tablist">
+        <button role="tab" aria-selected="true" data-view="overview"><svg class="ic"><use href="#i-grid"/></svg><span>Overview</span></button>
+        <button role="tab" aria-selected="false" data-view="prices"><svg class="ic"><use href="#i-tag"/></svg><span>Competitor prices</span></button>
+        <button role="tab" aria-selected="false" data-view="stock"><svg class="ic"><use href="#i-box"/></svg><span>Stock</span></button>
+        <button role="tab" aria-selected="false" data-view="reviews"><svg class="ic"><use href="#i-star"/></svg><span>Reviews</span></button>
+        <button role="tab" aria-selected="false" data-view="alerts"><svg class="ic"><use href="#i-bell"/></svg><span>Alert rules</span></button>
+        <button role="tab" aria-selected="false" data-view="sources"><svg class="ic"><use href="#i-flow"/></svg><span>Sources</span><i class="side__flag" data-srcflag hidden></i></button>
+        <button role="tab" aria-selected="false" data-view="team"><svg class="ic"><use href="#i-users"/></svg><span>Team</span></button>
+        <div class="whoami">
+          <label for="who">Logged in as</label>
+          <select id="who" data-who>
+            <option value="owner">Asha Mehta · Founder</option>
+            <option value="growth">Neha Iyer · Growth</option>
+            <option value="ops">Ravi Kulkarni · Ops</option>
+            <option value="finance">Imran Shaikh · Finance</option>
+          </select>
+        </div>
+      </nav>
+
+      <div class="app__main">
+        <!-- overview -->
+        <section class="view" data-panel="overview" role="tabpanel" aria-label="Overview">
+          <div class="kpis">
+            <div class="kpi"><span class="kpi__k">Lowest rival price · Vitamin C serum</span><b class="kpi__v">₹449</b><span class="kpi__d is-down">▼ 18.2% this week</span></div>
+            <div class="kpi"><span class="kpi__k">Your rating · all marketplaces</span><b class="kpi__v" data-kpi="rating">4.28★</b><span class="kpi__d" data-kpi="ratingnote">this week</span></div>
+            <div class="kpi"><span class="kpi__k">Out of stock on quick-commerce</span><b class="kpi__v" data-kpi="stock">5</b><span class="kpi__d is-hot" data-kpi="stocknote">app listings</span></div>
+            <div class="kpi"><span class="kpi__k">Sources healthy</span><b class="kpi__v" data-kpi="health">12/12</b><span class="kpi__d" data-kpi="healthnote">all ran on time</span></div>
+          </div>
+          <div class="ov">
+            <figure class="panel chart-panel">
+              <figcaption><b>Rivals' average discount</b><span>% off MRP across their range · last 60 days</span></figcaption>
+              <div class="chart" data-chart="overview"></div>
+              <div class="legend" data-legend="overview"></div>
+            </figure>
+            <div class="panel feed">
+              <div class="panel__h"><b>Alerts</b><span>today</span></div>
+              <ol class="feed__list" data-feed aria-live="polite"></ol>
+            </div>
+          </div>
+          <div class="panel health">
+            <div class="panel__h"><b>Source health</b><button class="btn btn--break" type="button" data-break><svg class="ic"><use href="#i-bolt"/></svg>Simulate a website change</button></div>
+            <ul class="pills" data-pills></ul>
+          </div>
+        </section>
+
+        <!-- prices -->
+        <section class="view" data-panel="prices" role="tabpanel" aria-label="Competitor prices" hidden>
+          <figure class="panel chart-panel">
+            <figcaption><b>Vitamin C serum 30 ml, selling price</b><span>₹ · your price vs three rivals · 30 days</span></figcaption>
+            <div class="chart" data-chart="prices"></div>
+            <div class="legend" data-legend="prices"></div>
+          </figure>
+          <div class="panel">
+            <div class="panel__h"><b>All products · 4 sellers</b><div class="exports"><button class="btn btn--quiet" type="button" data-export="Excel">Excel</button><button class="btn btn--quiet" type="button" data-export="CSV">CSV</button><button class="btn btn--quiet" type="button" data-export="Google Sheets">Sync to Google Sheets</button></div></div>
+            <div class="tbl-wrap"><table class="tbl" data-table="prices"></table></div>
+          </div>
+        </section>
+
+        <!-- stock -->
+        <section class="view" data-panel="stock" role="tabpanel" aria-label="Stock" hidden>
+          <div class="panel__h panel__h--bare"><b>Your products on quick-commerce</b><span>3 apps · 5 cities · checked every 2 hours</span></div>
+          <div class="panel tbl-wrap"><table class="tbl" data-table="stock"></table></div>
+          <p class="note">A missing listing usually means the app's dark store ran out. Ops gets a Slack message when it hits 2 or more apps in a city.</p>
+        </section>
+
+        <!-- reviews -->
+        <section class="view" data-panel="reviews" role="tabpanel" aria-label="Reviews" hidden>
+          <figure class="panel chart-panel">
+            <figcaption><b data-reviewtitle>Niacinamide serum</b><span>average rating across marketplaces · 60 days · pick a row to chart it</span></figcaption>
+            <div class="chart" data-chart="reviews"></div>
+          </figure>
+          <div class="panel tbl-wrap"><table class="tbl tbl--pick" data-table="reviews"></table></div>
+        </section>
+
+        <!-- alert rules -->
+        <section class="view" data-panel="alerts" role="tabpanel" aria-label="Alert rules" hidden>
+          <div class="panel__h panel__h--bare"><b>Alert rules</b><span>each rule goes to the right person, on their channel</span></div>
+          <div class="panel tbl-wrap"><table class="tbl" data-table="rules"></table></div>
+          <p class="note">Rules are set up with you during the build, and you can change them any time.</p>
+        </section>
+
+        <!-- sources -->
+        <section class="view" data-panel="sources" role="tabpanel" aria-label="Sources" hidden>
+          <div class="panel__h panel__h--bare"><b>Pipelines</b><button class="btn btn--break" type="button" data-break><svg class="ic"><use href="#i-bolt"/></svg>Simulate a website change</button></div>
+          <div class="panel tbl-wrap"><table class="tbl" data-table="sources"></table></div>
+          <div class="panel log"><div class="panel__h"><b>Repair log</b><span>what the pipeline did, in plain words</span></div><ol class="log__list" data-log><li class="log__empty">Nothing to repair. Press “Simulate a website change” to break a source.</li></ol></div>
+        </section>
+
+        <!-- team -->
+        <section class="view" data-panel="team" role="tabpanel" aria-label="Team" hidden>
+          <div class="panel__h panel__h--bare"><b>Team · <span data-seats>4 of 15 logins used</span></b><button class="btn btn--quiet" type="button" data-invite><svg class="ic"><use href="#i-plus"/></svg>Invite teammate</button></div>
+          <div class="panel tbl-wrap"><table class="tbl" data-table="team"></table></div>
+          <p class="note">Switch “Logged in as” in the sidebar to see what each person can open.</p>
+        </section>
+
+        <!-- locked -->
+        <section class="view locked" data-panel="locked" role="tabpanel" aria-label="No access" hidden>
+          <svg class="ic ic--xl"><use href="#i-lock"/></svg>
+          <b>Not part of <span data-lockedwho>this</span> login.</b>
+          <p>The owner decides who sees what. Ask them for access.</p>
+        </section>
+      </div>
+      <span class="app__tag">Example data</span>
+    </div>
+    <p class="hero__hint">This is a working demo. Click the tabs, change who is logged in, or break a source and watch it repair.</p>
+  </section>
+
+  <!-- pipeline -->
+  <section class="sec wrap" id="pipeline">
+    <div class="sec__head">
+      <h2>From scattered websites to one screen.</h2>
+      <p>You tell us where the numbers live today: rival websites, marketplaces, apps, PDFs, your own store and spreadsheets. We collect them on a schedule, check them, clean them and put them in one place.</p>
+    </div>
+    <div class="flow" data-flow>
+      <ul class="flow__col flow__in">
+        <li data-node="in">Competitor websites</li>
+        <li data-node="in">Marketplaces and quick-commerce apps</li>
+        <li data-node="in">Reviews, ad libraries and search results</li>
+        <li data-node="in">Supplier PDFs and price lists</li>
+        <li data-node="in">Your Shopify, Excel or Tally data</li>
+      </ul>
+      <div class="flow__core" data-node="core">
+        <b>Flittle pipeline</b>
+        <ol>
+          <li><span>Collect</span>on your schedule, from every 15 minutes to once a day</li>
+          <li><span>Check</span>row counts, prices in range, nothing missing</li>
+          <li><span>Clean</span>same names, units and currency everywhere</li>
+          <li><span>Store</span>full history, so you see trends, not just today</li>
+        </ol>
+      </div>
+      <ul class="flow__col flow__out">
+        <li data-node="out"><b>Dashboard</b>a login for every employee</li>
+        <li data-node="out"><b>Alerts</b>on WhatsApp, Slack or email, when a number crosses your limit</li>
+        <li data-node="out"><b>Monday digest</b>the week in one email, for leadership</li>
+        <li data-node="out"><b>Exports</b>Excel, CSV, Google Sheets sync, or an API</li>
+      </ul>
+      <svg class="flow__wires" data-wires aria-hidden="true"></svg>
+    </div>
+  </section>
+
+  <!-- self-healing -->
+  <section class="sec sec--split wrap" id="healing">
+    <div class="sec__head">
+      <h2>Websites change. Most scrapers break quietly. Ours notice.</h2>
+      <p>A competitor redesigns their site and a normal scraper starts returning nothing, or worse, wrong numbers. You find out weeks later. Our pipelines check every run against the last good one. When the page has changed, they find the data again on their own and test the fix before using it.</p>
+      <p class="promise">If a fix needs a person, we make it within 24 hours and tell you what happened.</p>
+    </div>
+    <div class="replay" data-replay>
+      <div class="replay__h"><span>competitor-b · price pipeline</span><button class="btn btn--quiet btn--sm" type="button" data-replaybtn>Replay</button></div>
+      <ol class="replay__log" data-replaylog></ol>
+    </div>
+  </section>
+
+  <!-- push -->
+  <section class="sec wrap" id="alerts">
+    <div class="sec__head">
+      <h2>Nobody has to remember to check.</h2>
+      <p>Set a rule once: a rival cuts a price by 10%, a product goes out of stock in a city, your rating slips below 4. The message reaches the right person on WhatsApp, Slack or email within minutes of the run. Leadership gets the week's summary every Monday morning.</p>
+    </div>
+    <div class="msgs">
+      <figure class="msg">
+        <figcaption>WhatsApp · to Neha, Growth</figcaption>
+        <div class="msg__bubble"><b>Price alert</b><p>Rival B cut Vitamin C serum 30 ml to <span class="num">₹449</span> (−18.2%). You are at <span class="num">₹599</span>, now 33% above the cheapest.</p><span class="msg__link">Open in dashboard</span><time class="num">07:41</time></div>
+      </figure>
+      <figure class="msg">
+        <figcaption>Slack · #ops-stock</figcaption>
+        <div class="msg__bubble msg__bubble--flat"><b>Out of stock in Bengaluru</b><p>Sunscreen SPF 50 is missing on 2 of 3 quick-commerce apps. Your warehouse sheet shows <span class="num">1,240</span> units in stock.</p><span class="msg__link">View stock</span><time class="num">07:30</time></div>
+      </figure>
+      <figure class="msg">
+        <figcaption>Email · Monday digest, to Asha</figcaption>
+        <div class="msg__bubble msg__bubble--mail"><b>Your market, week of 23 Nov</b>
+          <ul><li>Rival B is running its biggest sale in 60 days</li><li>Rival A launched 2 products and 14 new ads</li><li>“Pump leaks” is now the top complaint on niacinamide serum</li><li>All 12 sources ran every day; 1 repaired itself</li></ul>
+        </div>
+      </figure>
+    </div>
+    <p class="msgs__note">Example messages with made-up data.</p>
+  </section>
+
+  <!-- logins -->
+  <section class="sec sec--split sec--flip wrap" id="logins">
+    <div class="sec__head">
+      <h2>A login for everyone. Each person sees what they need.</h2>
+      <p>Growth watches rival prices and reviews. Ops watches stock. The founder sees everything. You add people, set what they can open, and remove access the day someone leaves. It works on a phone too.</p>
+      <ul class="ticks">
+        <li><svg class="ic"><use href="#i-check"/></svg>Individual logins, no shared passwords</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Access by role, changed in seconds</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Hosted for you, nothing to install</li>
+      </ul>
+    </div>
+    <div class="matrix-wrap">
+      <table class="matrix" data-matrix>
+        <caption class="sr-only">Example of which roles can open which views</caption>
+      </table>
+    </div>
+  </section>
+
+  <!-- use cases -->
+  <section class="sec wrap" id="track">
+    <div class="sec__head">
+      <h2>What teams ask us to track</h2>
+      <p>If someone in your office copies numbers from a website into Excel every week, it belongs on the dashboard.</p>
+    </div>
+    <ul class="uses">
+      <li><b>Competitor prices and sales</b><span>Every product, every seller, every morning. See who cut prices or started a sale before your customers tell you.</span></li>
+      <li><b>Stock and availability</b><span>Where your products are missing across marketplaces, quick-commerce apps and cities, while there is still time to restock.</span></li>
+      <li><b>Ratings and reviews</b><span>Your rating against rivals, and the complaints that keep coming up, grouped so you can fix the product.</span></li>
+      <li><b>Rival launches and ads</b><span>New products, new ads and price moves from the brands you compete with.</span></li>
+      <li><b>Supplier and input prices</b><span>Packaging, raw material and freight rates from price lists and PDFs, so cost changes don't surprise you.</span></li>
+      <li><b>Tenders, leads and listings</b><span>For B2B teams: new tenders, dealers and directory listings, matched to what you sell.</span></li>
+      <li><b>Your own numbers</b><span>Orders, stock and sales from Shopify, Excel or Tally next to the market data, so you can compare the two.</span></li>
+    </ul>
+  </section>
+
+  <!-- process -->
+  <section class="sec wrap" id="process">
+    <div class="sec__head">
+      <h2>How ordering works</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="steps__n">1</span><b>Call</b><p>A short call about what you track by hand today and who needs to see it.</p></li>
+      <li><span class="steps__n">2</span><b>Spec</b><p>We list the sources, how often each updates, who sees what and which alerts fire. You get a fixed quote and a go-live date.</p></li>
+      <li><span class="steps__n">3</span><b>Build</b><p>Live in 14 days from sign-off. You check it with your real data before it goes live.</p></li>
+      <li><span class="steps__n">4</span><b>Run</b><p>We host it, watch it and fix it every month. Ask for a new source or chart any time.</p></li>
+    </ol>
+  </section>
+
+  <!-- pricing -->
+  <section class="sec wrap" id="pricing">
+    <div class="sec__head">
+      <h2>Pick a plan by sources and speed.</h2>
+      <p>One setup fee to build it, then a monthly plan that covers hosting, monitoring and repairs. Plans differ by how many sources we watch, how often they refresh and how many people log in. We confirm the price on the call, before you commit to anything.</p>
+    </div>
+    <div class="plans">
+      <div class="plan"><b>Starter</b><dl><dt>Sources</dt><dd>up to 5</dd><dt>Refresh</dt><dd>daily</dd><dt>Logins</dt><dd>5</dd><dt>Live in</dt><dd>14 days</dd></dl><p>One team watching one market. Email alerts and the Monday digest.</p></div>
+      <div class="plan plan--mid"><b>Growth</b><dl><dt>Sources</dt><dd>up to 15</dd><dt>Refresh</dt><dd>hourly</dd><dt>Logins</dt><dd>15</dd><dt>Live in</dt><dd>14 days</dd></dl><p>Several teams with their own roles. Alerts on WhatsApp, Slack and email.</p></div>
+      <div class="plan"><b>Scale</b><dl><dt>Sources</dt><dd>30 and up</dd><dt>Refresh</dt><dd>every 15 min</dd><dt>Logins</dt><dd>unlimited</dd><dt>Live in</dt><dd>agreed on the call</dd></dl><p>Company-wide, with API access, webhooks and sync to your CRM.</p></div>
+    </div>
+    <div class="rules">
+      <div>
+        <b>Every plan includes</b>
+        <ul><li>Hosting, and a health check on every source after every run</li><li>Automatic repairs, and manual fixes within 24 hours</li><li>Alerts and the Monday digest</li><li>Excel, CSV and Google Sheets export of all your data</li><li>Your data stays yours: take a full copy if you leave</li></ul>
+      </div>
+      <div>
+        <b>What we won't collect</b>
+        <ul><li>Anything behind someone else's login or paywall</li><li>Personal data about individuals</li><li>Sites whose terms forbid it</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- close -->
+  <section class="close wrap" id="contact">
+    <h2>What does your team copy into Excel every week?</h2>
+    <p>Message us on LinkedIn with what you track, how often you need it and how many people should log in. We reply within a day.</p>
+    <div class="close__ctas">
+      <a class="btn btn--main btn--lg" href="https://www.linkedin.com/company/flittle/" target="_blank" rel="noopener">Message us on LinkedIn <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost btn--lg" href="/">More about Flittle</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ft wrap">
+  <span>© <span data-year>2026</span> Flittle</span>
+  <span>Everything in the demo dashboard is made-up example data.</span>
+  <span>Also from Flittle: <a href="/panels/">Panels</a></span>
+  <a href="/">flittle.space</a>
+</footer>
+</body>
+</html>
