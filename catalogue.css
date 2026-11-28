@@ -27,17 +27,71 @@
 .catalogue__list > li:nth-child(even) .product { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .catalogue__list > li:nth-child(even) .product__shot { order: 2; }
 
+/* The still's frame is one composed transform, driven by registered properties so each part
+   animates on its own: the entry lean (--rx, --sc), the hover lift (--lift) and the pointer tilt
+   (--rx, --ry, set by lib/catalogue-motion.js). */
+@property --rx { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --ry { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --sc { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --open { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
 .product__shot {
   position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-l);
   background: #12141a;
   box-shadow: inset 0 0 0 1px var(--rule), 0 50px 100px -50px rgba(0, 0, 0, .9);
-  transition: transform 700ms var(--ease-expo), box-shadow 700ms var(--ease-expo);
+  transform: perspective(1600px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc));
+  transform-origin: 50% 100%;
+  clip-path: inset(0 0 var(--open) 0 round var(--r-l));
+  transition: --rx 1400ms var(--ease-expo), --ry 900ms var(--ease-expo), --sc 1400ms var(--ease-expo),
+    --lift 700ms var(--ease-expo), --open 1300ms var(--ease-expo), opacity 900ms var(--ease-expo), box-shadow 700ms var(--ease-expo);
+}
+/* while the pointer steers, the tilt follows quickly */
+.product__shot.is-tilting {
+  transition: --rx 300ms var(--ease-out), --ry 300ms var(--ease-out), --sc 1400ms var(--ease-expo),
+    --lift 700ms var(--ease-expo), --open 1300ms var(--ease-expo), opacity 900ms var(--ease-expo), box-shadow 700ms var(--ease-expo);
 }
 .product__shot img {
   display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0;
+  scale: 1.06; translate: 0 var(--pan, 0%); transform-origin: 0 0;
   transition: transform 1200ms var(--ease-expo), filter 700ms var(--ease-out);
   filter: saturate(.92) brightness(.94);
 }
+
+/* ---- entry: the still leans up out of the page and opens top-down under a scan line ---- */
+.js .catalogue__list > li:not(.is-in) .product__shot { --rx: 18deg; --sc: .92; --open: 100%; opacity: 0; }
+.js .catalogue__list > li:not(.is-in) .product__shot { transition-duration: 420ms; }
+/* the scan line rides the opening edge, then fades */
+.product__shot::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 2px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--glow) 20%, #fff 50%, var(--glow) 80%, transparent);
+  box-shadow: 0 0 18px 4px rgba(143, 216, 255, .55), 0 0 60px 12px rgba(143, 216, 255, .18);
+}
+.js .catalogue__list > li.is-in .product__shot::before { animation: product-scan 1300ms var(--ease-expo) both; }
+@keyframes product-scan {
+  0% { top: 0; opacity: 1; }
+  70% { opacity: 1; }
+  100% { top: calc(100% - 2px); opacity: 0; }
+}
+/* the copy slides in from the side away from the still */
+.js .catalogue__list > li:not(.is-in) .product__copy .rv { transform: translate(var(--rv-x, 40px), var(--rv-y)); }
+.js .catalogue__list > li:nth-child(even):not(.is-in) .product__copy .rv { --rv-x: -40px; }
+
+/* ---- the glare that follows the pointer ---- */
+.product__glare {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(220, 240, 255, .16), transparent 55%);
+  transition: opacity 500ms var(--ease-out);
+}
+.product__shot.is-tilting .product__glare { opacity: 1; }
+
+/* ---- the live dot breathes ---- */
+.product__live i { position: relative; }
+.product__live i::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--glow);
+  animation: product-pulse 2.4s var(--ease-out) infinite;
+}
+@keyframes product-pulse { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
 /* the inset ring is drawn over the image, so the screenshot's own edge never shows */
 .product__shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(236, 240, 255, .12); pointer-events: none; }
 .product__live {
@@ -60,7 +114,7 @@
 .product__cta svg { width: calc(var(--u) * 18); height: calc(var(--u) * 18); transition: transform var(--dur-ui) var(--ease-out); }
 
 @media (hover: hover) and (pointer: fine) {
-  .product:hover .product__shot { transform: translateY(calc(var(--u) * -6)); box-shadow: inset 0 0 0 1px var(--rule), 0 60px 110px -50px rgba(0, 0, 0, .95); }
+  .product:hover .product__shot { --lift: calc(var(--u) * -6); box-shadow: inset 0 0 0 1px var(--rule), 0 60px 110px -50px rgba(0, 0, 0, .95), 0 0 0 1px rgba(143, 216, 255, .22); }
   .product:hover .product__shot img { transform: scale(1.025); filter: none; }
   .product:hover .product__cta svg { transform: translateX(4px); }
   .product:hover .product__name { color: #fff; }
@@ -76,6 +130,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .product__shot, .product__shot img, .product__cta svg { transition: none; }
+  .js .catalogue__list > li:not(.is-in) .product__shot { --rx: 0deg; --sc: 1; --open: 0%; opacity: 1; }
+  .product__shot::before, .product__live i::after { animation: none !important; display: none; }
+  .product__shot img { scale: 1; translate: none; }
+  .js .catalogue__list > li:not(.is-in) .product__copy .rv { transform: none; }
 }
 
 /* ---- the story screens beside the bust: a working lookup, a mini study result, plain copy ---- */

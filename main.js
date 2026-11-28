@@ -8,6 +8,7 @@ import { invite } from './lib/boot.js';
 import { initSquircles } from './lib/squircle.js';
 import { initClock } from './lib/header.js';
 import { initReveal } from './lib/reveal.js';
+import { initCatalogueMotion } from './lib/catalogue-motion.js';
 import { initVeil } from './lib/veil.js';
 import { initTone } from './lib/tone.js';
 import { createCloud, MODEL_URL } from './lib/cloud.js';
@@ -28,6 +29,7 @@ try {
 initSquircles();
 initClock();
 initReveal();
+initCatalogueMotion();
 initVeil();
 const tone = initTone();
 
