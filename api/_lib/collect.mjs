@@ -31,7 +31,7 @@ const share = (n, d) => (d ? round((n / d) * 100, 1) : 0);
 const json = (s) => { try { return JSON.parse(s); } catch { return null; } };
 const words = (html) => String(html || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter(Boolean).length;
 
-/** One product reduced to what the analysis needs. Prices in major units (rupees). */
+/** One product reduced to what the analysis needs. Prices in major units of the store's currency. */
 function item(p) {
   const discount = p.compareAt && p.compareAt > p.price ? (p.compareAt - p.price) / p.compareAt : 0;
   return {
@@ -275,7 +275,7 @@ function summarise(host, found, stats) {
 
   return {
     ok: true, supported: true,
-    store: { host, name: found.name || host.replace(/^www\./, ''), platform: found.platform, currency: found.currency || 'INR', url: found.base },
+    store: { host, name: found.name || host.replace(/^www\./, ''), platform: found.platform, currency: found.currency || null, url: found.base },
     counts: {
       products: n, available: items.filter(i => i.available).length, onSale: onSale.length,
       newLast30: launches ? launches.last30 : 0,

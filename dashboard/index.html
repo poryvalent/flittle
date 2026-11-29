@@ -55,7 +55,7 @@
     <nav class="hd__prod" aria-label="Flittle products"><a href="/rival/">Rival Watch</a><a href="/dashboard/" aria-current="page">Dashboard</a><a href="/panels/">Panels</a></nav>
     <i class="hd__rule" aria-hidden="true"></i>
     <nav class="hd__nav" aria-label="Sections">
-      <a href="#pipeline">How it works</a><a href="#alerts">Alerts</a><a href="#healing">Self-healing</a><a href="#pricing">Plans</a>
+      <a href="#pipeline">How it works</a><a href="#alerts">Alerts</a><a href="#healing">Self-healing</a><a href="#own">You own it</a><a href="#pricing">Plans</a>
     </nav>
     <a class="btn btn--main btn--sm" href="#contact">Talk to us</a>
   </div>
@@ -72,7 +72,7 @@
           <a class="btn btn--main" href="#contact">Talk to us <svg class="ic"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--ghost" href="#pricing">See plans</a>
         </div>
-        <ul class="hero__terms"><li>Live in 14 days</li><li>Fixed quote</li><li>Your data, exportable any time</li></ul>
+        <ul class="hero__terms"><li>Live in 14 days</li><li>Fixed quote</li><li>Runs in your account if you prefer</li></ul>
       </div>
     </div>
 
@@ -97,10 +97,10 @@
         <div class="whoami">
           <label for="who">Logged in as</label>
           <select id="who" data-who>
-            <option value="owner">Asha Mehta · Founder</option>
-            <option value="growth">Neha Iyer · Growth</option>
-            <option value="ops">Ravi Kulkarni · Ops</option>
-            <option value="finance">Imran Shaikh · Finance</option>
+            <option value="owner">Maya Chen · Founder</option>
+            <option value="growth">Sara Lindqvist · Growth</option>
+            <option value="ops">Tom Becker · Ops</option>
+            <option value="finance">Daniel Okafor · Finance</option>
           </select>
         </div>
       </nav>
@@ -109,14 +109,14 @@
         <!-- overview -->
         <section class="view" data-panel="overview" role="tabpanel" aria-label="Overview">
           <div class="kpis">
-            <div class="kpi"><span class="kpi__k">Lowest rival price · Vitamin C serum</span><b class="kpi__v">₹449</b><span class="kpi__d is-down">▼ 18.2% this week</span></div>
+            <div class="kpi"><span class="kpi__k">Lowest rival price · Vitamin C serum</span><b class="kpi__v">$22.45</b><span class="kpi__d is-down">▼ 18.2% this week</span></div>
             <div class="kpi"><span class="kpi__k">Your rating · all marketplaces</span><b class="kpi__v" data-kpi="rating">4.28★</b><span class="kpi__d" data-kpi="ratingnote">this week</span></div>
-            <div class="kpi"><span class="kpi__k">Out of stock on quick-commerce</span><b class="kpi__v" data-kpi="stock">5</b><span class="kpi__d is-hot" data-kpi="stocknote">app listings</span></div>
+            <div class="kpi"><span class="kpi__k">Out of stock on delivery apps</span><b class="kpi__v" data-kpi="stock">5</b><span class="kpi__d is-hot" data-kpi="stocknote">app listings</span></div>
             <div class="kpi"><span class="kpi__k">Sources healthy</span><b class="kpi__v" data-kpi="health">12/12</b><span class="kpi__d" data-kpi="healthnote">all ran on time</span></div>
           </div>
           <div class="ov">
             <figure class="panel chart-panel">
-              <figcaption><b>Rivals' average discount</b><span>% off MRP across their range · last 60 days</span></figcaption>
+              <figcaption><b>Rivals' average discount</b><span>% off list price across their range · last 60 days</span></figcaption>
               <div class="chart" data-chart="overview"></div>
               <div class="legend" data-legend="overview"></div>
             </figure>
@@ -134,7 +134,7 @@
         <!-- prices -->
         <section class="view" data-panel="prices" role="tabpanel" aria-label="Competitor prices" hidden>
           <figure class="panel chart-panel">
-            <figcaption><b>Vitamin C serum 30 ml, selling price</b><span>₹ · your price vs three rivals · 30 days</span></figcaption>
+            <figcaption><b>Vitamin C serum 30 ml, selling price</b><span>US$ · your price vs three rivals · 30 days</span></figcaption>
             <div class="chart" data-chart="prices"></div>
             <div class="legend" data-legend="prices"></div>
           </figure>
@@ -146,7 +146,7 @@
 
         <!-- stock -->
         <section class="view" data-panel="stock" role="tabpanel" aria-label="Stock" hidden>
-          <div class="panel__h panel__h--bare"><b>Your products on quick-commerce</b><span>3 apps · 5 cities · checked every 2 hours</span></div>
+          <div class="panel__h panel__h--bare"><b>Your products on delivery apps</b><span>3 apps · 5 cities · checked every 2 hours</span></div>
           <div class="panel tbl-wrap"><table class="tbl" data-table="stock"></table></div>
           <p class="note">A missing listing usually means the app's dark store ran out. Ops gets a Slack message when it hits 2 or more apps in a city.</p>
         </section>
@@ -202,7 +202,7 @@
     <div class="flow" data-flow>
       <ul class="flow__col flow__in">
         <li data-node="in">Competitor websites</li>
-        <li data-node="in">Marketplaces and quick-commerce apps</li>
+        <li data-node="in">Marketplaces and delivery apps</li>
         <li data-node="in">Reviews, ad libraries and search results</li>
         <li data-node="in">Supplier PDFs and price lists</li>
         <li data-node="in">Your Shopify, Excel or Tally data</li>
@@ -247,15 +247,15 @@
     </div>
     <div class="msgs">
       <figure class="msg">
-        <figcaption>WhatsApp · to Neha, Growth</figcaption>
-        <div class="msg__bubble"><b>Price alert</b><p>Rival B cut Vitamin C serum 30 ml to <span class="num">₹449</span> (−18.2%). You are at <span class="num">₹599</span>, now 33% above the cheapest.</p><span class="msg__link">Open in dashboard</span><time class="num">07:41</time></div>
+        <figcaption>WhatsApp · to Sara, Growth</figcaption>
+        <div class="msg__bubble"><b>Price alert</b><p>Rival B cut Vitamin C serum 30 ml to <span class="num">$22.45</span> (−18.2%). You are at <span class="num">$29.95</span>, now 33% above the cheapest.</p><span class="msg__link">Open in dashboard</span><time class="num">07:41</time></div>
       </figure>
       <figure class="msg">
         <figcaption>Slack · #ops-stock</figcaption>
-        <div class="msg__bubble msg__bubble--flat"><b>Out of stock in Bengaluru</b><p>Sunscreen SPF 50 is missing on 2 of 3 quick-commerce apps. Your warehouse sheet shows <span class="num">1,240</span> units in stock.</p><span class="msg__link">View stock</span><time class="num">07:30</time></div>
+        <div class="msg__bubble msg__bubble--flat"><b>Out of stock in London</b><p>Sunscreen SPF 50 is missing on 2 of 3 delivery apps. Your warehouse sheet shows <span class="num">1,240</span> units in stock.</p><span class="msg__link">View stock</span><time class="num">07:30</time></div>
       </figure>
       <figure class="msg">
-        <figcaption>Email · Monday digest, to Asha</figcaption>
+        <figcaption>Email · Monday digest, to Maya</figcaption>
         <div class="msg__bubble msg__bubble--mail"><b>Your market, week of 23 Nov</b>
           <ul><li>Rival B is running its biggest sale in 60 days</li><li>Rival A launched 2 products and 14 new ads</li><li>“Pump leaks” is now the top complaint on niacinamide serum</li><li>All 12 sources ran every day; 1 repaired itself</li></ul>
         </div>
@@ -290,7 +290,7 @@
     </div>
     <ul class="uses">
       <li><b>Competitor prices and sales</b><span>Every product, every seller, every morning. See who cut prices or started a sale before your customers tell you.</span></li>
-      <li><b>Stock and availability</b><span>Where your products are missing across marketplaces, quick-commerce apps and cities, while there is still time to restock.</span></li>
+      <li><b>Stock and availability</b><span>Where your products are missing across marketplaces, delivery apps and cities, while there is still time to restock.</span></li>
       <li><b>Ratings and reviews</b><span>Your rating against rivals, and the complaints that keep coming up, grouped so you can fix the product.</span></li>
       <li><b>Rival launches and ads</b><span>New products, new ads and price moves from the brands you compete with.</span></li>
       <li><b>Supplier and input prices</b><span>Packaging, raw material and freight rates from price lists and PDFs, so cost changes don't surprise you.</span></li>
@@ -308,15 +308,29 @@
       <li><span class="steps__n">1</span><b>Call</b><p>A short call about what you track by hand today and who needs to see it.</p></li>
       <li><span class="steps__n">2</span><b>Spec</b><p>We list the sources, how often each updates, who sees what and which alerts fire. You get a fixed quote and a go-live date.</p></li>
       <li><span class="steps__n">3</span><b>Build</b><p>Live in 14 days from sign-off. You check it with your real data before it goes live.</p></li>
-      <li><span class="steps__n">4</span><b>Run</b><p>We host it, watch it and fix it every month. Ask for a new source or chart any time.</p></li>
+      <li><span class="steps__n">4</span><b>Run</b><p>We run it on our hosting or inside your own cloud account, watch it and fix it every month. Ask for a new source or chart any time.</p></li>
     </ol>
+  </section>
+
+  <!-- ownership -->
+  <section class="sec wrap" id="own" aria-labelledby="own-h">
+    <div class="sec__head">
+      <h2 id="own-h">You own it. You can leave with it.</h2>
+      <p>We build so that you never depend on us. If we stop working together, the dashboard keeps running and nothing is held back.</p>
+    </div>
+    <ul class="uses">
+      <li><b>Your cloud or ours</b><span>Run it on our hosting, or inside your own AWS, Google Cloud or Azure account where your team holds the keys. Same dashboard either way.</span></li>
+      <li><b>The code is yours</b><span>The pipelines, the dashboard and the alert rules we write for you are handed over in a repository you control.</span></li>
+      <li><b>The data is yours</b><span>Every row we collect for you, from the first run on, exportable any time as Excel, CSV or straight into your own database.</span></li>
+      <li><b>A runbook, not a black box</b><span>Written steps for adding a source, fixing a broken one and moving the whole thing, so anyone you hire can take it over.</span></li>
+    </ul>
   </section>
 
   <!-- pricing -->
   <section class="sec wrap" id="pricing">
     <div class="sec__head">
       <h2>Pick a plan by sources and speed.</h2>
-      <p>One setup fee to build it, then a monthly plan that covers hosting, monitoring and repairs. Plans differ by how many sources we watch, how often they refresh and how many people log in. We confirm the price on the call, before you commit to anything.</p>
+      <p>One setup fee to build it, then a monthly plan that covers running it, monitoring and repairs, wherever it is hosted. Plans differ by how many sources we watch, how often they refresh and how many people log in. We confirm the price on the call, before you commit to anything.</p>
     </div>
     <div class="plans">
       <div class="plan"><b>Starter</b><dl><dt>Sources</dt><dd>up to 5</dd><dt>Refresh</dt><dd>daily</dd><dt>Logins</dt><dd>5</dd><dt>Live in</dt><dd>14 days</dd></dl><p>One team watching one market. Email alerts and the Monday digest.</p></div>
@@ -326,7 +340,7 @@
     <div class="rules">
       <div>
         <b>Every plan includes</b>
-        <ul><li>Hosting, and a health check on every source after every run</li><li>Automatic repairs, and manual fixes within 24 hours</li><li>Alerts and the Monday digest</li><li>Excel, CSV and Google Sheets export of all your data</li><li>Your data stays yours: take a full copy if you leave</li></ul>
+        <ul><li>Hosting, and a health check on every source after every run</li><li>Automatic repairs, and manual fixes within 24 hours</li><li>Alerts and the Monday digest</li><li>Excel, CSV and Google Sheets export of all your data</li><li>Hosting on our servers or in your own cloud account</li><li>Leave any time with the code, the data and the runbook</li></ul>
       </div>
       <div>
         <b>What we won't collect</b>

@@ -17,12 +17,12 @@ const hash = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^
 
 /* ------------------------------------------------------------------ panel segments */
 const SEGMENTS = [
-  { id: 'home',    name: 'Tier-2 homemakers 30–45', lang: 'Hindi',           short: 'homemakers',      n: 120, spread: .35, conf: 'high', ages: [30, 45], cities: ['Indore', 'Lucknow', 'Nagpur', 'Bhopal', 'Jaipur'] },
-  { id: 'stud',    name: 'Pune college students',   lang: 'Marathi/English', short: 'students',        n: 90,  spread: .55, conf: 'high', ages: [18, 23], cities: ['Pune'] },
-  { id: 'tech',    name: 'Bengaluru tech workers',  lang: 'English',         short: 'tech workers',    n: 80,  spread: .40, conf: 'high', ages: [24, 38], cities: ['Bengaluru'] },
-  { id: 'kirana',  name: 'Kirana owners in MP',     lang: 'Hindi',           short: 'kirana owners',   n: 60,  spread: .45, conf: 'mid',  ages: [32, 58], cities: ['Gwalior', 'Jabalpur', 'Sagar', 'Rewa'] },
-  { id: 'chennai', name: 'Chennai families',        lang: 'Tamil',           short: 'Chennai families', n: 100, spread: .38, conf: 'high', ages: [28, 52], cities: ['Chennai'] },
-  { id: 'rural',   name: 'Rural UP, 50+',           lang: 'Hindi',           short: 'rural 50+',       n: 70,  spread: .70, conf: 'low',  ages: [50, 68], cities: ['Barabanki', 'Sitapur', 'Bahraich'] },
+  { id: 'home',    name: 'Suburban parents, US',       lang: 'English',         short: 'US parents',       n: 120, spread: .35, conf: 'high', ages: [30, 45], cities: ['Columbus', 'Charlotte', 'Phoenix', 'Indianapolis', 'Tampa'] },
+  { id: 'stud',    name: 'London students',            lang: 'English',         short: 'students',         n: 90,  spread: .55, conf: 'high', ages: [18, 23], cities: ['London'] },
+  { id: 'tech',    name: 'Berlin tech workers',        lang: 'German/English',  short: 'tech workers',     n: 80,  spread: .40, conf: 'high', ages: [24, 38], cities: ['Berlin'] },
+  { id: 'kirana',  name: 'Independent grocers, Spain', lang: 'Spanish',         short: 'grocers',          n: 60,  spread: .45, conf: 'mid',  ages: [32, 58], cities: ['Madrid', 'Valencia', 'Seville', 'Zaragoza'] },
+  { id: 'chennai', name: 'Mumbai families',            lang: 'Hindi/English',   short: 'Mumbai families',  n: 100, spread: .38, conf: 'high', ages: [28, 52], cities: ['Mumbai'] },
+  { id: 'rural',   name: 'Rural Brazil, 50+',          lang: 'Portuguese',      short: 'rural Brazil 50+', n: 70,  spread: .70, conf: 'low',  ages: [50, 68], cities: ['Uberaba', 'Montes Claros', 'Patos de Minas'] },
 ];
 const SEG = Object.fromEntries(SEGMENTS.map(s => [s.id, s]));
 const ANCHOR_N = 100;
@@ -36,10 +36,10 @@ const STUDIES = {
     title: 'Which line makes you most likely to buy?', sub: 'share choosing it first · 80% range',
     max: 60, ticks: [0, 20, 40, 60], hw: 7, noun: 'line',
     opts: [
-      { k: 'A', t: '“Maa ke haath ka swaad, har packet mein.”', g: 'Mother’s cooking, in every packet' },
-      { k: 'B', t: '“Real spices. Nothing added.”' },
-      { k: 'C', t: '“Ghar ka khana, bina jhanjhat.”', g: 'Home food, without the fuss' },
-      { k: 'D', t: '“Stone-ground in small batches.”' },
+      { k: 'A', t: '“Like the coffee on grandma’s kitchen table.”' },
+      { k: 'B', t: '“Real beans. Nothing added.”' },
+      { k: 'C', t: '“Good coffee, no fuss.”' },
+      { k: 'D', t: '“Roasted in small batches.”' },
     ],
     data: {
       home:    { syn: [42, 20, 25, 13], real: [38, 22, 27, 13] },
@@ -54,8 +54,8 @@ const STUDIES = {
     title: 'Which pack would you pick up?', sub: 'share preferring it · 80% range',
     max: 100, ticks: [0, 25, 50, 75, 100], hw: 9, noun: 'pack',
     opts: [
-      { k: 'A', t: 'Kraft pouch with a window showing the spice, handwritten-style label' },
-      { k: 'B', t: 'Glossy red box, big brand mark, a recipe on the back' },
+      { k: 'A', t: 'Kraft bag with a window showing the beans, handwritten-style label' },
+      { k: 'B', t: 'Glossy red tin, big brand mark, a brewing guide on the back' },
     ],
     data: {
       home:    { syn: [52, 48], real: [44, 56] },
@@ -67,10 +67,10 @@ const STUDIES = {
     },
   },
   price: {
-    title: 'Would you buy a 100 g pack at this price?', sub: 'share who would buy · 80% range',
+    title: 'Would you buy a 250 g bag at this price?', sub: 'share who would buy · prices in US$ · 80% range',
     max: 100, ticks: [0, 25, 50, 75, 100], hw: 8, noun: 'price',
-    prices: [49, 59, 69, 79],
-    opts: [{ k: '₹49', t: '₹49' }, { k: '₹59', t: '₹59' }, { k: '₹69', t: '₹69' }, { k: '₹79', t: '₹79' }],
+    prices: [4.9, 5.9, 6.9, 7.9],
+    opts: [{ k: '$4.90', t: '$4.90' }, { k: '$5.90', t: '$5.90' }, { k: '$6.90', t: '$6.90' }, { k: '$7.90', t: '$7.90' }],
     data: {
       home:    { syn: [72, 64, 47, 30], real: [70, 62, 41, 24] },
       stud:    { syn: [61, 45, 29, 17], real: [64, 41, 22, 11] },
@@ -85,49 +85,49 @@ const STUDIES = {
 /* persona quotes: l = language, p = option picked (null = an objection), g = English gloss */
 const QUOTES = {
   ad: {
-    home:    [{ l: 'Hindi', p: 'A', t: 'माँ के हाथ वाली लाइन सबसे अपनी लगती है।', g: 'The “mother’s hand” line feels the most like us.' },
-              { l: 'Hindi', p: 'C', t: 'बिना झंझट वाली बात सही है, रोज़ का खाना जल्दी बनना चाहिए।', g: 'The “no fuss” point is right. Daily food has to be quick.' }],
-    stud:    [{ l: 'English', p: 'C', t: '“Ghar ka khana bina jhanjhat” is literally hostel life. I’d buy that.' },
-              { l: 'Marathi', p: 'D', t: 'स्टोन-ग्राउंड ऐकून जरा प्रीमियम वाटतं, पण किंमत जास्त असेल.', g: 'Stone-ground sounds a bit premium, but it’ll cost more.' }],
-    tech:    [{ l: 'English', p: 'B', t: '“Nothing added” is what I actually check on the back of the pack.' },
-              { l: 'English', p: 'D', t: 'Small batches sounds nice. I’d want to know where it’s made, though.' }],
-    kirana:  [{ l: 'Hindi', p: 'A', t: 'ग्राहक माँ वाली बात पर भरोसा करते हैं, ये लाइन बिकेगी।', g: 'Customers trust the mother angle. This line will sell.' },
-              { l: 'Hindi', p: 'B', t: 'मिलावट का डर सबको है, “कुछ नहीं मिलाया” सीधा काम करता है।', g: 'Everyone worries about adulteration. “Nothing added” works straight away.' }],
-    chennai: [{ l: 'Tamil', p: 'B', t: 'எதுவும் சேர்க்கவில்லை என்றால் குழந்தைகளுக்கும் தைரியமாகக் கொடுக்கலாம்.', g: 'If nothing is added, I can give it to the kids without worry.' },
-              { l: 'Tamil', p: 'D', t: 'கல்லில் அரைத்தது என்றால் பாட்டி வீட்டு மசாலா நினைவு வருகிறது.', g: 'Stone-ground reminds me of the masala at my grandmother’s house.' }],
-    rural:   [{ l: 'Hindi', p: 'A', t: 'माँ के हाथ का स्वाद, यही तो चाहिए।', g: 'Mother’s cooking taste, that’s exactly what we want.' },
-              { l: 'Hindi', p: null, t: 'पैकेट वाला मसाला कम लेते हैं, घर पर ही कूटते हैं।', g: 'We rarely buy packet masala. We pound it at home.' }],
+    home:    [{ l: 'English', p: 'A', t: 'The grandma line feels warm. That’s the coffee I grew up smelling.' },
+              { l: 'English', p: 'C', t: '“No fuss” is right. Mornings with two kids are chaos.' }],
+    stud:    [{ l: 'English', p: 'C', t: '“Good coffee, no fuss” is basically me during exams. I’d buy that.' },
+              { l: 'English', p: 'D', t: 'Small batches sounds a bit posh, so probably pricier.' }],
+    tech:    [{ l: 'German', p: 'B', t: '„Nichts zugesetzt“ ist genau das, was ich auf der Packung prüfe.', g: 'The “nothing added” part is exactly what I check on the pack.' },
+              { l: 'German', p: 'D', t: 'Kleine Röstchargen klingen gut, aber ich will wissen, woher die Bohnen kommen.', g: 'Small roast batches sound good, but I want to know where the beans come from.' }],
+    kirana:  [{ l: 'Spanish', p: 'A', t: 'La gente confía en lo de la abuela. Esa frase vende.', g: 'People trust the grandma angle. That line sells.' },
+              { l: 'Spanish', p: 'B', t: '“Nada añadido” funciona directo, todo el mundo lo entiende.', g: 'Saying nothing is added works straight away. Everyone gets it.' }],
+    chennai: [{ l: 'Hindi', p: 'B', t: 'कुछ भी मिलाया नहीं है, तो भरोसा होता है।', g: 'If nothing is added, I trust it.' },
+              { l: 'English', p: 'D', t: 'Small batches reminds me of the café near my office. I’d try it.' }],
+    rural:   [{ l: 'Portuguese', p: 'A', t: 'Café da vó, é isso que a gente quer.', g: 'Grandma’s coffee, that’s exactly what we want.' },
+              { l: 'Portuguese', p: null, t: 'A gente compra café em pó no mercadinho, o mais barato.', g: 'We buy ground coffee at the corner shop, the cheapest one.' }],
   },
   concept: {
-    home:    [{ l: 'Hindi', p: 'B', t: 'लाल डिब्बा दूर से दिखता है, और पीछे की रेसिपी काम की है।', g: 'The red box stands out from far away, and the recipe on the back is useful.' },
-              { l: 'Hindi', p: 'A', t: 'खिड़की से मसाला दिख जाए तो भरोसा होता है।', g: 'If I can see the masala through the window, I trust it.' }],
-    stud:    [{ l: 'English', p: 'A', t: 'The kraft pouch looks like a café brand. I’d post it, honestly.' },
-              { l: 'Marathi', p: 'A', t: 'पाऊच हलकं आहे, हॉस्टेलमध्ये ठेवायला सोपं.', g: 'The pouch is light and easy to keep in the hostel.' }],
-    tech:    [{ l: 'English', p: 'A', t: 'Window pouch. I want to see the colour of the chilli before I buy.' },
-              { l: 'English', p: 'B', t: 'The box stacks better in the cupboard. Pouches always tip over.' }],
-    kirana:  [{ l: 'Hindi', p: 'B', t: 'डिब्बा शेल्फ पर खड़ा रहता है, पाउच गिर जाते हैं।', g: 'The box stands up on the shelf. Pouches fall over.' },
-              { l: 'Hindi', p: null, t: 'खिड़की वाले पाउच में नमी लगने का डर है।', g: 'With a window pouch I worry about moisture getting in.' }],
-    chennai: [{ l: 'Tamil', p: 'A', t: 'சாளரம் வழியாக மசாலா தெரிந்தால் நம்பிக்கை வருகிறது.', g: 'Seeing the masala through the window gives me confidence.' },
-              { l: 'English', p: 'B', t: 'A red box with a recipe on the back is how my mother bought masala.' }],
-    rural:   [{ l: 'Hindi', p: 'B', t: 'लाल डिब्बा पहचान में आता है, वही लेंगे।', g: 'The red box is easy to recognise. We’ll take that one.' },
-              { l: 'Hindi', p: null, t: 'कागज़ वाला पैकेट बरसात में खराब हो जाएगा।', g: 'The paper packet will spoil in the rains.' }],
+    home:    [{ l: 'English', p: 'B', t: 'The red tin stands out on the shelf, and the brewing guide is handy.' },
+              { l: 'English', p: 'A', t: 'If I can see the beans, I trust it.' }],
+    stud:    [{ l: 'English', p: 'A', t: 'The kraft bag looks like an indie café brand. I’d post it, honestly.' },
+              { l: 'English', p: 'A', t: 'A bag is lighter and fits in a tiny student kitchen.' }],
+    tech:    [{ l: 'German', p: 'A', t: 'Mit Fenster sehe ich die Röstung, bevor ich kaufe.', g: 'With a window I can see the roast before I buy.' },
+              { l: 'German', p: 'B', t: 'Die Dose hält das Aroma. Tüten reißen immer auf.', g: 'The tin keeps the aroma. Bags always tear.' }],
+    kirana:  [{ l: 'Spanish', p: 'B', t: 'La lata se queda de pie en la estantería. Las bolsas se caen.', g: 'The tin stands up on the shelf. Bags fall over.' },
+              { l: 'Spanish', p: null, t: 'Con ventana me preocupa que entre la luz y se pierda el aroma.', g: 'With a window I worry light gets in and the aroma fades.' }],
+    chennai: [{ l: 'Hindi', p: 'A', t: 'खिड़की से बीन्स दिखें तो भरोसा आता है।', g: 'Seeing the beans through the window gives me confidence.' },
+              { l: 'English', p: 'B', t: 'A red tin with a brewing guide feels like a gift. I’d buy it for my parents.' }],
+    rural:   [{ l: 'Portuguese', p: 'B', t: 'A lata vermelha a gente reconhece de longe.', g: 'We recognise the red tin from far away.' },
+              { l: 'Portuguese', p: null, t: 'Saco de papel estraga com a umidade.', g: 'A paper bag spoils in the humidity.' }],
   },
   price: {
-    home:    [{ l: 'Hindi', p: '₹59', t: 'दाम ठीक है, पर पहले छोटा पैकेट ट्राय करूँगी।', g: 'The price is fine, but I’ll try a small pack first.' },
-              { l: 'Hindi', p: null, t: '₹79 में तो लोकल ब्रांड के दो पैकेट आ जाते हैं।', g: 'For ₹79 I can get two packs of a local brand.' }],
-    stud:    [{ l: 'Marathi', p: '₹49', t: 'कॉलेजमध्ये ₹79 कोण देणार? ₹49 असेल तर घेईन.', g: 'Who pays ₹79 in college? I’ll buy it at ₹49.' },
-              { l: 'English', p: '₹49', t: 'If it’s ₹49 on a delivery app with an offer, sure.' }],
-    tech:    [{ l: 'English', p: '₹69', t: '₹69 is fine if it actually tastes better. I don’t compare masala prices.' },
-              { l: 'English', p: '₹79', t: 'Honestly, I wouldn’t notice the difference between 69 and 79.' }],
-    kirana:  [{ l: 'Hindi', p: '₹59', t: 'मेरी दुकान पर ₹60 से ऊपर का मसाला धीरे बिकता है।', g: 'In my shop, masala above ₹60 sells slowly.' },
-              { l: 'Hindi', p: null, t: 'मार्जिन कितना मिलेगा, वो पहले बताओ।', g: 'First tell me what margin I get.' }],
-    chennai: [{ l: 'Tamil', p: '₹59', t: 'விலை கொஞ்சம் அதிகம், ஆனால் தரம் நன்றாக இருந்தால் வாங்குவேன்.', g: 'The price is a little high, but I’ll buy if the quality is good.' },
-              { l: 'English', p: '₹69', t: '₹69 is okay for 100 grams if it lasts the month.' }],
-    rural:   [{ l: 'Hindi', p: '₹49', t: 'पचास रुपये तक ठीक है, उससे ज़्यादा नहीं।', g: 'Up to fifty rupees is fine, not more.' },
-              { l: 'Hindi', p: null, t: 'हाट में खुला मसाला सस्ता मिलता है।', g: 'Loose masala is cheaper at the weekly market.' }],
+    home:    [{ l: 'English', p: '$5.90', t: 'The price is fine, but I’d try a smaller bag first.' },
+              { l: 'English', p: null, t: 'At $7.90 I can get two bags of the store brand.' }],
+    stud:    [{ l: 'English', p: '$4.90', t: 'Who pays $7.90 on a student budget? At $4.90, sure.' },
+              { l: 'English', p: '$4.90', t: 'If it’s $4.90 with a delivery-app discount, I’m in.' }],
+    tech:    [{ l: 'German', p: '$6.90', t: 'Der Preis ist okay, wenn er wirklich besser schmeckt.', g: 'The price is fine if it really tastes better.' },
+              { l: 'English', p: '$7.90', t: 'Honestly, I wouldn’t notice the difference between the top two prices.' }],
+    kirana:  [{ l: 'Spanish', p: '$5.90', t: 'En mi tienda, el café caro se vende despacio.', g: 'In my shop, expensive coffee sells slowly.' },
+              { l: 'Spanish', p: null, t: 'Primero dime qué margen me queda.', g: 'First tell me what margin I get.' }],
+    chennai: [{ l: 'Hindi', p: '$5.90', t: 'दाम थोड़ा ज़्यादा है, पर क्वालिटी अच्छी हो तो लूँगा।', g: 'The price is a little high, but I’ll buy if the quality is good.' },
+              { l: 'English', p: '$6.90', t: 'Fine for a 250 g bag if it lasts the month.' }],
+    rural:   [{ l: 'Portuguese', p: '$4.90', t: 'O mais barato tá bom, mais que isso não.', g: 'The cheapest one is fine, not more than that.' },
+              { l: 'Portuguese', p: null, t: 'No mercado o café em pó sai mais barato.', g: 'Ground coffee is cheaper at the market.' }],
   },
 };
-const LANG = { Hindi: 'hi', Marathi: 'mr', Tamil: 'ta', English: 'en' };
+const LANG = { Hindi: 'hi', German: 'de', Spanish: 'es', Portuguese: 'pt', English: 'en' };
 
 /* ------------------------------------------------------------------ maths */
 function concord(a, b) {          // pairwise rank agreement; a tie on one side counts half
@@ -414,15 +414,15 @@ function correction() {
 
 /* ------------------------------------------------------------------ accuracy record (example) */
 const LEDGER = [
-  { id: 'EX-01', cat: 'Masala',              q: 'Ad lines',      o: ['Line A', 'Line B', 'Line C', 'Line D'], pred: [34, 27, 22, 17], real: [31, 29, 24, 16] },
-  { id: 'EX-02', cat: 'Hair oil',            q: 'Pack concepts', o: ['Pack 1', 'Pack 2', 'Pack 3'],          pred: [41, 33, 26],     real: [38, 35, 27] },
-  { id: 'EX-03', cat: 'Instant noodles',     q: 'Price ladder',  o: ['₹15', '₹20', '₹25', '₹30'], prices: [15, 20, 25, 30], pred: [82, 71, 52, 30], real: [80, 64, 44, 26] },
-  { id: 'EX-04', cat: 'Ready-to-cook curry', q: 'Product names', o: ['Name A', 'Name B', 'Name C', 'Name D'], pred: [30, 28, 24, 18], real: [26, 31, 25, 18] },
+  { id: 'EX-01', cat: 'Coffee',              q: 'Ad lines',      o: ['Line A', 'Line B', 'Line C', 'Line D'], pred: [34, 27, 22, 17], real: [31, 29, 24, 16] },
+  { id: 'EX-02', cat: 'Shampoo',             q: 'Pack concepts', o: ['Pack 1', 'Pack 2', 'Pack 3'],          pred: [41, 33, 26],     real: [38, 35, 27] },
+  { id: 'EX-03', cat: 'Instant noodles',     q: 'Price ladder',  o: ['$0.75', '$1.00', '$1.25', '$1.50'], prices: [15, 20, 25, 30], pred: [82, 71, 52, 30], real: [80, 64, 44, 26] },
+  { id: 'EX-04', cat: 'Ready meals',         q: 'Product names', o: ['Name A', 'Name B', 'Name C', 'Name D'], pred: [30, 28, 24, 18], real: [26, 31, 25, 18] },
   { id: 'EX-05', cat: 'Detergent',           q: 'Ad lines',      o: ['Line A', 'Line B', 'Line C', 'Line D'], pred: [36, 26, 21, 17], real: [35, 24, 23, 18] },
   { id: 'EX-06', cat: 'Baby skincare',       q: 'Concepts',      o: ['Concept 1', 'Concept 2', 'Concept 3'], pred: [45, 32, 23],     real: [29, 40, 31] },
-  { id: 'EX-07', cat: 'Snack bar',           q: 'Price ladder',  o: ['₹30', '₹40', '₹50', '₹60'], prices: [30, 40, 50, 60], pred: [74, 61, 43, 25], real: [72, 55, 34, 20] },
+  { id: 'EX-07', cat: 'Snack bar',           q: 'Price ladder',  o: ['$1.50', '$2.00', '$2.50', '$3.00'], prices: [30, 40, 50, 60], pred: [74, 61, 43, 25], real: [72, 55, 34, 20] },
   { id: 'EX-08', cat: 'Tea',                 q: 'Pack concepts', o: ['Pack 1', 'Pack 2', 'Pack 3'],          pred: [39, 35, 26],     real: [37, 36, 27] },
-  { id: 'EX-09', cat: 'Ghee',                q: 'Ad lines',      o: ['Line A', 'Line B', 'Line C', 'Line D'], pred: [29, 27, 25, 19], real: [27, 24, 30, 19] },
+  { id: 'EX-09', cat: 'Olive oil',           q: 'Ad lines',      o: ['Line A', 'Line B', 'Line C', 'Line D'], pred: [29, 27, 25, 19], real: [27, 24, 30, 19] },
   { id: 'EX-10', cat: 'Face wash',           q: 'Product names', o: ['Name A', 'Name B', 'Name C'],          pred: [44, 31, 25],     real: [42, 30, 28] },
 ].map(s => {
   const m = v => s.prices ? v.map((x, i) => x * s.prices[i]) : v;
@@ -521,8 +521,8 @@ function backtest() {
   const box = $('[data-btrows]'); if (!box) return;
   const ROWS = [
     { what: 'Price up 8% on the 200 g pack', when: 'March · revenue over 6 weeks', lo: -2, exp: 2, hi: 6, act: 3.1 },
-    { what: 'Diwali offer, 20% off', when: 'October · orders vs a normal month', lo: 18, exp: 26, hi: 34, act: 31 },
-    { what: 'Free delivery moved from ₹499 to ₹599', when: 'June · average order value', lo: 3, exp: 6, hi: 9, act: 11.5 },
+    { what: 'Holiday offer, 20% off', when: 'November · orders vs a normal month', lo: 18, exp: 26, hi: 34, act: 31 },
+    { what: 'Free shipping threshold moved from $40 to $50', when: 'June · average order value', lo: 3, exp: 6, hi: 9, act: 11.5 },
   ];
   const min = -10, max = 40, X = v => `${(v - min) / (max - min) * 100}%`;
   box.innerHTML = ROWS.map(r => {

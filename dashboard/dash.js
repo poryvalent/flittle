@@ -8,7 +8,9 @@ const NS = 'http://www.w3.org/2000/svg';
 
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const rand = rng(20261127);
-const inr = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+// the example prices are stored as whole numbers; shown in US dollars
+const USD = 1 / 20;
+const money = (v) => '$' + (v * USD).toFixed(2);
 const pct = (v) => (v >= 0 ? '▲ ' : '▼ ') + Math.abs(v).toFixed(1) + '%';
 const pad = (n) => String(n).padStart(2, '0');
 const el = (tag, attrs = {}, html) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; };
@@ -28,11 +30,11 @@ function steps(n, start, every, size) {   // shelf prices move in steps, not eve
 /* ---------- data ---------- */
 const DAYS60 = Array.from({ length: 60 }, (_, i) => { const d = new Date(2026, 10, 27); d.setDate(d.getDate() - 59 + i); return d; });
 const DAYS30 = DAYS60.slice(30);
-const fmtDay = (d) => d.getDate() + ' ' + d.toLocaleString('en-IN', { month: 'short' });
+const fmtDay = (d) => d.getDate() + ' ' + d.toLocaleString('en-US', { month: 'short' });
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-/* rivals' average discount off MRP: a base level, daily noise, and sale events */
+/* rivals' average discount off list price: a base level, daily noise, and sale events */
 function discounts(base, sales) {
   return DAYS60.map((_, i) => {
     let v = base + (rand() - .5) * 3;
@@ -65,8 +67,8 @@ const products = [
   ['Hair growth oil', '200 ml', 399, [449, 375, 420]],
 ];
 
-/* stock: how many of the 3 quick-commerce apps list each product as in stock, per city */
-const cities = ['Mumbai', 'Delhi', 'Bengaluru', 'Pune', 'Hyderabad'];
+/* stock: how many of the 3 delivery apps list each product as in stock, per city */
+const cities = ['New York', 'Los Angeles', 'London', 'Toronto', 'Sydney'];
 const stock = [
   ['Vitamin C serum', [3, 3, 3, 3, 2]],
   ['Sunscreen SPF 50', [3, 3, 1, 3, 3]],
@@ -100,7 +102,7 @@ const sources = [
   { id: 'b', name: 'Rival B website', what: 'prices and launches, 112 products', freq: 'daily 06:00', rows: 112 },
   { id: 'c', name: 'Rival C website', what: 'prices and launches, 64 products', freq: 'daily 06:00', rows: 64 },
   { id: 'k', name: 'Marketplace listings', what: 'prices and sellers, 4 marketplaces', freq: 'every 2 hours', rows: 1840 },
-  { id: 'q', name: 'Quick-commerce apps', what: 'stock, 3 apps × 5 cities', freq: 'every 2 hours', rows: 105 },
+  { id: 'q', name: 'Delivery apps', what: 'stock, 3 apps × 5 cities', freq: 'every 2 hours', rows: 105 },
   { id: 'v', name: 'Marketplace reviews', what: 'ratings and new reviews', freq: 'every 6 hours', rows: 340 },
   { id: 'd', name: 'Public ad library', what: 'rival ads, new and stopped', freq: 'daily', rows: 58 },
   { id: 'r', name: 'Search ranks', what: '40 keywords, 2 marketplaces', freq: 'daily', rows: 80 },
@@ -111,10 +113,10 @@ const sources = [
 ];
 
 const team = [
-  { n: 'Asha Mehta', role: 'owner', r: 'Founder', last: 'now' },
-  { n: 'Neha Iyer', role: 'growth', r: 'Growth', last: '12 min ago' },
-  { n: 'Ravi Kulkarni', role: 'ops', r: 'Ops', last: '1 hr ago' },
-  { n: 'Imran Shaikh', role: 'finance', r: 'Finance', last: 'yesterday' },
+  { n: 'Maya Chen', role: 'owner', r: 'Founder', last: 'now' },
+  { n: 'Sara Lindqvist', role: 'growth', r: 'Growth', last: '12 min ago' },
+  { n: 'Tom Becker', role: 'ops', r: 'Ops', last: '1 hr ago' },
+  { n: 'Daniel Okafor', role: 'finance', r: 'Finance', last: 'yesterday' },
 ];
 const access = {
   overview: ['owner', 'growth', 'ops', 'finance'],
@@ -128,13 +130,13 @@ const access = {
 const viewNames = { overview: 'Overview', prices: 'Competitor prices', stock: 'Stock', reviews: 'Reviews', alerts: 'Alert rules', sources: 'Sources', team: 'Team settings' };
 
 const rules = [
-  { when: 'Any rival cuts a price by 10% or more', ch: 'WhatsApp', who: 'Neha (Growth)', on: true },
+  { when: 'Any rival cuts a price by 10% or more', ch: 'WhatsApp', who: 'Sara (Growth)', on: true },
   { when: 'A product is out of stock on 2+ apps in a city', ch: 'Slack #ops-stock', who: 'Ops team', on: true },
-  { when: 'A rival launches a product or starts a big ad push', ch: 'Email', who: 'Neha (Growth)', on: true },
-  { when: 'Your rating drops below 4.0 on any marketplace', ch: 'WhatsApp', who: 'Asha (Founder)', on: true },
-  { when: 'A source fails and cannot repair itself', ch: 'Email', who: 'Asha (Founder)', on: true },
-  { when: 'Monday digest: the week in one email', ch: 'Email, Mon 08:00', who: 'Asha, Imran', on: true },
-  { when: 'The same complaint shows up in 5+ new reviews in a day', ch: 'WhatsApp', who: 'Ravi (Ops)', on: false },
+  { when: 'A rival launches a product or starts a big ad push', ch: 'Email', who: 'Sara (Growth)', on: true },
+  { when: 'Your rating drops below 4.0 on any marketplace', ch: 'WhatsApp', who: 'Maya (Founder)', on: true },
+  { when: 'A source fails and cannot repair itself', ch: 'Email', who: 'Maya (Founder)', on: true },
+  { when: 'Monday digest: the week in one email', ch: 'Email, Mon 08:00', who: 'Maya, Daniel', on: true },
+  { when: 'The same complaint shows up in 5+ new reviews in a day', ch: 'WhatsApp', who: 'Tom (Ops)', on: false },
 ];
 function renderRules() {
   const t = $('[data-table=rules]');
@@ -150,7 +152,7 @@ function renderRules() {
   t.appendChild(b);
 }
 const roleNames = { owner: 'Founder', growth: 'Growth', ops: 'Ops', finance: 'Finance' };
-const peopleFor = { owner: 'Asha', growth: 'Neha', ops: 'Ravi', finance: 'Imran' };
+const peopleFor = { owner: 'Maya', growth: 'Sara', ops: 'Tom', finance: 'Daniel' };
 
 /* ---------- line chart ---------- */
 function lineChart(host, series, labels, opts = {}) {
@@ -171,7 +173,7 @@ function lineChart(host, series, labels, opts = {}) {
   for (let k = 0; k <= 4; k++) {
     const v = lo + (hi - lo) * k / 4, yy = y(v);
     const ln = document.createElementNS(NS, 'line'); ln.setAttribute('x1', L); ln.setAttribute('x2', W - R); ln.setAttribute('y1', yy); ln.setAttribute('y2', yy); grid.appendChild(ln);
-    const t = document.createElementNS(NS, 'text'); t.setAttribute('x', L - 8); t.setAttribute('y', yy + 4); t.setAttribute('text-anchor', 'end'); t.textContent = (opts.axis || ((n) => Math.round(n).toLocaleString('en-IN')))(v); axis.appendChild(t);
+    const t = document.createElementNS(NS, 'text'); t.setAttribute('x', L - 8); t.setAttribute('y', yy + 4); t.setAttribute('text-anchor', 'end'); t.textContent = (opts.axis || ((n) => Math.round(n).toLocaleString('en-US')))(v); axis.appendChild(t);
   }
   const every = Math.ceil(labels.length / Math.max(3, Math.min(7, Math.floor(W / 120))));
   labels.forEach((d, i) => { if (i % every && i !== labels.length - 1) return; const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x(i)); t.setAttribute('y', H - 6); t.setAttribute('text-anchor', i === labels.length - 1 ? 'end' : 'middle'); t.textContent = fmtDay(d); axis.appendChild(t); });
@@ -210,7 +212,7 @@ function lineChart(host, series, labels, opts = {}) {
     const i = Math.max(0, Math.min(labels.length - 1, Math.round(((px - L) / (W - L - R)) * (labels.length - 1))));
     cross.style.display = ''; cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i));
     tip.hidden = false;
-    tip.innerHTML = `<b>${fmtDay(labels[i])}</b>` + names.map((k, j) => `<span><em style="font-style:normal"><i style="background:${colors[j]}"></i>${k}</em>${(opts.tip || inr)(series[k][i])}</span>`).join('');
+    tip.innerHTML = `<b>${fmtDay(labels[i])}</b>` + names.map((k, j) => `<span><em style="font-style:normal"><i style="background:${colors[j]}"></i>${k}</em>${(opts.tip || money)(series[k][i])}</span>`).join('');
     const left = (x(i) / W) * r.width;
     tip.style.left = Math.max(75, Math.min(r.width - 75, left)) + 'px';
   };
@@ -225,10 +227,10 @@ function lineChart(host, series, labels, opts = {}) {
 const pctFmt = (v) => Math.round(v) + '%';
 const starFmt = (v) => v.toFixed(2) + '★';
 function renderDiscounts() {
-  lineChart($('[data-chart=overview]'), discountSeries, DAYS60, { legend: $('[data-legend=overview]'), axis: pctFmt, tip: (v) => v.toFixed(1) + '% off', label: 'Average discount off MRP at three rival brands over 60 days, example data' });
+  lineChart($('[data-chart=overview]'), discountSeries, DAYS60, { legend: $('[data-legend=overview]'), axis: pctFmt, tip: (v) => v.toFixed(1) + '% off', label: 'Average discount off list price at three rival brands over 60 days, example data' });
 }
 function renderSerum() {
-  lineChart($('[data-chart=prices]'), serumSeries, DAYS30, { step: true, legend: $('[data-legend=prices]'), colors: ['#f3f5fa', 'rgba(143,216,255,1)', 'rgba(143,216,255,.6)', 'rgba(143,216,255,.32)'], label: 'Vitamin C serum 30 ml selling price, yours versus three rivals, example data' });
+  lineChart($('[data-chart=prices]'), serumSeries, DAYS30, { step: true, axis: (v) => '$' + Math.round(v * USD), tip: money, legend: $('[data-legend=prices]'), colors: ['#f3f5fa', 'rgba(143,216,255,1)', 'rgba(143,216,255,.6)', 'rgba(143,216,255,.32)'], label: 'Vitamin C serum 30 ml selling price, yours versus three rivals, example data' });
 }
 let reviewPick = 2;
 function renderReviewChart() {
@@ -244,7 +246,7 @@ function tables() {
   const pb = el('tbody');
   products.forEach(([n, size, you, r]) => {
     const low = Math.min(...r); const gap = ((you - low) / low) * 100;
-    pb.appendChild(el('tr', {}, `<td>${n}<span class="sub">${size}</span></td><td class="n">${inr(you)}</td>` + r.map((v) => `<td class="n${v === low ? ' low' : ''}">${inr(v)}</td>`).join('') +
+    pb.appendChild(el('tr', {}, `<td>${n}<span class="sub">${size}</span></td><td class="n">${money(you)}</td>` + r.map((v) => `<td class="n${v === low ? ' low' : ''}">${money(v)}</td>`).join('') +
       `<td class="n"><span class="chip${gap > 10 ? ' chip--hot' : ''}"><i></i>${gap > 0 ? '+' : ''}${gap.toFixed(1)}%</span></td>`));
   });
   pt.appendChild(pb);
@@ -440,8 +442,8 @@ function pushAlert({ k, t, at }) {
   $('[data-bellcount]').textContent = ++bell;
 }
 [
-  { k: 'k-price', t: '<b>Rival B cut Vitamin C serum 30 ml to ₹449</b>, now 25% below you.', at: '07:41' },
-  { k: 'k-hot', t: '<b>Sunscreen SPF 50 out of stock in Bengaluru</b> on 2 of 3 apps.', at: '07:30' },
+  { k: 'k-price', t: '<b>Rival B cut Vitamin C serum 30 ml to $22.45</b>, now 25% below you.', at: '07:41' },
+  { k: 'k-hot', t: '<b>Sunscreen SPF 50 out of stock in London</b> on 2 of 3 apps.', at: '07:30' },
   { k: '', t: '<b>9 new reviews mention “pump leaks”</b> on niacinamide serum.', at: '06:52' },
   { k: 'k-price', t: '<b>Rival A launched 2 products</b> and started 14 new ads.', at: '06:31' },
   { k: '', t: '<b>Morning summary sent</b> to 4 people.', at: '06:15' },
@@ -449,10 +451,10 @@ function pushAlert({ k, t, at }) {
 
 const ticker = [
   { k: 'k-price', t: '<b>Rival C started a 30% off sale</b> across its site.' },
-  { k: '', t: '<b>Sunscreen SPF 50 back in stock</b> in Bengaluru on 1 more app.' },
-  { k: 'k-price', t: '<b>Rival A raised sunscreen 50 g</b> to ₹475.' },
+  { k: '', t: '<b>Sunscreen SPF 50 back in stock</b> in London on 1 more app.' },
+  { k: 'k-price', t: '<b>Rival A raised sunscreen 50 g</b> to $23.75.' },
   { k: '', t: '<b>You moved to #3</b> for “vitamin c serum” on a marketplace.' },
-  { k: 'k-hot', t: '<b>Packaging supplier raised pump bottles</b> by ₹1.20 a unit.' },
+  { k: 'k-hot', t: '<b>Packaging supplier raised pump bottles</b> by 6 cents a unit.' },
   { k: '', t: '<b>12 new 5-star reviews</b> on gel face wash today.' },
 ];
 let ti = 0;

@@ -16,15 +16,16 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const safeUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.toString() : null; } catch { return null; } };
 const thumb = (u) => { const s = safeUrl(u); if (!s || !s.startsWith('https:')) return null; try { const x = new URL(s); if (/cdn\.shopify\.com|\/cdn\/shop\//.test(s)) x.searchParams.set('width', '96'); return x.toString(); } catch { return null; } };
 
-let money = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+let money = (v) => (v == null ? '–' : Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 }));
 function setCurrency(code) {
   try {
-    const f = new Intl.NumberFormat('en-IN', { style: 'currency', currency: code || 'INR', maximumFractionDigits: 0 });
+    if (!code) return;
+    const f = new Intl.NumberFormat(undefined, { style: 'currency', currency: code, minimumFractionDigits: 0, maximumFractionDigits: 2 });
     money = (v) => v == null ? '–' : f.format(v);
-  } catch { /* keep rupees */ }
+  } catch { /* unknown code: keep plain numbers */ }
 }
-const pct = (v) => (v == null ? '–' : (Math.round(v * 10) / 10).toLocaleString('en-IN') + '%');
-const num = (v) => Number(v || 0).toLocaleString('en-IN');
+const pct = (v) => (v == null ? '–' : (Math.round(v * 10) / 10).toLocaleString(undefined) + '%');
+const num = (v) => Number(v || 0).toLocaleString(undefined);
 
 /* ---------- progress ---------- */
 const STEPS = ['Finding the store', 'Reading its public catalogue', 'Working out prices and sales'];
@@ -53,7 +54,7 @@ function itemRow(p, mode) {
   const href = safeUrl(p.url);
   const img = thumb(p.image);
   const title = href ? `<a href="${esc(href)}" target="_blank" rel="noopener nofollow">${esc(p.title)}</a>` : `<span>${esc(p.title)}</span>`;
-  const sub = mode === 'new' && p.createdAt ? `<small>Added ${new Date(p.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</small>`
+  const sub = mode === 'new' && p.createdAt ? `<small>Added ${new Date(p.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small>`
     : mode === 'oos' ? '<small>Out of stock</small>' : '';
   const price = `<span class="rw-price">${money(p.price)}${p.compareAt ? `<s>${money(p.compareAt)}</s>` : ''}</span>`;
   const off = mode === 'deep' && p.discount ? `<span class="rw-off">−${pct(p.discount)}</span>` : '';
@@ -65,7 +66,7 @@ function items(list, mode, empty) {
 }
 /* ---------- small drawing helpers (all values come from our own API, strings are escaped) ---------- */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const dateShort = (iso) => (iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '–');
+const dateShort = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '–');
 const daysAgo = (iso) => { if (!iso) return '–'; const d = Math.round((Date.now() - Date.parse(iso)) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
 const bandLabel = (x) => (x.to == null ? `${money(x.from)}+` : `${money(x.from)}–${money(x.to)}`);
 
@@ -110,7 +111,7 @@ function render(r) {
   const host = r.store.host.replace(/^www\./, '');
   const storeUrl = safeUrl(r.store.url) || `https://${r.store.host}`;
   const fetched = new Date(r.fetchedAt);
-  const when = fetched.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  const when = fetched.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
   const shareUrl = `${location.origin}/rival/?u=${encodeURIComponent(host)}`;
   const c = r.counts, p = r.price, d = r.discount, L = r.launches;
   const nav = [['overview', 'Overview'], ['pricing', 'Pricing'], ['discounts', 'Discounts'], ['range', 'Range'],
@@ -239,7 +240,7 @@ function render(r) {
         <div><dt>Read</dt><dd>${num(m.requests)} requests, ${num(m.pages)} catalogue page${m.pages === 1 ? '' : 's'}, ${num(m.kilobytes)} KB, in ${m.seconds} s</dd></div>
         <div><dt>Products analysed</dt><dd>${num(c.products)} products, ${num(c.variants)} SKUs${r.truncated ? ' (first part of a very large catalogue)' : ''}</dd></div>
         <div><dt>robots.txt</dt><dd>Checked and followed: access allowed</dd></div>
-        <div><dt>Read at</dt><dd>${fetched.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</dd></div>
+        <div><dt>Read at</dt><dd>${fetched.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</dd></div>
       </dl>
       <p class="rx-note">Everything above comes from what the store publishes to any visitor: prices, original prices, stock flags, categories, tags, options and dates. No logins, no estimates. Discounts above 85% are counted but kept out of the "deepest" list, since they are usually data slips in the store.</p>
     </div>`;

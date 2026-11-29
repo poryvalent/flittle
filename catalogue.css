@@ -179,3 +179,28 @@
   .lookup__input { flex-basis: 100%; padding: 0 var(--s8); }
   .lookup__go { flex: 1; justify-content: center; }
 }
+
+/* ---- no lock-in: how we build, between the products and custom work ---- */
+.own { display: grid; gap: clamp(32px, 5vh, 56px); padding-top: clamp(8px, 2vh, 24px); }
+.own__head { display: grid; gap: var(--s24); max-width: calc(var(--u) * 820); }
+.own__title { font-size: clamp(26px, calc(var(--u) * 36), 44px); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.own__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, calc(var(--u) * 48), 64px); margin: 0; padding: 0; list-style: none; }
+.own__item { position: relative; display: grid; gap: var(--s12); align-content: start; padding-top: var(--s24); }
+/* the rule above each point draws in from the left as the point arrives */
+.own__item::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, var(--glow), rgba(143, 216, 255, .18) 40%, var(--rule));
+  transform-origin: 0 50%; transform: scaleX(1);
+}
+.js .own:not(.is-in) .own__item::before { transform: scaleX(0); }
+.js .own.is-in .own__item::before { transition: transform 1400ms var(--ease-expo) calc(var(--d, 0) * 1ms); }
+.own__n { font: 500 var(--t-s) / 1 "JetBrains Mono", ui-monospace, monospace; color: var(--glow); letter-spacing: .04em; }
+.own__item b { font-size: var(--t-l); line-height: var(--lh-l); letter-spacing: var(--tr-l); font-weight: 400; color: var(--ink-1); }
+.own__item > span:last-child { color: var(--ink-2); max-width: 38ch; }
+.own__note { max-width: 72ch; color: var(--ink-3); font-size: var(--t-m); line-height: var(--lh-m); }
+@media (max-width: 900px) {
+  .own__list { grid-template-columns: 1fr; gap: var(--s32); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .own:not(.is-in) .own__item::before { transform: none; }
+}
