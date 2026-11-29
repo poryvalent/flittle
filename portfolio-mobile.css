@@ -29,8 +29,9 @@
 .mobile-work { position: relative; max-width: 680px; margin: 0 auto; }
 .mobile-work__controls {
   position: sticky;
-  /* Leave room for the fixed Arcade button, including safe-area offsets. */
-  top: max(152px, calc(env(safe-area-inset-top) + 132px));
+  /* Just under the fixed header; the shadow hides cards scrolling up behind the gap. */
+  top: calc(env(safe-area-inset-top, 0px) + 68px);
+  box-shadow: 0 -28px 0 10px #080b12;
   z-index: 4;
   display: flex;
   align-items: center;

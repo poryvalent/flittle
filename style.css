@@ -319,6 +319,25 @@ img { display: block; max-width: 100%; }
   .hero__lead span { color: var(--ink-2); }
   .screen__col { width: auto; }
   .screen--right .screen__col, .screen--left .screen__col { margin-left: var(--gutter); margin-right: var(--gutter); }
+  /* the copy sits straight on the bust here, so give it a soft dark halo */
+  .screen__head { text-shadow: 0 1px 14px rgba(0, 0, 0, .85), 0 0 4px rgba(0, 0, 0, .6); }
+  .screen__sub { color: var(--ink-2); }
+  .panel { background: rgba(24, 24, 28, .86); --ink-3: #a4a4aa; }
+  /* the bottom veil would blur a fifth of a phone screen; keep it a thin edge */
+  .veil { height: 7vh; }
+
+  /* the OS frame: the headline wraps inside the frame (frame.js zooms to 0.8 on phones) */
+  .frame-head { padding-inline: 14vw; }
+  /* the widgets: re-placed inside a phone screen, below the headline; one photo is enough */
+  .ow--img-c { display: none; }
+  .ow--tools { left: auto; right: 4vw; top: 36vh; }
+  .lchip kbd { display: none; }
+  .lchip:has(kbd) { padding-right: var(--s12); }
+  .ow--img-b { left: 4vw; top: 41vh; width: 40vw; height: 31vw; }
+  .ow--chart { left: auto; right: 4vw; top: 43vh; width: 48vw; padding: var(--s12); }
+  .ow--add { left: 4vw; top: 58vh; }
+  .ow--toast { left: 4vw; right: 4vw; top: 65vh; height: auto; min-height: 44px; padding-block: 10px; white-space: normal; }
+  .ow--composer { width: 92vw; }
 }
 
 /* ---- reduced motion ---- */
