@@ -6,6 +6,78 @@
 <title>Flittle: see your market, test your ideas</title>
 <meta name="theme-color" content="#f4f4f2">
 <style>
+  /* The loading screen (lib/intro-loader.js) covers the page from the first paint until the
+     website is ready; its styles are inline so it never paints unstyled. */
+  html.has-loader { overflow: hidden; scrollbar-gutter: stable; }
+  .site-loader {
+    --lo-bg: #0a0a0a; --lo-text: #f5f5f5; --lo-muted: #888888; --lo-stroke: #1f1f1f; --lo-ease: cubic-bezier(.4, 0, .2, 1);
+    --lo-inset: 32px; --lo-size: min(44vw, 44vh, 380px);
+    position: fixed; inset: 0; z-index: 100; display: block; overflow: hidden;
+    background: transparent; color: var(--lo-text);
+    font: 400 11px/1.5 "Inter Tight", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0;
+    transition: opacity 600ms var(--lo-ease);
+  }
+  .site-loader[hidden] { display: none !important; }
+  .site-loader.is-done { opacity: 0; pointer-events: none; }
+  /* the dark veil over the page; the background reveal opens a circle in it from the mascot */
+  .site-loader__veil { position: absolute; inset: 0; background: var(--lo-bg); -webkit-mask-image: var(--lo-mask, none); mask-image: var(--lo-mask, none); }
+  .site-loader__chrome { position: absolute; inset: 0; z-index: 4; pointer-events: none; transition: opacity 420ms var(--lo-ease); }
+  .site-loader.is-revealing .site-loader__chrome { opacity: 0; }
+  /* the finished wordmark, revealed inside the first shockwave */
+  .site-loader__word { position: absolute; z-index: 1; display: block; opacity: 0; pointer-events: none; }
+  /* the two shockwaves: the first reveals the word and blows the pixels, the second lets the world in */
+  .site-loader__ring {
+    position: absolute; z-index: 3; border-radius: 50%; pointer-events: none;
+    transform: translate(-50%, -50%) scale(0); will-change: transform, opacity;
+  }
+  .site-loader__ring[hidden] { display: none; }
+  .site-loader__ring--word { border: 2px solid rgba(255, 255, 255, .95); box-shadow: 0 0 18px 4px rgba(255, 255, 255, .55), 0 0 44px 12px rgba(143, 216, 255, .75), inset 0 0 30px 6px rgba(143, 216, 255, .35); }
+  .site-loader__ring--world { border: 3px solid rgba(255, 255, 255, .9); box-shadow: 0 0 28px 8px rgba(255, 255, 255, .5), 0 0 90px 28px rgba(143, 216, 255, .6), inset 0 0 60px 14px rgba(143, 216, 255, .3); }
+  .site-loader__label {
+    position: absolute; top: var(--lo-inset); left: var(--lo-inset);
+    color: var(--lo-muted); font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
+    animation: loader-in-down 600ms var(--lo-ease) 100ms both;
+  }
+  /* the pixel mascot: centred until the cover's own mascot has a place on screen, then exactly there */
+  .site-loader__mascot {
+    position: absolute; z-index: 2; left: 50%; top: 50%; width: var(--lo-size); height: calc(var(--lo-size) * 361 / 354);
+    transform: translate(-50%, -54%); pointer-events: none;
+  }
+  .site-loader__mascot.is-placed { transform: none; }
+  .site-loader__mascot canvas { position: absolute; display: block; inset: -70%; width: 240%; height: 240%; }
+  .site-loader__count {
+    position: absolute; right: var(--lo-inset); bottom: calc(var(--lo-inset) - 8px);
+    font: italic 400 clamp(60px, 11vw, 128px)/1 "Instrument Serif", Georgia, "Times New Roman", serif;
+    letter-spacing: -.02em; color: var(--lo-text); font-variant-numeric: tabular-nums;
+    animation: loader-in-up 600ms var(--lo-ease) 100ms both;
+  }
+  .site-loader__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(31, 31, 31, .5); overflow: hidden; }
+  .site-loader__bar i {
+    display: block; width: 100%; height: 100%;
+    background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%); box-shadow: 0 0 8px rgba(137, 170, 204, .35);
+    transform-origin: left; transform: scaleX(var(--lo-progress, 0)); transition: transform 100ms linear;
+  }
+  .site-loader__detail {
+    position: absolute; left: var(--lo-inset); bottom: calc(var(--lo-inset) - 4px); max-width: min(360px, calc(100vw - 48px - 40vw));
+    color: var(--lo-muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    animation: loader-in-up 600ms var(--lo-ease) 200ms both;
+  }
+  .site-loader.has-load-error .site-loader__detail { color: #e9bb92; }
+  .site-loader__actions { position: absolute; left: var(--lo-inset); bottom: calc(var(--lo-inset) + 28px); display: flex; flex-wrap: wrap; gap: 8px; }
+  .site-loader__actions[hidden] { display: none; }
+  .site-loader__actions button {
+    min-height: 44px; padding: 10px 16px; border: 1px solid #3a3a3a; background: #141414; color: var(--lo-text);
+    font: inherit; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+  }
+  .site-loader__actions button span { margin-left: 10px; }
+  @media (min-width: 768px) { .site-loader { --lo-inset: 48px; } }
+  @media (max-width: 767px) { .site-loader__count { font-size: clamp(56px, 20vw, 96px); } }
+  @keyframes loader-in-down { from { opacity: 0; transform: translateY(-20px); } }
+  @keyframes loader-in-up { from { opacity: 0; transform: translateY(20px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .site-loader, .site-loader__chrome, .site-loader__bar i { transition-duration: 1ms; }
+    .site-loader__label, .site-loader__count, .site-loader__detail { animation: none; }
+  }
   /* Keep the unfinished cover out of the first paint, even if modules are slow. */
   html.is-loading { overflow: hidden; scrollbar-gutter: stable; }
   .is-loading .hd, .is-loading .ink-cursor { visibility: hidden; }
@@ -27,10 +99,24 @@
   // device does not have it, the fallback width test fails and Inter is loaded instead.
   (function () {
     var root = document.documentElement;
-    root.classList.add('js', 'is-loading', 'is-cover');
-    // No entrance gate: the cover shows as soon as it is drawn, and the heavier scenes (the
-    // bust, the portfolio orbit) keep loading behind it. A link with a #section lands there.
-    var loader = window.__flittleLoader = { released: false, ready: false, coverReady: false, siteReady: false };
+    root.classList.add('js', 'is-loading', 'is-cover', 'has-loader');
+    // The cover shows as soon as it is drawn and the heavier scenes (the bust, the portfolio
+    // orbit) keep loading behind it, all under the loading screen, which lib/intro-loader.js
+    // takes down once everything is ready. A link with a #section lands there.
+    var loader = window.__flittleLoader = { released: false, ready: false, coverReady: false, siteReady: false, screenOwned: false, screenDone: false };
+    loader.dismissScreen = function () {
+      if (loader.screenDone) return;
+      loader.screenDone = true;
+      clearTimeout(loader.screenWatchdog);
+      var screen = document.querySelector('[data-loading-screen]');
+      if (screen) screen.hidden = true;
+      root.classList.add('is-loader-open');
+      root.classList.remove('has-loader', 'has-arcade-handoff');
+      document.dispatchEvent(new Event('flittle:loader-open'));
+      document.dispatchEvent(new Event('flittle:loading-done'));
+    };
+    // If the loading screen's module never takes over, the page must not stay covered.
+    loader.screenWatchdog = setTimeout(function () { if (!loader.screenOwned) loader.dismissScreen(); }, 12000);
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var target = location.hash.length > 1 ? location.hash : '';
     if (!target) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -80,8 +166,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="site-fonts" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Inter+Tight:wght@300;400;500;600;800;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" media="print" onload="this.dataset.fontLoad='loaded';this.media='all'" onerror="this.dataset.fontLoad='failed'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Inter+Tight:wght@300;400;500;600;800;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"></noscript>
+<link id="site-fonts" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Inter+Tight:wght@300;400;500;600;800;900&family=JetBrains+Mono:wght@400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" media="print" onload="this.dataset.fontLoad='loaded';this.media='all'" onerror="this.dataset.fontLoad='failed'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Inter+Tight:wght@300;400;500;600;800;900&family=JetBrains+Mono:wght@400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="hero.css">
@@ -94,9 +180,28 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/" } }
 </script>
 <link rel="modulepreload" href="main.js">
+<link rel="modulepreload" href="lib/intro-loader.js">
 <link rel="preload" href="assets/scene/zaghetto.pcd" as="fetch" crossorigin="anonymous">
 </head>
 <body>
+<!-- the loading screen: the mascot assembles out of pixels where the cover's mascot stands, a scan reveals the wordmark, the world comes in -->
+<div class="site-loader" data-loading-screen role="status" aria-live="polite" aria-label="Loading Flittle">
+  <div class="site-loader__veil" data-loading-veil aria-hidden="true"></div>
+  <div class="site-loader__chrome">
+    <span class="site-loader__label" aria-hidden="true">flittle</span>
+    <span class="site-loader__count" data-loading-count aria-hidden="true">000</span>
+    <div class="site-loader__bar" data-loading-bar role="progressbar" aria-label="Loading the website" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i aria-hidden="true"></i></div>
+    <span class="site-loader__detail" data-loading-message>Preparing your world</span>
+  </div>
+  <canvas class="site-loader__word" data-loading-word aria-hidden="true"></canvas>
+  <div class="site-loader__mascot" data-loading-mascot aria-hidden="true"><canvas data-loading-pixels></canvas></div>
+  <i class="site-loader__ring site-loader__ring--word" data-loading-ring-word aria-hidden="true" hidden></i>
+  <i class="site-loader__ring site-loader__ring--world" data-loading-ring-world aria-hidden="true" hidden></i>
+  <div class="site-loader__actions" data-loading-actions hidden>
+    <button type="button" data-loading-retry>Retry loading <span aria-hidden="true">&#8635;</span></button>
+    <button type="button" data-loading-skip>Continue anyway <span aria-hidden="true">&rarr;</span></button>
+  </div>
+</div>
 <header class="hd" data-header>
   <div class="hd__bar" data-sq>
     <a class="hd__tile" href="#top" aria-label="Flittle" data-sq><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
@@ -370,6 +475,7 @@
   </div>
 </div>
 
+<script type="module" src="lib/intro-loader.js"></script>
 <script type="module" src="lib/boot.js"></script>
 <script type="module" src="main.js"></script>
 </body>
