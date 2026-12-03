@@ -17,7 +17,14 @@ const WOO_PAGE = 100;
 const WOO_PAGES = 4;
 const MAX_BELIEVABLE = 0.85;
 const DAY = 864e5;
-const BUNDLE = /\b(combo|kit|set of|gift set|bundle|pack of|duo|trio|value pack|regime|routine)\b/i;
+// Bundles, kits and routines: their crossed-out price is usually the items' total bought
+// separately, a standing saving rather than a sale, so they are counted apart from discounts.
+const BUNDLE = /\b(combos?|kits?|set of|gift (?:set|box|pack|hamper)|hampers?|bundles?|pack of|duo|trio|value pack|regimen?|routines?)\b|\s\+\s/i;
+// Free gifts and samples handed out at checkout are not part of what the store sells.
+const FREEBIE = /\b(free gift|freebie|free sample|gift with purchase)\b|\(free\b/i;
+const FREEBIE_TAG = /^(free ?gift|freebie|gwp|gift with purchase|free sample|sample)$|freebie/i;
+const kindOf = (p) => FREEBIE.test(p.title || '') || (p.tags || []).some((t) => FREEBIE_TAG.test(String(t).trim())) ? 'freebie'
+  : BUNDLE.test(p.title || '') || /\b(bundles?|kits?|combos?)\b/i.test(p.type || '') ? 'bundle' : 'single';
 
 const median = (xs) => quantile(xs, 0.5);
 function quantile(xs, q) {
@@ -37,6 +44,7 @@ function item(p) {
   return {
     title: String(p.title || '').slice(0, 120), handle: p.handle, url: p.url, type: (p.type || '').trim(),
     price: p.price, compareAt: discount ? p.compareAt : null, discount, available: !!p.available,
+    kind: kindOf(p), size: p.size || null,
     createdAt: p.createdAt || null, updatedAt: p.updatedAt || null, image: p.image || null,
     vendor: (p.vendor || '').trim(), tags: (p.tags || []).slice(0, 40), options: p.options || [],
     variants: p.variants || 1, variantsAvailable: p.variantsAvailable ?? (p.available ? 1 : 0),
@@ -74,14 +82,18 @@ async function shopify(origin, rules, stats) {
   }
   const items = products.map((p) => {
     const vs = Array.isArray(p.variants) ? p.variants : [];
-    const priced = vs.map(v => ({ price: parseFloat(v.price), compareAt: parseFloat(v.compare_at_price) || null, available: v.available !== false }))
+    const priced = vs.map(v => ({ price: parseFloat(v.price), compareAt: parseFloat(v.compare_at_price) || null, available: v.available !== false, title: v.title }))
       .filter(v => Number.isFinite(v.price) && v.price > 0);
     if (!priced.length) return null;
-    const cheapest = priced.reduce((a, b) => (b.price < a.price ? b : a));
+    // The main size is the first available variant in the store's own order: the one the product
+    // page opens on. The cheapest variant is often a travel mini with a different discount.
+    const mainIdx = Math.max(0, priced.findIndex(v => v.available));
+    const main = priced[mainIdx];
     const tags = Array.isArray(p.tags) ? p.tags : String(p.tags || '').split(',');
     return item({
       title: p.title, handle: p.handle, url: `${base}/products/${encodeURIComponent(p.handle)}`, type: p.product_type,
-      price: cheapest.price, compareAt: cheapest.compareAt, available: priced.some(v => v.available),
+      price: main.price, compareAt: main.compareAt, available: priced.some(v => v.available),
+      size: priced.length > 1 && main.title && !/^default title$/i.test(main.title) ? String(main.title).slice(0, 40) : null,
       // created_at is when the product was added; published_at resets whenever it is republished
       createdAt: p.created_at || p.published_at, updatedAt: p.updated_at || null,
       image: p.images && p.images[0] && p.images[0].src,
@@ -171,16 +183,25 @@ function counted(list, limit) {
 }
 
 function summarise(host, found, stats) {
-  const items = found.items, n = items.length, now = Date.now();
-  const prices = items.map(i => i.price);
-  const onSale = items.filter(i => i.discount > 0);
-  // Discounts this deep are almost always data slips in the store (a bundle's list price, a test
-  // product), so they count towards "on sale" but stay out of the headline list.
+  const now = Date.now();
+  // Free gifts are left out entirely. Bundles stay in the range figures but not in the discount
+  // figures, which are read on single products at their main size. A store that sells almost
+  // nothing but bundles falls back to all products, and says so.
+  const freebies = found.items.filter(i => i.kind === 'freebie');
+  const items = found.items.filter(i => i.kind !== 'freebie'), n = items.length;
+  const singles = items.filter(i => i.kind === 'single'), bundles = items.filter(i => i.kind === 'bundle');
+  const basis = singles.length >= 3 ? 'single' : 'all';
+  const core = basis === 'single' ? singles : items;
+  const isCore = (i) => basis === 'all' || i.kind === 'single';
+  const prices = core.map(i => i.price);
+  const onSale = core.filter(i => i.discount > 0);
+  // Discounts this deep are almost always data slips in the store (a list price left from a
+  // bundle, a test product), so they count towards "marked down" but stay out of the headline list.
   const believable = onSale.filter(i => i.discount <= MAX_BELIEVABLE && !/\btest\b/i.test(i.title));
   const depths = onSale.map(i => i.discount);
   const pick = (i) => ({ title: i.title, url: i.url, price: round(i.price, 2), compareAt: round(i.compareAt, 2),
     discount: round(i.discount * 100, 1), available: i.available, createdAt: i.createdAt, image: i.image,
-    variants: i.variants, type: i.type });
+    variants: i.variants, type: i.type, kind: i.kind, size: i.size });
 
   // variants and stock
   const variants = items.reduce((a, i) => a + i.variants, 0);
@@ -191,7 +212,7 @@ function summarise(host, found, stats) {
   // price structure
   const edges = bandEdges(prices);
   const bands = edges.map((lo, k) => {
-    const inBand = items.filter(i => bandOf(edges, i.price) === k);
+    const inBand = core.filter(i => bandOf(edges, i.price) === k);
     const sale = inBand.filter(i => i.discount > 0);
     return { from: lo, to: edges[k + 1] ?? null, count: inBand.length, onSale: share(sale.length, inBand.length),
       medianDiscount: round((median(sale.map(i => i.discount)) || 0) * 100, 1) };
@@ -210,16 +231,14 @@ function summarise(host, found, stats) {
   const byType = new Map();
   for (const i of items) { const t = i.type || 'Uncategorised'; if (!byType.has(t)) byType.set(t, []); byType.get(t).push(i); }
   const types = [...byType.entries()].map(([type, list]) => {
-    const sale = list.filter(i => i.discount > 0);
-    return { type, count: list.length, share: share(list.length, n), medianPrice: round(median(list.map(i => i.price)), 0),
-      onSale: share(sale.length, list.length), medianDiscount: round((median(sale.map(i => i.discount)) || 0) * 100, 1),
+    const sale = list.filter(i => isCore(i) && i.discount > 0), coreN = list.filter(isCore).length;
+    return { type, count: list.length, base: coreN, share: share(list.length, n), medianPrice: round(median(list.map(i => i.price)), 0),
+      onSale: share(sale.length, coreN), medianDiscount: round((median(sale.map(i => i.discount)) || 0) * 100, 1),
       inStock: share(list.filter(i => i.available).length, list.length),
       new90: found.hasDates ? list.filter(i => i.createdAt && now - Date.parse(i.createdAt) < 90 * DAY).length : null };
   }).sort((a, b) => b.count - a.count);
 
-  // bundles vs single products
-  const bundles = items.filter(i => BUNDLE.test(i.title));
-  const singles = items.filter(i => !BUNDLE.test(i.title));
+  // bundles vs single products (classified when the catalogue was read)
   const saleDepth = (list) => round((median(list.filter(i => i.discount > 0).map(i => i.discount)) || 0) * 100, 1);
 
   // launches and activity (Shopify publishes the dates; WooCommerce's public API does not)
@@ -258,19 +277,24 @@ function summarise(host, found, stats) {
 
   // automatic, data-only observations
   const insights = [];
-  const bDepth = saleDepth(bundles), sDepth = saleDepth(singles);
-  if (bundles.length >= 5 && Math.abs(bDepth - sDepth) >= 5) bundles.saleDepthGap = `Bundles are discounted ${bDepth > sDepth ? 'deeper' : 'less'} than single products: typically ${bDepth}% off against ${sDepth}%.`;
-  const sharePct = share(onSale.length, n);
-  if (sharePct >= 50) insights.push(`${sharePct}% of the range is discounted. When most products are on sale, the discount is effectively the regular price.`);
-  else if (sharePct > 0) insights.push(`Discounts are selective: ${sharePct}% of products are marked down, typically by ${round((median(depths) || 0) * 100, 0)}%.`);
-  else insights.push('Nothing is marked down: they hold list price across the range.');
-  const hotType = types.filter(t => t.count >= 5).sort((a, b) => b.onSale - a.onSale)[0];
-  if (hotType && hotType.onSale > sharePct + 10) insights.push(`Discounting is concentrated in ${hotType.type}: ${hotType.onSale}% on sale, against ${sharePct}% overall.`);
+  const sharePct = share(onSale.length, core.length);
+  const what = basis === 'single' ? 'single products' : 'products';
+  const typical = round((median(depths) || 0) * 100, 0);
+  // the same depth on almost everything is usually a standing list price, not a time-limited sale
+  const spread = depths.length >= 4 ? quantile(depths, .75) - quantile(depths, .25) : 1;
+  const standing = sharePct >= 80 && onSale.length >= 4 && spread <= 0.03;
+  if (standing) insights.push(`Almost every one of the ${what} shows a crossed-out price at about the same depth (${typical}%). That usually means a standing list price rather than a sale. Only daily tracking shows whether it ever changes.`);
+  else if (sharePct >= 50) insights.push(`${onSale.length} of ${core.length} ${what} show a crossed-out price, typically ${typical}% off. When most of the range is marked down, the discount is effectively the regular price.`);
+  else if (sharePct > 0) insights.push(`Discounts are selective: ${onSale.length} of ${core.length} ${what} are marked down, typically by ${typical}%.`);
+  else insights.push(`Nothing is marked down: the ${what} sell at list price.`);
+  const bundleSaving = bundles.filter(i => i.discount > 0);
+  if (basis === 'single' && bundleSaving.length) insights.push(`${bundleSaving.length} of ${bundles.length} bundles and kits are priced below their items bought separately, typically by ${saleDepth(bundles)}%. Those savings are counted apart from discounts.`);
+  const hotType = types.filter(t => t.count >= 5 && t.base >= 4).sort((a, b) => b.onSale - a.onSale)[0];
+  if (hotType && hotType.onSale > sharePct + 10) insights.push(`Discounting is concentrated in ${hotType.type}: ${hotType.onSale}% marked down, against ${sharePct}% overall.`);
   const charm = endings.filter(e => /9/.test(e.label)).reduce((a, e) => a + e.share, 0);
   if (charm >= 50) insights.push(`${round(charm, 0)}% of prices end in 9 or 99: classic charm pricing.`);
   if (launches && launches.perMonth && launches.last30 >= 5 && launches.last30 > launches.perMonth * 1.5) insights.push(`Launch pace is up: ${launches.last30} new products in 30 days, against ${launches.perMonth} a month over the past year.`);
   if (fullyOut / n >= 0.15) insights.push(`${share(fullyOut, n)}% of products are fully out of stock.`);
-  if (bundles.saleDepthGap) insights.push(bundles.saleDepthGap);
   if (bundles.length >= 5) insights.push(`${bundles.length} bundles and sets make up ${share(bundles.length, n)}% of the range.`);
 
   return {
@@ -278,6 +302,7 @@ function summarise(host, found, stats) {
     store: { host, name: found.name || host.replace(/^www\./, ''), platform: found.platform, currency: found.currency || null, url: found.base },
     counts: {
       products: n, available: items.filter(i => i.available).length, onSale: onSale.length,
+      singles: singles.length, bundles: bundles.length, freebies: freebies.length, basis, discountBase: core.length,
       newLast30: launches ? launches.last30 : 0,
       variants, variantsAvailable, fullyOut, partlyOut,
       types: byType.size, vendors: new Set(items.map(i => i.vendor).filter(Boolean)).size,
@@ -292,17 +317,23 @@ function summarise(host, found, stats) {
       share: sharePct, median: round((median(depths) || 0) * 100, 1), mean: round((mean(depths) || 0) * 100, 1),
       max: round(Math.max(0, ...depths) * 100, 1), bins: discountBins,
       medianSaving: round(median(savings), 0), totalListSaving: round(savings.reduce((a, b) => a + b, 0), 0),
-      variantShare: share(items.reduce((a, i) => a + i.variantsOnSale, 0), variants),
+      variantShare: share(core.reduce((a, i) => a + i.variantsOnSale, 0), core.reduce((a, i) => a + i.variants, 0)),
+      standing,
     },
     bands, endings, points, types: types.slice(0, 12),
     tags: counted(items.flatMap(i => i.tags), 16),
     vendors: counted(items.map(i => i.vendor).filter(Boolean), 6),
     options: counted(items.flatMap(i => i.options), 6).map(o => ({ ...o, share: share(o.count, n) })),
     bundles: { count: bundles.length, share: share(bundles.length, n), medianPrice: round(median(bundles.map(i => i.price)), 0),
-      singleMedianPrice: round(median(singles.map(i => i.price)), 0), saleDepth: saleDepth(bundles), singleSaleDepth: saleDepth(singles) },
+      singleMedianPrice: round(median(singles.map(i => i.price)), 0), saleDepth: saleDepth(bundles), singleSaleDepth: saleDepth(singles),
+      withSaving: bundleSaving.length },
     launches, activity, listing,
     stock: { variantRate: share(variantsAvailable, variants), productRate: share(items.filter(i => i.available).length, n), fullyOut, partlyOut },
     insights: insights.slice(0, 7),
+    // one compact row per product for the "every product" map: singles first, each group by price
+    map: [...singles, ...bundles].slice(0, 1000).sort((x, y) => (x.kind === y.kind ? x.price - y.price : x.kind === 'single' ? -1 : 1))
+      .map(i => ({ t: i.title.slice(0, 70), p: round(i.price, 2), d: round(i.discount * 100, 1), k: i.kind === 'bundle' ? 'b' : 's', a: i.available ? 1 : 0,
+        n: found.hasDates && i.createdAt && now - Date.parse(i.createdAt) < 30 * DAY ? 1 : 0, z: i.size || undefined })),
     deepest: [...believable].sort((a, b) => b.discount - a.discount).slice(0, 8).map(pick),
     newest: items.filter(i => i.createdAt).sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 8).map(pick),
     outOfStock: items.filter(i => !i.available).slice(0, 8).map(pick),

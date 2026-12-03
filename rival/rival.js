@@ -29,9 +29,13 @@ const num = (v) => Number(v || 0).toLocaleString(undefined);
 
 /* ---------- progress ---------- */
 const STEPS = ['Finding the store', 'Reading its public catalogue', 'Working out prices and sales'];
-let stepTimer = null;
+let stepTimer = null, clockRaf = 0;
 function showSteps() {
-  status.innerHTML = `<ol class="rw-steps">${STEPS.map((s) => `<li>${s}</li>`).join('')}</ol>`;
+  status.innerHTML = `<div class="rw-run"><div class="rw-run__bar" aria-hidden="true"><i></i></div>
+    <div class="rw-run__row"><ol class="rw-steps">${STEPS.map((s) => `<li>${s}</li>`).join('')}</ol><span class="rw-run__clock" aria-hidden="true">0.00 s</span></div></div>`;
+  const clock = status.querySelector('.rw-run__clock'), t0 = performance.now();
+  const tick = () => { clock.textContent = `${((performance.now() - t0) / 1000).toFixed(2)} s`; clockRaf = requestAnimationFrame(tick); };
+  if (!reduce) clockRaf = requestAnimationFrame(tick);
   const lis = status.querySelectorAll('li');
   let i = 0;
   const advance = () => {
@@ -40,7 +44,7 @@ function showSteps() {
   };
   advance();
 }
-function stopSteps() { clearTimeout(stepTimer); }
+function stopSteps() { clearTimeout(stepTimer); cancelAnimationFrame(clockRaf); }
 
 /* ---------- messages ---------- */
 function note(title, text, { bad = false, host = '' } = {}) {
@@ -49,13 +53,56 @@ function note(title, text, { bad = false, host = '' } = {}) {
     ${host ? `<div class="close__ctas">${contactLinks(msg, { large: false })}</div>` : ''}</div>`;
 }
 
+/* ---------- the tape and the product map ---------- */
+/** A ticker of real products: marked-down first, then new, then the rest, scrolling across the report. */
+function tape(r) {
+  const list = (r.map || []).slice();
+  if (list.length < 4 || reduce) return '';
+  const off = (k) => list.filter((x) => x.k === k && x.d > 0).sort((a, b) => b.d - a.d);
+  const order = [...off('s'), ...list.filter((x) => !(x.d > 0) && x.n), ...off('b'), ...list.filter((x) => !(x.d > 0) && !x.n)].slice(0, 28);
+  const chip = (x) => `<span class="rx-tape__i"><em>${x.k === 'b' ? 'BNDL' : x.n ? 'NEW' : 'SKU'}</em>${esc(x.t.length > 38 ? x.t.slice(0, 37) + '…' : x.t)}<b>${money(x.p)}</b>${x.d > 0 ? `<i class="${x.k === 'b' ? 'is-b' : 'is-d'}">−${pct(x.d)}</i>` : x.a ? '<i class="is-f">list</i>' : '<i class="is-o">sold out</i>'}</span>`;
+  const run = order.map(chip).join('');
+  return `<div class="rx-tape" aria-hidden="true"><div class="rx-tape__run" style="--dur:${Math.max(30, order.length * 3.2)}s">${run}${run}</div></div>`;
+}
+/** Every product as one square: depth of markdown, bundles, sold out and new, in the store's price order. */
+function productMap(r) {
+  const list = r.map || [];
+  if (!list.length) return '';
+  const cells = list.map((x, i) => {
+    const cls = [x.k === 'b' ? 'b' : 's', x.d > 0 ? 'off' : '', !x.a ? 'oos' : '', x.n ? 'new' : ''].filter(Boolean).join(' ');
+    const o = x.d > 0 ? Math.min(1, 0.35 + x.d / 40).toFixed(2) : '';
+    return `<i class="${cls}" data-i="${i}"${o ? ` style="--o:${o}"` : ''}></i>`;
+  }).join('');
+  const singles = list.filter((x) => x.k === 's').length;
+  return `<div class="rx-map">
+    <div class="rx-map__h"><h4>Every product, one square <small>${num(list.length)} products · singles then bundles · cheapest first</small></h4>
+      <ul class="rx-map__key"><li><i class="s"></i>List price</li><li><i class="s off" style="--o:.6"></i>Marked down</li><li><i class="b off" style="--o:.6"></i>Bundle saving</li><li><i class="s oos"></i>Sold out</li><li><i class="s new"></i>New, 30 days</li></ul></div>
+    <div class="rx-map__grid" style="--cell:${list.length < 40 ? 26 : list.length < 150 ? 18 : list.length < 400 ? 14 : 11}px" role="img" aria-label="${num(list.length)} products: ${num(list.filter((x) => x.d > 0 && x.k === 's').length)} of ${num(singles)} single products marked down, ${num(list.filter((x) => !x.a).length)} sold out">${cells}</div>
+    <div class="rx-map__tip" hidden></div>
+  </div>`;
+}
+function wireMap(root, r) {
+  const grid = root.querySelector('.rx-map__grid'), tip = root.querySelector('.rx-map__tip');
+  if (!grid || !tip) return;
+  grid.addEventListener('pointerover', (e) => {
+    const cell = e.target.closest('i[data-i]'); if (!cell) return;
+    const x = r.map[Number(cell.dataset.i)]; if (!x) return;
+    tip.innerHTML = `<b>${esc(x.t)}</b><span>${money(x.p)}${x.z ? ` · ${esc(x.z)}` : ''}${x.d > 0 ? ` · −${pct(x.d)}${x.k === 'b' ? ' bundle saving' : ''}` : ''}${!x.a ? ' · sold out' : ''}${x.n ? ' · new' : ''}</span>`;
+    tip.hidden = false;
+    const g = grid.parentElement.getBoundingClientRect(), c = cell.getBoundingClientRect();
+    const left = Math.min(Math.max(0, c.left - g.left - 20), g.width - 260);
+    tip.style.left = `${left}px`; tip.style.top = `${c.bottom - g.top + 10}px`;
+  });
+  grid.addEventListener('pointerleave', () => { tip.hidden = true; });
+}
+
 /* ---------- result ---------- */
 function itemRow(p, mode) {
   const href = safeUrl(p.url);
   const img = thumb(p.image);
   const title = href ? `<a href="${esc(href)}" target="_blank" rel="noopener nofollow">${esc(p.title)}</a>` : `<span>${esc(p.title)}</span>`;
   const sub = mode === 'new' && p.createdAt ? `<small>Added ${new Date(p.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small>`
-    : mode === 'oos' ? '<small>Out of stock</small>' : '';
+    : mode === 'oos' ? '<small>Out of stock</small>' : mode === 'deep' && p.size ? `<small>${esc(p.size)}</small>` : '';
   const price = `<span class="rw-price">${money(p.price)}${p.compareAt ? `<s>${money(p.compareAt)}</s>` : ''}</span>`;
   const off = mode === 'deep' && p.discount ? `<span class="rw-off">−${pct(p.discount)}</span>` : '';
   return `<div class="rw-item">${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" width="40" height="40">` : '<span class="rw-noimg"></span>'}
@@ -70,8 +117,25 @@ const dateShort = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { 
 const daysAgo = (iso) => { if (!iso) return '–'; const d = Math.round((Date.now() - Date.parse(iso)) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
 const bandLabel = (x) => (x.to == null ? `${money(x.from)}+` : `${money(x.from)}–${money(x.to)}`);
 
-function stat(label, value, sub = '', cls = '') {
-  return `<div class="rx-stat ${cls}"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+function stat(label, value, sub = '', cls = '', meter = null) {
+  const m = meter == null ? '' : `<i class="rx-meter" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, meter))}%"></i></i>`;
+  return `<div class="rx-stat ${cls}"><span>${label}</span><b>${value}</b>${m}${sub ? `<small>${sub}</small>` : ''}</div>`;
+}
+
+/** Numbers count up from zero once, keeping their own prefix, suffix, decimals and grouping. */
+function countUp(root) {
+  if (reduce) return;
+  for (const el of root.querySelectorAll('.rx-stat b, .rx-compare b')) {
+    const text = el.textContent, tokens = text.match(/\d[\d,]*(?:\.\d+)?/g);
+    if (!tokens || tokens.length !== 1) continue;
+    const tok = tokens[0], at = text.indexOf(tok), end = parseFloat(tok.replace(/,/g, ''));
+    if (!Number.isFinite(end) || end === 0) continue;
+    const dec = (tok.split('.')[1] || '').length, grouped = tok.includes(','), pre = text.slice(0, at), post = text.slice(at + tok.length);
+    const fmt = (v) => grouped ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec);
+    const t0 = performance.now(), dur = 900 + Math.random() * 300;
+    const step = (now) => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(2, -10 * k); el.textContent = pre + fmt(k >= 1 ? end : end * e) + post; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
 }
 /** Horizontal bars: rows of { label, value, note } scaled to the largest value. */
 function hbars(rows, { fmt = num, max } = {}) {
@@ -113,30 +177,46 @@ function render(r) {
   const fetched = new Date(r.fetchedAt);
   const when = fetched.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
   const shareUrl = `${location.origin}/rival/?u=${encodeURIComponent(host)}`;
-  const c = r.counts, p = r.price, d = r.discount, L = r.launches;
+  const c = r.counts, p = r.price, d = r.discount, L = r.launches, m = r.method;
+  const what = c.basis === 'single' ? 'single products' : 'products';
   const nav = [['overview', 'Overview'], ['pricing', 'Pricing'], ['discounts', 'Discounts'], ['range', 'Range'],
     ...(L ? [['launches', 'Launches']] : []), ['stock', 'Stock'], ['listings', 'Listings'], ['method', 'Method']];
 
   /* overview */
+  const mix = [c.singles != null ? `${num(c.singles)} single` : '', c.bundles ? `${num(c.bundles)} bundles` : ''].filter(Boolean).join(' · ');
+  const log = [
+    ['robots.txt', 'checked · allowed'],
+    [m.platform === 'Shopify' ? 'products.json' : 'store api', `${num(m.pages)} page${m.pages === 1 ? '' : 's'} · ${num(m.kilobytes)} KB`],
+    ['parsed', `${num(c.products + (c.freebies || 0))} products · ${num(c.variants)} SKUs`],
+    ...(c.freebies ? [['dropped', `${num(c.freebies)} free gift${c.freebies === 1 ? '' : 's'}`]] : []),
+    ...(c.bundles ? [['split out', `${num(c.bundles)} bundles and kits`]] : []),
+    ['priced', `${num(c.discountBase ?? c.products)} ${what} · main size`],
+    ['marked down', `${num(c.onSale)} · typically ${pct(d.median)}`],
+    ['done', `${m.seconds} s · ${num(m.requests)} requests`],
+  ];
   const overview = `
-    <div class="rx-kpis">
-      ${stat('Products', `${num(c.products)}${r.truncated ? '+' : ''}`, `${num(c.types)} categories`)}
-      ${stat('SKUs (variants)', num(c.variants), `${p.multiVariant}% of products come in options`)}
-      ${stat('On sale now', pct(d.share), `${num(c.onSale)} products`, 'is-hot')}
-      ${stat('Typical discount', pct(d.median), `average ${pct(d.mean)}, deepest ${pct(d.max)}`)}
-      ${stat('Median price', money(p.median), `average ${money(p.mean)}`)}
-      ${stat('Core price range', `${money(p.p10)}–${money(p.p90)}`, '80% of products sit here')}
-      ${stat('Launched, last 30 days', L ? num(L.last30) : '–', L ? `${L.perMonth} a month over the past year` : 'store doesn’t publish dates')}
-      ${stat('SKUs in stock', pct(r.stock.variantRate), `${num(c.fullyOut)} products fully sold out`)}
+    <div class="rx-top">
+      <div class="rx-kpis">
+        ${stat('Products', `${num(c.products)}${r.truncated ? '+' : ''}`, mix || `${num(c.types)} categories`)}
+        ${stat('SKUs', num(c.variants), `${p.multiVariant}% come in options`, '', p.multiVariant)}
+        ${stat('Marked down', pct(d.share), `${num(c.onSale)} of ${num(c.discountBase ?? c.products)} ${what}`, 'is-hot', d.share)}
+        ${stat('Typical discount', pct(d.median), `main size · deepest ${pct(d.max)}`)}
+        ${stat('Median price', money(p.median), c.basis === 'single' ? 'single products' : `average ${money(p.mean)}`)}
+        ${stat('Core range', `${money(p.p10)}–${money(p.p90)}`, '80% sit here')}
+        ${stat('New, 30 days', L ? num(L.last30) : '–', L ? `${L.perMonth} a month` : 'no dates published')}
+        ${stat('SKUs in stock', pct(r.stock.variantRate), `${num(c.fullyOut)} fully sold out`, '', r.stock.variantRate)}
+      </div>
+      <ol class="rx-log" aria-label="What was read">${log.map(([k, v], i) => `<li style="--i:${i}"><span>${esc(k)}</span><b>${v}</b></li>`).join('')}</ol>
     </div>
+    ${productMap(r)}
     <div class="rx-insights"><b>What stands out</b><ol>${r.insights.map((t) => `<li>${esc(t)}</li>`).join('')}</ol></div>`;
 
   /* pricing */
   const pricing = `
     ${ladder(p)}
     <div class="rx-cols">
-      <div><h4>Products per price band <small>and how much of each band is on sale</small></h4>
-        ${hbars(r.bands.map((b) => ({ label: bandLabel(b), value: b.count, note: b.count ? `${b.onSale}% on sale` : '' })))}</div>
+      <div><h4>Products per price band <small>and how much of each band is marked down</small></h4>
+        ${hbars(r.bands.map((b) => ({ label: bandLabel(b), value: b.count, note: b.count ? `${b.onSale}% marked down` : '' })))}</div>
       <div><h4>How prices end <small>share of products</small></h4>
         ${hbars(r.endings.map((e) => ({ label: esc(e.label), value: e.share })), { fmt: pct, max: 100 })}</div>
     </div>
@@ -154,24 +234,26 @@ function render(r) {
   /* discounts */
   const discounts = `
     <div class="rx-mini rx-mini--5">
-      ${stat('Products on sale', pct(d.share), `${num(c.onSale)} of ${num(c.products)}`)}
-      ${stat('SKUs on sale', pct(d.variantShare))}
-      ${stat('Typical discount', pct(d.median), `average ${pct(d.mean)}`)}
+      ${stat('Marked down', pct(d.share), `${num(c.onSale)} of ${num(c.discountBase ?? c.products)} ${what}`, '', d.share)}
+      ${stat('Sizes marked down', pct(d.variantShare), 'every size of those products', '', d.variantShare)}
+      ${stat('Typical discount', pct(d.median), `main size · average ${pct(d.mean)}`)}
       ${stat('Typical saving', money(d.medianSaving), 'per discounted product')}
       ${stat('Deepest', pct(d.max))}
     </div>
     <div class="rx-cols">
       <div><h4>How deep the discounts go <small>products by % off</small></h4>
         ${vbars(d.bins.map((b) => ({ label: b.to == null ? `${b.from}%+` : `${b.from}–${b.to}%`, value: b.count })), { hot: (b) => b.label.startsWith('50') })}</div>
-      <div><h4>Deepest discounts <small>price now vs original price</small></h4>${items(r.deepest.slice(0, 6), 'deep', 'Nothing is marked down right now.')}</div>
+      <div><h4>Deepest discounts <small>main size, price now vs crossed-out price</small></h4>${items(r.deepest.slice(0, 6), 'deep', 'Nothing is marked down right now.')}</div>
     </div>
+    ${d.standing ? `<p class="rx-flag">Almost everything carries the same crossed-out price. That usually means a standing list price, not a time-limited sale.</p>` : ''}
+    ${c.bundles ? `<p class="rx-flag rx-flag--calm"><b>${num(r.bundles.withSaving ?? 0)} of ${num(r.bundles.count)} bundles and kits</b> are priced below their items bought separately, typically by ${pct(r.bundles.saleDepth)}. That is a bundle saving, so it is not counted as a discount above.</p>` : ''}
     <div><h4>Discounting by price band</h4>
       ${hbars(r.bands.map((b) => ({ label: bandLabel(b), value: b.onSale, note: b.medianDiscount ? `typically ${pct(b.medianDiscount)} off` : 'no discounts' })), { fmt: pct, max: 100 })}</div>`;
 
   /* range */
   const range = `
     <div class="tbl-wrap"><table class="rx-table">
-      <thead><tr><th>Category</th><th class="n">Products</th><th class="n">Median price</th><th>On sale</th><th class="n">Typical off</th><th>In stock</th>${L ? '<th class="n">New, 90 days</th>' : ''}</tr></thead>
+      <thead><tr><th>Category</th><th class="n">Products</th><th class="n">Median price</th><th>Marked down</th><th class="n">Typical off</th><th>In stock</th>${L ? '<th class="n">New, 90 days</th>' : ''}</tr></thead>
       <tbody>${r.types.map((t) => `<tr><td>${esc(t.type)}<small>${pct(t.share)} of range</small></td><td class="n">${num(t.count)}</td><td class="n">${money(t.medianPrice)}</td>
         <td><span class="rx-cell"><i style="width:${t.onSale}%"></i></span>${pct(t.onSale)}</td><td class="n">${t.medianDiscount ? pct(t.medianDiscount) : '–'}</td>
         <td><span class="rx-cell rx-cell--ok"><i style="width:${t.inStock}%"></i></span>${pct(t.inStock)}</td>${L ? `<td class="n">${num(t.new90)}</td>` : ''}</tr>`).join('')}</tbody>
@@ -179,8 +261,8 @@ function render(r) {
     <div class="rx-cols">
       <div><h4>Bundles and sets vs single products</h4>
         <div class="rx-compare">
-          <div><span>Bundles and sets</span><b>${num(r.bundles.count)}</b><small>${pct(r.bundles.share)} of range · median ${money(r.bundles.medianPrice)} · typically ${pct(r.bundles.saleDepth)} off</small></div>
-          <div><span>Single products</span><b>${num(c.products - r.bundles.count)}</b><small>median ${money(r.bundles.singleMedianPrice)} · typically ${pct(r.bundles.singleSaleDepth)} off</small></div>
+          <div><span>Bundles and kits</span><b>${num(r.bundles.count)}</b><small>${pct(r.bundles.share)} of range · median ${money(r.bundles.medianPrice)} · typically ${pct(r.bundles.saleDepth)} below the items bought separately</small></div>
+          <div><span>Single products</span><b>${num(c.singles ?? c.products - r.bundles.count)}</b><small>median ${money(r.bundles.singleMedianPrice)} · typically ${pct(r.bundles.singleSaleDepth)} off when marked down</small></div>
         </div></div>
       <div><h4>Brands in the store</h4>${r.vendors.length ? hbars(r.vendors.map((v) => ({ label: esc(v.label), value: v.count }))) : '<p class="rw-empty">Not published.</p>'}
         ${r.options.length ? `<h4 style="margin-top:22px">What shoppers choose between</h4><div class="rw-types">${r.options.map((o) => `<span>${esc(o.label)}<b>${pct(o.share)}</b></span>`).join('')}</div>` : ''}</div>
@@ -232,17 +314,16 @@ function render(r) {
     </div>`;
 
   /* method */
-  const m = r.method;
   const method = `
     <div class="rx-method">
       <dl>
         <div><dt>Source</dt><dd>${esc(m.platform)} public catalogue: <code>${esc(m.source)}</code></dd></div>
         <div><dt>Read</dt><dd>${num(m.requests)} requests, ${num(m.pages)} catalogue page${m.pages === 1 ? '' : 's'}, ${num(m.kilobytes)} KB, in ${m.seconds} s</dd></div>
-        <div><dt>Products analysed</dt><dd>${num(c.products)} products, ${num(c.variants)} SKUs${r.truncated ? ' (first part of a very large catalogue)' : ''}</dd></div>
+        <div><dt>Products analysed</dt><dd>${num(c.products)} products (${num(c.singles ?? c.products)} single, ${num(c.bundles ?? 0)} bundles and kits), ${num(c.variants)} SKUs${c.freebies ? `; ${num(c.freebies)} free gift${c.freebies === 1 ? '' : 's'} left out` : ''}${r.truncated ? ' (first part of a very large catalogue)' : ''}</dd></div>
         <div><dt>robots.txt</dt><dd>Checked and followed: access allowed</dd></div>
         <div><dt>Read at</dt><dd>${fetched.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</dd></div>
       </dl>
-      <p class="rx-note">Everything above comes from what the store publishes to any visitor: prices, original prices, stock flags, categories, tags, options and dates. No logins, no estimates. Discounts above 85% are counted but kept out of the "deepest" list, since they are usually data slips in the store.</p>
+      <p class="rx-note">Everything above comes from what the store publishes to any visitor: prices, original prices, stock flags, categories, tags, options and dates. No logins, no estimates. Discounts are read on each product's main size, the one its page opens on. Bundles and kits are counted apart, because their crossed-out price is usually the items' total bought separately. A crossed-out price can also be a standing list price; one reading can't tell that from a time-limited sale, which is what daily tracking is for. Discounts above 85% are counted but kept out of the "deepest" list, since they are usually data slips in the store.</p>
     </div>`;
 
   result.innerHTML = `
@@ -251,6 +332,7 @@ function render(r) {
         <div class="rw-store"><b>${esc(r.store.name)}</b><a href="${esc(storeUrl)}" target="_blank" rel="noopener nofollow">${esc(host)} · ${esc(r.store.platform)} <svg class="ic"><use href="#i-ext"/></svg></a></div>
         <span class="rw-live"><i aria-hidden="true"></i>Live public data · read at ${when} · ${num(c.products)} products, ${num(c.variants)} SKUs analysed</span>
       </div>
+      ${tape(r)}
       <nav class="rx-nav" aria-label="Report sections">${nav.map(([id, l]) => `<a href="#rx-${id}">${l}</a>`).join('')}</nav>
       ${section('overview', 'Overview', 'the store at a glance', overview)}
       ${section('pricing', 'Pricing', 'where their prices sit and how they set them', pricing)}
@@ -267,6 +349,8 @@ function render(r) {
       </div>
     </article>`;
   result.hidden = false;
+  countUp(result);
+  wireMap(result, r);
   const copy = result.querySelector('[data-copy]');
   copy?.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(copy.dataset.copy); copy.lastChild.textContent = 'Link copied'; }
@@ -292,7 +376,7 @@ async function lookup(value, { push = true } = {}) {
   let body = null, failed = false;
   try {
     // v= changes whenever the response shape changes, so cached answers from an older version are never reused
-    const res = await fetch(`/api/rival?v=2&u=${encodeURIComponent(site)}&hp=${encodeURIComponent(hp)}`, { headers: { accept: 'application/json' } });
+    const res = await fetch(`/api/rival?v=3&u=${encodeURIComponent(site)}&hp=${encodeURIComponent(hp)}`, { headers: { accept: 'application/json' } });
     body = await res.json().catch(() => null);
     failed = !res.ok;
   } catch { failed = true; }
