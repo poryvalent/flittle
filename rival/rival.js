@@ -53,6 +53,8 @@ function note(title, text, { bad = false, host = '' } = {}) {
     ${host ? `<div class="close__ctas">${contactLinks(msg, { large: false })}</div>` : ''}</div>`;
 }
 
+const smallRange = (d) => (d.smallMin == null ? '' : Math.round(d.smallMin) === Math.round(d.smallMax) ? `${Math.round(d.smallMin)}%` : `${Math.round(d.smallMin)}–${Math.round(d.smallMax)}%`);
+
 /* ---------- the tape and the product map ---------- */
 /** A ticker of real products: marked-down first, then new, then the rest, scrolling across the report. */
 function tape(r) {
@@ -70,13 +72,13 @@ function productMap(r) {
   if (!list.length) return '';
   const cells = list.map((x, i) => {
     const cls = [x.k === 'b' ? 'b' : 's', x.d > 0 ? 'off' : '', !x.a ? 'oos' : '', x.n ? 'new' : ''].filter(Boolean).join(' ');
-    const o = x.d > 0 ? Math.min(1, 0.35 + x.d / 40).toFixed(2) : '';
+    const o = x.d > 0 ? (x.d > (r.discount.saleMin ?? 10.5) ? Math.min(1, 0.75 + x.d / 200) : 0.4).toFixed(2) : '';
     return `<i class="${cls}" data-i="${i}"${o ? ` style="--o:${o}"` : ''}></i>`;
   }).join('');
   const singles = list.filter((x) => x.k === 's').length;
   return `<div class="rx-map">
     <div class="rx-map__h"><h4>Every product, one square <small>${num(list.length)} products · singles then bundles · cheapest first</small></h4>
-      <ul class="rx-map__key"><li><i class="s"></i>List price</li><li><i class="s off" style="--o:.6"></i>Marked down</li><li><i class="b off" style="--o:.6"></i>Bundle saving</li><li><i class="s oos"></i>Sold out</li><li><i class="s new"></i>New, 30 days</li></ul></div>
+      <ul class="rx-map__key"><li><i class="s"></i>List price</li><li><i class="s off" style="--o:.4"></i>Up to 10% off</li><li><i class="s off" style="--o:1"></i>On sale, over 10%</li><li><i class="b off" style="--o:.6"></i>Bundle saving</li><li><i class="s oos"></i>Sold out</li><li><i class="s new"></i>New, 30 days</li></ul></div>
     <div class="rx-map__grid" style="--cell:${list.length < 40 ? 26 : list.length < 150 ? 18 : list.length < 400 ? 14 : 11}px" role="img" aria-label="${num(list.length)} products: ${num(list.filter((x) => x.d > 0 && x.k === 's').length)} of ${num(singles)} single products marked down, ${num(list.filter((x) => !x.a).length)} sold out">${cells}</div>
     <div class="rx-map__tip" hidden></div>
   </div>`;
@@ -191,7 +193,8 @@ function render(r) {
     ...(c.freebies ? [['dropped', `${num(c.freebies)} free gift${c.freebies === 1 ? '' : 's'}`]] : []),
     ...(c.bundles ? [['split out', `${num(c.bundles)} bundles and kits`]] : []),
     ['priced', `${num(c.discountBase ?? c.products)} ${what} · main size`],
-    ['marked down', `${num(c.onSale)} · typically ${pct(d.median)}`],
+    ['on sale > 10%', `${num(c.onSale)}${c.onSale ? ` · typically ${pct(d.saleMedian)}` : ''}`],
+    ['small ≤ 10%', `${num(c.smallMarkdowns ?? 0)}${c.smallMarkdowns ? ` · ${smallRange(d)}` : ''}`],
     ['done', `${m.seconds} s · ${num(m.requests)} requests`],
   ];
   const overview = `
@@ -199,8 +202,8 @@ function render(r) {
       <div class="rx-kpis">
         ${stat('Products', `${num(c.products)}${r.truncated ? '+' : ''}`, mix || `${num(c.types)} categories`)}
         ${stat('SKUs', num(c.variants), `${p.multiVariant}% come in options`, '', p.multiVariant)}
-        ${stat('Marked down', pct(d.share), `${num(c.onSale)} of ${num(c.discountBase ?? c.products)} ${what}`, 'is-hot', d.share)}
-        ${stat('Typical discount', pct(d.median), `main size · deepest ${pct(d.max)}`)}
+        ${stat('On sale · over 10% off', `${num(c.onSale)} of ${num(c.discountBase ?? c.products)}`, c.onSale ? `${what} · typically ${pct(d.saleMedian)} off` : `${what} · none right now`, c.onSale ? 'is-hot' : '', d.share)}
+        ${stat('Small markdowns · up to 10%', num(c.smallMarkdowns ?? 0), c.smallMarkdowns ? `${smallRange(d)} under the crossed-out price` : 'none', '', d.smallShare)}
         ${stat('Median price', money(p.median), c.basis === 'single' ? 'single products' : `average ${money(p.mean)}`)}
         ${stat('Core range', `${money(p.p10)}–${money(p.p90)}`, '80% sit here')}
         ${stat('New, 30 days', L ? num(L.last30) : '–', L ? `${L.perMonth} a month` : 'no dates published')}
@@ -215,8 +218,8 @@ function render(r) {
   const pricing = `
     ${ladder(p)}
     <div class="rx-cols">
-      <div><h4>Products per price band <small>and how much of each band is marked down</small></h4>
-        ${hbars(r.bands.map((b) => ({ label: bandLabel(b), value: b.count, note: b.count ? `${b.onSale}% marked down` : '' })))}</div>
+      <div><h4>Products per price band <small>and how much of each band is on sale</small></h4>
+        ${hbars(r.bands.map((b) => ({ label: bandLabel(b), value: b.count, note: b.count ? `${b.onSale}% on sale${b.small ? ` · ${b.small} small markdown${b.small === 1 ? '' : 's'}` : ''}` : '' })))}</div>
       <div><h4>How prices end <small>share of products</small></h4>
         ${hbars(r.endings.map((e) => ({ label: esc(e.label), value: e.share })), { fmt: pct, max: 100 })}</div>
     </div>
@@ -234,26 +237,26 @@ function render(r) {
   /* discounts */
   const discounts = `
     <div class="rx-mini rx-mini--5">
-      ${stat('Marked down', pct(d.share), `${num(c.onSale)} of ${num(c.discountBase ?? c.products)} ${what}`, '', d.share)}
-      ${stat('Sizes marked down', pct(d.variantShare), 'every size of those products', '', d.variantShare)}
-      ${stat('Typical discount', pct(d.median), `main size · average ${pct(d.mean)}`)}
+      ${stat('On sale · over 10% off', `${num(c.onSale)} of ${num(c.discountBase ?? c.products)}`, c.onSale ? `typically ${pct(d.saleMedian)} off` : 'none right now', '', d.share)}
+      ${stat('Small markdowns · up to 10%', num(c.smallMarkdowns ?? 0), c.smallMarkdowns ? smallRange(d) : 'none', '', d.smallShare)}
+      ${stat('Any crossed-out price', pct(d.markedShare ?? d.share), `${num(c.markedDown ?? c.onSale)} ${what} · main size`, '', d.markedShare ?? d.share)}
       ${stat('Typical saving', money(d.medianSaving), 'per discounted product')}
-      ${stat('Deepest', pct(d.max))}
+      ${stat('Deepest', pct(d.max), `sizes with a crossed-out price: ${pct(d.variantShare)}`)}
     </div>
     <div class="rx-cols">
-      <div><h4>How deep the discounts go <small>products by % off</small></h4>
+      <div><h4>How deep the markdowns go <small>products by % off · over 10% counts as a sale</small></h4>
         ${vbars(d.bins.map((b) => ({ label: b.to == null ? `${b.from}%+` : `${b.from}–${b.to}%`, value: b.count })), { hot: (b) => b.label.startsWith('50') })}</div>
       <div><h4>Deepest discounts <small>main size, price now vs crossed-out price</small></h4>${items(r.deepest.slice(0, 6), 'deep', 'Nothing is marked down right now.')}</div>
     </div>
     ${d.standing ? `<p class="rx-flag">Almost everything carries the same crossed-out price. That usually means a standing list price, not a time-limited sale.</p>` : ''}
-    ${c.bundles ? `<p class="rx-flag rx-flag--calm"><b>${num(r.bundles.withSaving ?? 0)} of ${num(r.bundles.count)} bundles and kits</b> are priced below their items bought separately, typically by ${pct(r.bundles.saleDepth)}. That is a bundle saving, so it is not counted as a discount above.</p>` : ''}
-    <div><h4>Discounting by price band</h4>
-      ${hbars(r.bands.map((b) => ({ label: bandLabel(b), value: b.onSale, note: b.medianDiscount ? `typically ${pct(b.medianDiscount)} off` : 'no discounts' })), { fmt: pct, max: 100 })}</div>`;
+    ${c.bundles ? `<p class="rx-flag rx-flag--calm"><b>${num(r.bundles.withSaving ?? 0)} of ${num(r.bundles.count)} bundles and kits</b> show a crossed-out price and charge typically ${pct(r.bundles.saleDepth)} below it. The store sets that figure, and we have not checked it against the items bought separately, so bundles are left out of the sale figures above.</p>` : ''}
+    <div><h4>Sales by price band <small>share over 10% off</small></h4>
+      ${hbars(r.bands.map((b) => ({ label: bandLabel(b), value: b.onSale, note: [b.medianDiscount ? `typically ${pct(b.medianDiscount)} off` : '', b.small ? `${b.small} small markdown${b.small === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ') || 'no markdowns' })), { fmt: pct, max: 100 })}</div>`;
 
   /* range */
   const range = `
     <div class="tbl-wrap"><table class="rx-table">
-      <thead><tr><th>Category</th><th class="n">Products</th><th class="n">Median price</th><th>Marked down</th><th class="n">Typical off</th><th>In stock</th>${L ? '<th class="n">New, 90 days</th>' : ''}</tr></thead>
+      <thead><tr><th>Category</th><th class="n">Products</th><th class="n">Median price</th><th>On sale</th><th class="n">Typical off</th><th>In stock</th>${L ? '<th class="n">New, 90 days</th>' : ''}</tr></thead>
       <tbody>${r.types.map((t) => `<tr><td>${esc(t.type)}<small>${pct(t.share)} of range</small></td><td class="n">${num(t.count)}</td><td class="n">${money(t.medianPrice)}</td>
         <td><span class="rx-cell"><i style="width:${t.onSale}%"></i></span>${pct(t.onSale)}</td><td class="n">${t.medianDiscount ? pct(t.medianDiscount) : '–'}</td>
         <td><span class="rx-cell rx-cell--ok"><i style="width:${t.inStock}%"></i></span>${pct(t.inStock)}</td>${L ? `<td class="n">${num(t.new90)}</td>` : ''}</tr>`).join('')}</tbody>
@@ -261,7 +264,7 @@ function render(r) {
     <div class="rx-cols">
       <div><h4>Bundles and sets vs single products</h4>
         <div class="rx-compare">
-          <div><span>Bundles and kits</span><b>${num(r.bundles.count)}</b><small>${pct(r.bundles.share)} of range · median ${money(r.bundles.medianPrice)} · typically ${pct(r.bundles.saleDepth)} below the items bought separately</small></div>
+          <div><span>Bundles and kits</span><b>${num(r.bundles.count)}</b><small>${pct(r.bundles.share)} of range · median ${money(r.bundles.medianPrice)} · typically ${pct(r.bundles.saleDepth)} below their crossed-out price</small></div>
           <div><span>Single products</span><b>${num(c.singles ?? c.products - r.bundles.count)}</b><small>median ${money(r.bundles.singleMedianPrice)} · typically ${pct(r.bundles.singleSaleDepth)} off when marked down</small></div>
         </div></div>
       <div><h4>Brands in the store</h4>${r.vendors.length ? hbars(r.vendors.map((v) => ({ label: esc(v.label), value: v.count }))) : '<p class="rw-empty">Not published.</p>'}
@@ -323,7 +326,7 @@ function render(r) {
         <div><dt>robots.txt</dt><dd>Checked and followed: access allowed</dd></div>
         <div><dt>Read at</dt><dd>${fetched.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</dd></div>
       </dl>
-      <p class="rx-note">Everything above comes from what the store publishes to any visitor: prices, original prices, stock flags, categories, tags, options and dates. No logins, no estimates. Discounts are read on each product's main size, the one its page opens on. Bundles and kits are counted apart, because their crossed-out price is usually the items' total bought separately. A crossed-out price can also be a standing list price; one reading can't tell that from a time-limited sale, which is what daily tracking is for. Discounts above 85% are counted but kept out of the "deepest" list, since they are usually data slips in the store.</p>
+      <p class="rx-note">Everything above comes from what the store publishes to any visitor: prices, original prices, stock flags, categories, tags, options and dates. No logins, no estimates. Discounts are read on each product's main size, the one its page opens on, and compared on the exact figure. More than 10% off counts as a sale; up to 10% is a small markdown (a half-point of slack keeps a 10% cut that lands on a price like 1,079 in the small tier). Bundles and kits are counted apart: the store sets their crossed-out price, and we don't check it against the items bought separately. A crossed-out price can also be a standing list price; one reading can't tell that from a time-limited sale, which is what daily tracking is for. Discounts above 85% are counted but kept out of the "deepest" list, since they are usually data slips in the store.</p>
     </div>`;
 
   result.innerHTML = `
@@ -376,7 +379,7 @@ async function lookup(value, { push = true } = {}) {
   let body = null, failed = false;
   try {
     // v= changes whenever the response shape changes, so cached answers from an older version are never reused
-    const res = await fetch(`/api/rival?v=3&u=${encodeURIComponent(site)}&hp=${encodeURIComponent(hp)}`, { headers: { accept: 'application/json' } });
+    const res = await fetch(`/api/rival?v=4&u=${encodeURIComponent(site)}&hp=${encodeURIComponent(hp)}`, { headers: { accept: 'application/json' } });
     body = await res.json().catch(() => null);
     failed = !res.ok;
   } catch { failed = true; }

@@ -1,0 +1,557 @@
+{
+ "note": "Public /products.json of thefacecraftproject.com, read 2026-12-03, trimmed to the fields Rival Watch reads.",
+ "products": [
+  {
+   "title": "Pigmentation & Uneven Tone Bundle",
+   "handle": "pigmentation-uneven-tone",
+   "product_type": "",
+   "vendor": "The Facecraft Project",
+   "tags": [],
+   "created_at": "2026-09-29T13:46:08+05:30",
+   "published_at": "2026-10-01T12:32:40+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "4639.00",
+     "compare_at_price": "5799.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Dry Skin Routine – Foundation Essentials Bundle",
+   "handle": "dry-skin-foundation-essentials-bundle",
+   "product_type": "",
+   "vendor": "The Facecraft Project",
+   "tags": [],
+   "created_at": "2026-09-30T16:23:32+05:30",
+   "published_at": "2026-10-01T12:32:29+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2638.00",
+     "compare_at_price": "3297.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Fine Lines & Wrinkles Routine – Healthy Aging Essentials",
+   "handle": "healthy-aging-essentials-bundle",
+   "product_type": "",
+   "vendor": "The Facecraft Project",
+   "tags": [],
+   "created_at": "2026-09-30T16:29:45+05:30",
+   "published_at": "2026-10-01T12:32:18+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "3999.00",
+     "compare_at_price": "4998.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Sensitive Skin Routine – Foundation Essentials Bundle",
+   "handle": "sensitive-skin-foundation-essentials-bundle",
+   "product_type": "",
+   "vendor": "The Facecraft Project",
+   "tags": [],
+   "created_at": "2026-09-30T16:38:21+05:30",
+   "published_at": "2026-10-01T12:32:00+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2239.00",
+     "compare_at_price": "2799.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Oily Skin, Acne & Open Pores Routine",
+   "handle": "oily-skin-acne-prone-open-pores-targeted-system-bundle",
+   "product_type": "",
+   "vendor": "The Facecraft Project",
+   "tags": [],
+   "created_at": "2026-09-30T16:33:37+05:30",
+   "published_at": "2026-10-01T12:31:19+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2239.00",
+     "compare_at_price": "2799.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "🎁 Soft Mini – Barrier Gel Moisturiser, 30g (Free Gift)",
+   "handle": "🎁-soft-mini-barrier-gel-moisturiser-30gm",
+   "product_type": "",
+   "vendor": "The Facecraft Project",
+   "tags": [
+    "kwikcart-freebie"
+   ],
+   "created_at": "2026-06-26T08:14:56+05:30",
+   "published_at": "2026-09-25T13:22:21+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "399.00",
+     "compare_at_price": "399.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "AM Skin Longevity Routine - Foundation Essentials",
+   "handle": "foundation-essentials-phase-1",
+   "product_type": "",
+   "vendor": "The Facecraft Project",
+   "tags": [],
+   "created_at": "2026-07-30T13:50:09+05:30",
+   "published_at": "2026-07-30T16:11:36+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Size"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Box",
+     "price": "3149.25",
+     "compare_at_price": "4199.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "PM Skin Longevity Routine - Night 2 Bundle",
+   "handle": "pm-skin-longevity-routine-night-2-bundle",
+   "product_type": "",
+   "vendor": "The Facecraft Project",
+   "tags": [],
+   "created_at": "2026-07-30T13:38:08+05:30",
+   "published_at": "2026-07-30T16:11:35+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Size"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Box",
+     "price": "4011.75",
+     "compare_at_price": "5349.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "PM Skin Longevity Routine - Night 1 Bundle",
+   "handle": "pm-skin-longevity-routine-night-1-bundle",
+   "product_type": "",
+   "vendor": "The Facecraft Project",
+   "tags": [],
+   "created_at": "2026-07-30T13:20:45+05:30",
+   "published_at": "2026-07-30T16:11:34+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Size"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Box",
+     "price": "3299.25",
+     "compare_at_price": "4399.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Soft – Barrier Repair Gel Moisturiser",
+   "handle": "soft-barrier-gel-moisturiser",
+   "product_type": "",
+   "vendor": "Facecraft",
+   "tags": [],
+   "created_at": "2026-05-29T17:49:49+05:30",
+   "published_at": "2026-05-29T19:00:49+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Size"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "100gm",
+     "price": "990.00",
+     "compare_at_price": "1099.00",
+     "available": true
+    },
+    {
+     "title": "Mini - 30gm",
+     "price": "379.00",
+     "compare_at_price": "399.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "FaceCraft Luxe Skincare Gift Box – Full Size",
+   "handle": "gift-box",
+   "product_type": "",
+   "vendor": "Facecraft",
+   "tags": [],
+   "created_at": "2025-07-28T12:34:29+05:30",
+   "published_at": "2025-07-29T14:13:34+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Size"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Box",
+     "price": "6524.00",
+     "compare_at_price": "8699.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Mini Skincare Gift & Travel Kit",
+   "handle": "gift-travel-kit",
+   "product_type": "",
+   "vendor": "Facecraft",
+   "tags": [],
+   "created_at": "2025-01-10T12:24:23+05:30",
+   "published_at": "2025-01-10T13:13:46+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Size"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Gift Bag",
+     "price": "2299.00",
+     "compare_at_price": "3070.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Exfoliate - Brightening Smoothening Serum",
+   "handle": "exfoliate",
+   "product_type": "",
+   "vendor": "Facecraft",
+   "tags": [],
+   "created_at": "2024-08-21T15:15:17+05:30",
+   "published_at": "2024-08-21T15:15:17+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Size"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "30ml",
+     "price": "1440.00",
+     "compare_at_price": "1800.00",
+     "available": true
+    },
+    {
+     "title": "Mini - 10ml",
+     "price": "760.00",
+     "compare_at_price": "950.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Restore - Retinol Skin Brightening Crème",
+   "handle": "restore",
+   "product_type": "",
+   "vendor": "Facecraft",
+   "tags": [],
+   "created_at": "2024-08-16T15:47:05+05:30",
+   "published_at": "2024-08-16T15:47:05+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Size"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "50gm",
+     "price": "2240.00",
+     "compare_at_price": "2800.00",
+     "available": true
+    },
+    {
+     "title": "Mini - 15gm",
+     "price": "800.00",
+     "compare_at_price": "1000.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Clean – Soap-Free Gentle Face Wash & Mask",
+   "handle": "clean",
+   "product_type": "",
+   "vendor": "Facecraft",
+   "tags": [],
+   "created_at": "2024-08-12T16:58:22+05:30",
+   "published_at": "2024-08-12T16:58:22+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Size"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "150ml",
+     "price": "950.00",
+     "compare_at_price": "999.00",
+     "available": true
+    },
+    {
+     "title": "Mini - 25ml",
+     "price": "562.00",
+     "compare_at_price": "750.00",
+     "available": false
+    }
+   ]
+  },
+  {
+   "title": "Nourish - Moisturising Sun Protection Crème Broad spectrum SPF 50 PA+++",
+   "handle": "nourish-sunscreen",
+   "product_type": "",
+   "vendor": "Facecraft",
+   "tags": [],
+   "created_at": "2024-07-11T13:11:15+05:30",
+   "published_at": "2024-07-11T13:11:15+05:30",
+   "updated_at": "2026-12-03T16:10:39+05:30",
+   "options": [
+    {
+     "name": "Size"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "50gm",
+     "price": "1079.00",
+     "compare_at_price": "1199.00",
+     "available": true
+    },
+    {
+     "title": "Mini - 15gm",
+     "price": "540.00",
+     "compare_at_price": "600.00",
+     "available": true
+    }
+   ]
+  }
+ ]
+}

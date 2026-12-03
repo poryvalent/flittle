@@ -16,6 +16,10 @@ const SHOPIFY_PAGES = 4;          // up to 1,000 products
 const WOO_PAGE = 100;
 const WOO_PAGES = 4;
 const MAX_BELIEVABLE = 0.85;
+// Two tiers of markdown. Above 10% off is a sale; up to 10% is a small markdown. The half-point of
+// slack keeps a "10% off" that lands on a charm price (1,199 to 1,079 is 10.008%) in the small tier.
+// Always compared on the exact figure, never the rounded one shown on the page.
+const SALE_MIN = 0.105;
 const DAY = 864e5;
 // Bundles, kits and routines: their crossed-out price is usually the items' total bought
 // separately, a standing saving rather than a sale, so they are counted apart from discounts.
@@ -80,7 +84,18 @@ async function shopify(origin, rules, stats) {
     stats.requests++;
     meta = m && m.status === 200 ? json(m.body) : null;
   }
-  const items = products.map((p) => {
+  const items = shopifyItems(base, products);
+  return {
+    platform: 'Shopify', base, items, truncated,
+    name: meta && meta.name ? String(meta.name).slice(0, 80) : null,
+    currency: meta && meta.currency ? String(meta.currency).slice(0, 3) : null,
+    hasDates: true,
+  };
+}
+
+/** Shopify /products.json rows to analysis items. Exported for the regression tests. */
+export function shopifyItems(base, products) {
+  return products.map((p) => {
     const vs = Array.isArray(p.variants) ? p.variants : [];
     const priced = vs.map(v => ({ price: parseFloat(v.price), compareAt: parseFloat(v.compare_at_price) || null, available: v.available !== false, title: v.title }))
       .filter(v => Number.isFinite(v.price) && v.price > 0);
@@ -105,12 +120,6 @@ async function shopify(origin, rules, stats) {
       images: Array.isArray(p.images) ? p.images.length : 0, descWords: words(p.body_html),
     });
   }).filter(Boolean);
-  return {
-    platform: 'Shopify', base, items, truncated,
-    name: meta && meta.name ? String(meta.name).slice(0, 80) : null,
-    currency: meta && meta.currency ? String(meta.currency).slice(0, 3) : null,
-    hasDates: true,
-  };
 }
 
 async function woo(origin, rules, stats) {
@@ -182,7 +191,7 @@ function counted(list, limit) {
   return [...m.values()].sort((a, b) => b.count - a.count).slice(0, limit);
 }
 
-function summarise(host, found, stats) {
+export function summarise(host, found, stats = { requests: 0, pages: 0, bytes: 0, started: Date.now() }) {
   const now = Date.now();
   // Free gifts are left out entirely. Bundles stay in the range figures but not in the discount
   // figures, which are read on single products at their main size. A store that sells almost
@@ -194,11 +203,14 @@ function summarise(host, found, stats) {
   const core = basis === 'single' ? singles : items;
   const isCore = (i) => basis === 'all' || i.kind === 'single';
   const prices = core.map(i => i.price);
-  const onSale = core.filter(i => i.discount > 0);
+  const markedDown = core.filter(i => i.discount > 0);
+  const onSale = markedDown.filter(i => i.discount > SALE_MIN);
+  const small = markedDown.filter(i => i.discount <= SALE_MIN);
+  const smallDepths = small.map(i => i.discount);
   // Discounts this deep are almost always data slips in the store (a list price left from a
   // bundle, a test product), so they count towards "marked down" but stay out of the headline list.
-  const believable = onSale.filter(i => i.discount <= MAX_BELIEVABLE && !/\btest\b/i.test(i.title));
-  const depths = onSale.map(i => i.discount);
+  const believable = markedDown.filter(i => i.discount <= MAX_BELIEVABLE && !/\btest\b/i.test(i.title));
+  const depths = markedDown.map(i => i.discount);
   const pick = (i) => ({ title: i.title, url: i.url, price: round(i.price, 2), compareAt: round(i.compareAt, 2),
     discount: round(i.discount * 100, 1), available: i.available, createdAt: i.createdAt, image: i.image,
     variants: i.variants, type: i.type, kind: i.kind, size: i.size });
@@ -213,8 +225,9 @@ function summarise(host, found, stats) {
   const edges = bandEdges(prices);
   const bands = edges.map((lo, k) => {
     const inBand = core.filter(i => bandOf(edges, i.price) === k);
-    const sale = inBand.filter(i => i.discount > 0);
+    const sale = inBand.filter(i => i.discount > SALE_MIN);
     return { from: lo, to: edges[k + 1] ?? null, count: inBand.length, onSale: share(sale.length, inBand.length),
+      small: inBand.filter(i => i.discount > 0 && i.discount <= SALE_MIN).length,
       medianDiscount: round((median(sale.map(i => i.discount)) || 0) * 100, 1) };
   });
   const endings = counted(items.map(i => priceEnding(i.price)), 8).map(e => ({ ...e, share: share(e.count, n) }));
@@ -222,16 +235,18 @@ function summarise(host, found, stats) {
   const spreads = items.filter(i => i.variants > 1).map(i => i.variantMax / i.variantMin);
 
   // discount depth distribution
-  const bins = [[0, 0.1], [0.1, 0.2], [0.2, 0.3], [0.3, 0.4], [0.4, 0.5], [0.5, 1.01]];
-  const discountBins = bins.map(([lo, hi]) => ({ from: Math.round(lo * 100), to: hi > 1 ? null : Math.round(hi * 100),
-    count: onSale.filter(i => i.discount > lo - 1e-9 && i.discount < hi).length }));
-  const savings = onSale.map(i => i.compareAt - i.price);
+  // the first edge is the sale threshold, so the chart and the two tiers always agree
+  const bins = [[0, SALE_MIN, 0, 10], [SALE_MIN, 0.2, 10, 20], [0.2, 0.3, 20, 30], [0.3, 0.4, 30, 40], [0.4, 0.5, 40, 50], [0.5, 1.01, 50, null]];
+  const discountBins = bins.map(([lo, hi, from, to], k) => ({ from, to,
+    count: markedDown.filter(i => k === 0 ? i.discount <= SALE_MIN
+      : i.discount > SALE_MIN && i.discount >= lo - 1e-9 && i.discount < hi - 1e-9).length }));
+  const savings = markedDown.map(i => i.compareAt - i.price);
 
   // categories
   const byType = new Map();
   for (const i of items) { const t = i.type || 'Uncategorised'; if (!byType.has(t)) byType.set(t, []); byType.get(t).push(i); }
   const types = [...byType.entries()].map(([type, list]) => {
-    const sale = list.filter(i => isCore(i) && i.discount > 0), coreN = list.filter(isCore).length;
+    const sale = list.filter(i => isCore(i) && i.discount > SALE_MIN), coreN = list.filter(isCore).length;
     return { type, count: list.length, base: coreN, share: share(list.length, n), medianPrice: round(median(list.map(i => i.price)), 0),
       onSale: share(sale.length, coreN), medianDiscount: round((median(sale.map(i => i.discount)) || 0) * 100, 1),
       inStock: share(list.filter(i => i.available).length, list.length),
@@ -277,20 +292,25 @@ function summarise(host, found, stats) {
 
   // automatic, data-only observations
   const insights = [];
-  const sharePct = share(onSale.length, core.length);
+  const sharePct = share(onSale.length, core.length), smallPct = share(small.length, core.length), markedPct = share(markedDown.length, core.length);
   const what = basis === 'single' ? 'single products' : 'products';
-  const typical = round((median(depths) || 0) * 100, 0);
+  const pctTxt = (x) => `${round(x * 100, 0)}%`;
+  const saleTypical = pctTxt(median(onSale.map(i => i.discount)) || 0);
+  const smallRange = small.length ? (round(Math.min(...smallDepths) * 100, 0) === round(Math.max(...smallDepths) * 100, 0) ? pctTxt(smallDepths[0]) : `${round(Math.min(...smallDepths) * 100, 0)}–${pctTxt(Math.max(...smallDepths))}`) : null;
   // the same depth on almost everything is usually a standing list price, not a time-limited sale
   const spread = depths.length >= 4 ? quantile(depths, .75) - quantile(depths, .25) : 1;
-  const standing = sharePct >= 80 && onSale.length >= 4 && spread <= 0.03;
-  if (standing) insights.push(`Almost every one of the ${what} shows a crossed-out price at about the same depth (${typical}%). That usually means a standing list price rather than a sale. Only daily tracking shows whether it ever changes.`);
-  else if (sharePct >= 50) insights.push(`${onSale.length} of ${core.length} ${what} show a crossed-out price, typically ${typical}% off. When most of the range is marked down, the discount is effectively the regular price.`);
-  else if (sharePct > 0) insights.push(`Discounts are selective: ${onSale.length} of ${core.length} ${what} are marked down, typically by ${typical}%.`);
+  const standing = markedPct >= 80 && markedDown.length >= 4 && spread <= 0.03;
+  const smallNote = small.length ? ` ${small.length} more ${small.length === 1 ? 'has a small markdown' : 'have small markdowns'} of ${smallRange}.` : '';
+  if (standing) insights.push(`Almost every one of the ${what} shows a crossed-out price at about the same depth (${pctTxt(median(depths))}). That usually means a standing list price rather than a sale. Only daily tracking shows whether it ever changes.`);
+  else if (sharePct >= 50) insights.push(`${onSale.length} of ${core.length} ${what} are on sale, more than 10% off and typically ${saleTypical}. When most of the range is on sale, the discount is effectively the regular price.${smallNote}`);
+  else if (smallPct >= 50) insights.push(`Most ${what} sit ${smallRange} under their crossed-out price: a steady small gap rather than a sale.${onSale.length ? ` ${onSale.length} ${onSale.length === 1 ? 'is' : 'are'} on sale at more than 10% off, typically ${saleTypical}.` : ''}`);
+  else if (onSale.length) insights.push(`Sales are selective: ${onSale.length} of ${core.length} ${what} are more than 10% off, typically ${saleTypical}.${smallNote}`);
+  else if (small.length) insights.push(`No real sales: ${small.length} of ${core.length} ${what} have small markdowns of ${smallRange}, and the rest sell at list price.`);
   else insights.push(`Nothing is marked down: the ${what} sell at list price.`);
   const bundleSaving = bundles.filter(i => i.discount > 0);
-  if (basis === 'single' && bundleSaving.length) insights.push(`${bundleSaving.length} of ${bundles.length} bundles and kits are priced below their items bought separately, typically by ${saleDepth(bundles)}%. Those savings are counted apart from discounts.`);
+  if (basis === 'single' && bundleSaving.length) insights.push(`${bundleSaving.length} of ${bundles.length} bundles and kits show a crossed-out price, and charge typically ${saleDepth(bundles)}% below it. The store sets that crossed-out figure; we have not checked it against the items bought separately. These are counted apart from discounts.`);
   const hotType = types.filter(t => t.count >= 5 && t.base >= 4).sort((a, b) => b.onSale - a.onSale)[0];
-  if (hotType && hotType.onSale > sharePct + 10) insights.push(`Discounting is concentrated in ${hotType.type}: ${hotType.onSale}% marked down, against ${sharePct}% overall.`);
+  if (hotType && hotType.onSale > sharePct + 10) insights.push(`Sales are concentrated in ${hotType.type}: ${hotType.onSale}% on sale, against ${sharePct}% overall.`);
   const charm = endings.filter(e => /9/.test(e.label)).reduce((a, e) => a + e.share, 0);
   if (charm >= 50) insights.push(`${round(charm, 0)}% of prices end in 9 or 99: classic charm pricing.`);
   if (launches && launches.perMonth && launches.last30 >= 5 && launches.last30 > launches.perMonth * 1.5) insights.push(`Launch pace is up: ${launches.last30} new products in 30 days, against ${launches.perMonth} a month over the past year.`);
@@ -301,7 +321,7 @@ function summarise(host, found, stats) {
     ok: true, supported: true,
     store: { host, name: found.name || host.replace(/^www\./, ''), platform: found.platform, currency: found.currency || null, url: found.base },
     counts: {
-      products: n, available: items.filter(i => i.available).length, onSale: onSale.length,
+      products: n, available: items.filter(i => i.available).length, onSale: onSale.length, smallMarkdowns: small.length, markedDown: markedDown.length,
       singles: singles.length, bundles: bundles.length, freebies: freebies.length, basis, discountBase: core.length,
       newLast30: launches ? launches.last30 : 0,
       variants, variantsAvailable, fullyOut, partlyOut,
@@ -314,7 +334,10 @@ function summarise(host, found, stats) {
       variantSpread: round(median(spreads), 2), multiVariant: share(spreads.length, n),
     },
     discount: {
-      share: sharePct, median: round((median(depths) || 0) * 100, 1), mean: round((mean(depths) || 0) * 100, 1),
+      share: sharePct, smallShare: smallPct, markedShare: markedPct, saleMin: SALE_MIN * 100,
+      saleMedian: round((median(onSale.map(i => i.discount)) || 0) * 100, 1),
+      smallMin: small.length ? round(Math.min(...smallDepths) * 100, 1) : null, smallMax: small.length ? round(Math.max(...smallDepths) * 100, 1) : null,
+      median: round((median(depths) || 0) * 100, 1), mean: round((mean(depths) || 0) * 100, 1),
       max: round(Math.max(0, ...depths) * 100, 1), bins: discountBins,
       medianSaving: round(median(savings), 0), totalListSaving: round(savings.reduce((a, b) => a + b, 0), 0),
       variantShare: share(core.reduce((a, i) => a + i.variantsOnSale, 0), core.reduce((a, i) => a + i.variants, 0)),
