@@ -53,7 +53,39 @@ function note(title, text, { bad = false, host = '' } = {}) {
     ${host ? `<div class="close__ctas">${contactLinks(msg, { large: false })}</div>` : ''}</div>`;
 }
 
+const GRADE = {
+  page: ['Seen on their pages', 'is-page'],
+  feed: ['From their catalogue', 'is-feed'],
+  advertised: ['Advertised, not tested', 'is-adv'],
+  unknown: ['Can’t tell from outside', 'is-unk'],
+};
+const gradeChip = (g) => { const [t, c] = GRADE[g] || GRADE.feed; return `<span class="rx-grade ${c}">${t}</span>`; };
+const claimList = (list) => `<ol class="rx-claims">${list.map((k) => `<li>${gradeChip(k.g)}<span>${esc(k.t)}</span></li>`).join('')}</ol>`;
 const smallRange = (d) => (d.smallMin == null ? '' : Math.round(d.smallMin) === Math.round(d.smallMax) ? `${Math.round(d.smallMin)}%` : `${Math.round(d.smallMin)}–${Math.round(d.smallMax)}%`);
+
+/* ---------- bundles against their items, and multi-packs ---------- */
+function bundleTable(r) {
+  const b = r.bundles;
+  if (!b || !b.count) return '';
+  const verdict = (x) => x.realMin == null ? '<span class="rx-grade is-unk">Items not identified</span>'
+    : x.check === 'costs-more' ? '<span class="rx-grade is-warn">Costs more than its items</span>'
+    : x.check === 'inflated' ? '<span class="rx-grade is-warn">Claims more than it saves</span>'
+    : x.check === 'understated' ? '<span class="rx-grade is-feed">Saves more than it claims</span>'
+    : x.check === 'matches' ? '<span class="rx-grade is-page">Claim matches its items</span>' : '';
+  return `<div><h4>Bundles against their items <small>claimed = vs their own crossed-out price · real = vs the items bought separately</small></h4>
+    <div class="tbl-wrap"><table class="rx-table rx-bundles">
+      <thead><tr><th>Bundle</th><th class="n">Price</th><th class="n">Claimed</th><th class="n">Items total</th><th class="n">Real</th><th>Check</th></tr></thead>
+      <tbody>${b.rows.map((x) => `<tr><td>${esc(x.title.split('|')[0].trim())}<small>${x.items ? esc(x.items.join(' + ')) : esc(x.why || '')}${x.available ? '' : ' · sold out'}</small></td>
+        <td class="n">${money(x.price)}</td><td class="n">${x.claimed ? `−${pct(x.claimed)}` : '–'}</td><td class="n">${x.itemsTotal ? money(x.itemsTotal) : x.itemsMin != null ? `${money(x.itemsMin)}–${money(x.itemsMax)}` : '–'}</td>
+        <td class="n">${x.real != null ? (x.real < 0 ? `+${pct(-x.real)} dearer` : `−${pct(x.real)}`) : x.realMin != null ? `${pct(x.realMin)}–${pct(x.realMax)} off<small>depends on sizes</small>` : '–'}</td><td>${verdict(x)}</td></tr>`).join('')}</tbody>
+    </table></div></div>`;
+}
+function packTable(r) {
+  const k = r.packs;
+  if (!k || !k.count) return '';
+  return `<div><h4>Multi-packs <small>saving per unit against buying one at a time</small></h4>
+    <div class="rx-packs">${k.rows.map((x) => `<div><b>${esc(x.title.split('|')[0].trim())}</b><span>1 for ${money(x.single)}</span>${x.packs.map((q) => `<span>${q.n} for ${money(q.price)} <em>−${pct(q.perUnit)} each</em>${q.available ? '' : ' <i>sold out</i>'}</span>`).join('')}</div>`).join('')}</div></div>`;
+}
 
 /* ---------- the tape and the product map ---------- */
 /** A ticker of real products: marked-down first, then new, then the rest, scrolling across the report. */
@@ -103,7 +135,8 @@ function itemRow(p, mode) {
   const href = safeUrl(p.url);
   const img = thumb(p.image);
   const title = href ? `<a href="${esc(href)}" target="_blank" rel="noopener nofollow">${esc(p.title)}</a>` : `<span>${esc(p.title)}</span>`;
-  const sub = mode === 'new' && p.createdAt ? `<small>Added ${new Date(p.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small>`
+  const day = (iso) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  const sub = mode === 'new' && (p.liveAt || p.createdAt) ? `<small>Live ${day(p.liveAt || p.createdAt)}${p.liveAt && p.createdAt && day(p.liveAt) !== day(p.createdAt) ? ` · added ${day(p.createdAt)}` : ''}</small>`
     : mode === 'oos' ? '<small>Out of stock</small>' : mode === 'deep' && p.size ? `<small>${esc(p.size)}</small>` : '';
   const price = `<span class="rw-price">${money(p.price)}${p.compareAt ? `<s>${money(p.compareAt)}</s>` : ''}</span>`;
   const off = mode === 'deep' && p.discount ? `<span class="rw-off">−${pct(p.discount)}</span>` : '';
@@ -195,9 +228,15 @@ function render(r) {
     ['priced', `${num(c.discountBase ?? c.products)} ${what} · main size`],
     ['on sale > 10%', `${num(c.onSale)}${c.onSale ? ` · typically ${pct(d.saleMedian)}` : ''}`],
     ['small ≤ 10%', `${num(c.smallMarkdowns ?? 0)}${c.smallMarkdowns ? ` · ${smallRange(d)}` : ''}`],
+    ['homepage', r.promos.homepageRead ? `${num(r.promos.codes.length)} code${r.promos.codes.length === 1 ? '' : 's'} · ${num(r.promos.offers.length)} offer${r.promos.offers.length === 1 ? '' : 's'}` : 'not read'],
+    ...(r.verify ? [['price check', `${num(r.verify.matched)} of ${num(r.verify.checked)} pages match`]] : []),
+    ...(r.bundles.checked ? [['bundles', `${num(r.bundles.checked)} checked vs items`]] : []),
     ['done', `${m.seconds} s · ${num(m.requests)} requests`],
   ];
+  const heads = (r.claims || []).filter((k) => ['markdowns', 'codes', 'offers'].includes(k.k));
+  const rest = (r.claims || []).filter((k) => !['markdowns', 'codes', 'offers'].includes(k.k));
   const overview = `
+    <div class="rx-headline" aria-label="Headline">${claimList(heads)}</div>
     <div class="rx-top">
       <div class="rx-kpis">
         ${stat('Products', `${num(c.products)}${r.truncated ? '+' : ''}`, mix || `${num(c.types)} categories`)}
@@ -205,14 +244,19 @@ function render(r) {
         ${stat('On sale · over 10% off', `${num(c.onSale)} of ${num(c.discountBase ?? c.products)}`, c.onSale ? `${what} · typically ${pct(d.saleMedian)} off` : `${what} · none right now`, c.onSale ? 'is-hot' : '', d.share)}
         ${stat('Small markdowns · up to 10%', num(c.smallMarkdowns ?? 0), c.smallMarkdowns ? `${smallRange(d)} under the crossed-out price` : 'none', '', d.smallShare)}
         ${stat('Median price', money(p.median), c.basis === 'single' ? 'single products' : `average ${money(p.mean)}`)}
-        ${stat('Core range', `${money(p.p10)}–${money(p.p90)}`, '80% sit here')}
+        ${stat('Core range', `${money(p.p10)}–${money(p.p90)}`, p.coreCount != null ? `${num(p.coreCount)} of ${num(p.coreBase)} ${what} sit here` : '80% sit here')}
         ${stat('New, 30 days', L ? num(L.last30) : '–', L ? `${L.perMonth} a month` : 'no dates published')}
         ${stat('SKUs in stock', pct(r.stock.variantRate), `${num(c.fullyOut)} fully sold out`, '', r.stock.variantRate)}
       </div>
       <ol class="rx-log" aria-label="What was read">${log.map(([k, v], i) => `<li style="--i:${i}"><span>${esc(k)}</span><b>${v}</b></li>`).join('')}</ol>
     </div>
     ${productMap(r)}
-    <div class="rx-insights"><b>What stands out</b><ol>${r.insights.map((t) => `<li>${esc(t)}</li>`).join('')}</ol></div>`;
+    <div class="rx-cols rx-cols--wide">
+      <div class="rx-insights"><b>What stands out</b>${claimList(rest)}</div>
+      <div class="rx-quote"><b>Safe to quote</b><p>Only what we saw on their pages or read from their catalogue. Leave advertised codes and unknowns out of messages to prospects.</p>
+        <ul>${(r.quote || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <button class="btn btn--quiet" type="button" data-copyquote><svg class="ic"><use href="#i-copy"/></svg>Copy these lines</button></div>
+    </div>`;
 
   /* pricing */
   const pricing = `
@@ -249,7 +293,9 @@ function render(r) {
       <div><h4>Deepest discounts <small>main size, price now vs crossed-out price</small></h4>${items(r.deepest.slice(0, 6), 'deep', 'Nothing is marked down right now.')}</div>
     </div>
     ${d.standing ? `<p class="rx-flag">Almost everything carries the same crossed-out price. That usually means a standing list price, not a time-limited sale.</p>` : ''}
-    ${c.bundles ? `<p class="rx-flag rx-flag--calm"><b>${num(r.bundles.withSaving ?? 0)} of ${num(r.bundles.count)} bundles and kits</b> show a crossed-out price and charge typically ${pct(r.bundles.saleDepth)} below it. The store sets that figure, and we have not checked it against the items bought separately, so bundles are left out of the sale figures above.</p>` : ''}
+    ${d.withheld ? `<p class="rx-flag">Prices on ${num(r.verify.checked - r.verify.matched)} of ${num(r.verify.checked)} product pages differ from the catalogue feed, so the markdown figures above are withheld.</p>` : ''}
+    ${bundleTable(r)}
+    ${packTable(r)}
     <div><h4>Sales by price band <small>share over 10% off</small></h4>
       ${hbars(r.bands.map((b) => ({ label: bandLabel(b), value: b.onSale, note: [b.medianDiscount ? `typically ${pct(b.medianDiscount)} off` : '', b.small ? `${b.small} small markdown${b.small === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ') || 'no markdowns' })), { fmt: pct, max: 100 })}</div>`;
 
@@ -323,17 +369,21 @@ function render(r) {
         <div><dt>Source</dt><dd>${esc(m.platform)} public catalogue: <code>${esc(m.source)}</code></dd></div>
         <div><dt>Read</dt><dd>${num(m.requests)} requests, ${num(m.pages)} catalogue page${m.pages === 1 ? '' : 's'}, ${num(m.kilobytes)} KB, in ${m.seconds} s</dd></div>
         <div><dt>Products analysed</dt><dd>${num(c.products)} products (${num(c.singles ?? c.products)} single, ${num(c.bundles ?? 0)} bundles and kits), ${num(c.variants)} SKUs${c.freebies ? `; ${num(c.freebies)} free gift${c.freebies === 1 ? '' : 's'} left out` : ''}${r.truncated ? ' (first part of a very large catalogue)' : ''}</dd></div>
+        <div><dt>Homepage</dt><dd>${r.promos.homepageRead ? `Read for codes and offers: ${num(r.promos.codes.length)} code${r.promos.codes.length === 1 ? '' : 's'}, ${num(r.promos.offers.length)} other offer${r.promos.offers.length === 1 ? '' : 's'}${r.store.homepageTitle ? ` · page title “${esc(r.store.homepageTitle)}”` : ''}` : esc(m.homepage || 'not read')}</dd></div>
+        <div><dt>Product pages</dt><dd>${r.verify ? `${num(r.verify.checked)} checked against the feed, ${num(r.verify.matched)} match${r.verify.mismatches && r.verify.mismatches.length ? `; differs: ${r.verify.mismatches.map((x) => esc(x.title)).join(', ')}` : ''}` : 'not checked for this platform'}</dd></div>
+        <div><dt>Classified</dt><dd>${num(c.singles ?? 0)} single, ${num(c.bundles ?? 0)} bundles (${num(r.bundles.checked || 0)} with identified items), ${num(c.freebies || 0)} free gifts${c.addons ? `, ${num(c.addons)} checkout add-ons` : ''}</dd></div>
+        <div><dt>Not knowable from outside</dt><dd>Whether a code works at checkout, sales volumes, exact stock levels, and codes shown only on other pages or in emails.</dd></div>
         <div><dt>robots.txt</dt><dd>Checked and followed: access allowed</dd></div>
         <div><dt>Read at</dt><dd>${fetched.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</dd></div>
       </dl>
-      <p class="rx-note">Everything above comes from what the store publishes to any visitor: prices, original prices, stock flags, categories, tags, options and dates. No logins, no estimates. Discounts are read on each product's main size, the one its page opens on, and compared on the exact figure. More than 10% off counts as a sale; up to 10% is a small markdown (a half-point of slack keeps a 10% cut that lands on a price like 1,079 in the small tier). Bundles and kits are counted apart: the store sets their crossed-out price, and we don't check it against the items bought separately. A crossed-out price can also be a standing list price; one reading can't tell that from a time-limited sale, which is what daily tracking is for. Discounts above 85% are counted but kept out of the "deepest" list, since they are usually data slips in the store.</p>
+      <p class="rx-note">Everything above comes from what the store publishes to any visitor: prices, original prices, stock flags, categories, tags, options and dates. No logins, no estimates. Discounts are read on each product's main size, the one its page opens on, and compared on the exact figure. More than 10% off counts as a sale; up to 10% is a small markdown (a half-point of slack keeps a 10% cut that lands on a price like 1,079 in the small tier). Bundles and kits are counted apart. Where we can identify the items inside (from the bundle's title or description), the saving is measured against those items' current prices, not the crossed-out figure the store typed in. Codes and offers come from the homepage's visible text and are never tested at checkout. A crossed-out price can also be a standing list price; one reading can't tell that from a time-limited sale, which is what daily tracking is for. Discounts above 85% are counted but kept out of the "deepest" list, since they are usually data slips in the store.</p>
     </div>`;
 
   result.innerHTML = `
     <article class="rw-card rx" aria-label="${esc(r.store.name)}, full catalogue report">
       <div class="rw-card__top">
         <div class="rw-store"><b>${esc(r.store.name)}</b><a href="${esc(storeUrl)}" target="_blank" rel="noopener nofollow">${esc(host)} · ${esc(r.store.platform)} <svg class="ic"><use href="#i-ext"/></svg></a></div>
-        <span class="rw-live"><i aria-hidden="true"></i>Live public data · read at ${when} · ${num(c.products)} products, ${num(c.variants)} SKUs analysed</span>
+        <span class="rw-live"><i aria-hidden="true"></i>Live public data · read at ${when} · ${num(c.products)} products, ${num(c.variants)} SKUs analysed${r.verify && r.verify.checked ? ` · ${num(r.verify.matched)} of ${num(r.verify.checked)} product pages match` : ''}</span>
       </div>
       ${tape(r)}
       <nav class="rx-nav" aria-label="Report sections">${nav.map(([id, l]) => `<a href="#rx-${id}">${l}</a>`).join('')}</nav>
@@ -354,6 +404,11 @@ function render(r) {
   result.hidden = false;
   countUp(result);
   wireMap(result, r);
+  const cq = result.querySelector('[data-copyquote]');
+  cq?.addEventListener('click', async () => {
+    const text = (r.quote || []).join('\n');
+    try { await navigator.clipboard.writeText(text); cq.lastChild.textContent = 'Copied'; } catch { cq.lastChild.textContent = 'Select the lines above to copy'; }
+  });
   const copy = result.querySelector('[data-copy]');
   copy?.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(copy.dataset.copy); copy.lastChild.textContent = 'Link copied'; }
@@ -379,7 +434,7 @@ async function lookup(value, { push = true } = {}) {
   let body = null, failed = false;
   try {
     // v= changes whenever the response shape changes, so cached answers from an older version are never reused
-    const res = await fetch(`/api/rival?v=4&u=${encodeURIComponent(site)}&hp=${encodeURIComponent(hp)}`, { headers: { accept: 'application/json' } });
+    const res = await fetch(`/api/rival?v=5&u=${encodeURIComponent(site)}&hp=${encodeURIComponent(hp)}`, { headers: { accept: 'application/json' } });
     body = await res.json().catch(() => null);
     failed = !res.ok;
   } catch { failed = true; }
@@ -390,7 +445,16 @@ async function lookup(value, { push = true } = {}) {
   if (!body.supported) {
     const title = body.reason === 'robots' ? 'This store opts out' : body.reason === 'empty' ? 'Nothing to read here' : body.reason === 'slow' ? 'That store is slow to answer' : 'We can’t read this one instantly';
     const extra = body.reason === 'robots' ? '' : ' Send it to us and we’ll build a tracker for it by hand.';
-    return note(title, body.message + extra, { host: body.reason === 'robots' ? '' : body.host || host });
+    note(title, body.message + extra, { host: body.reason === 'robots' ? '' : body.host || host });
+    if (body.suggestion) {
+      const sg = body.suggestion;
+      const box = document.createElement('p');
+      box.className = 'rw-suggest';
+      box.innerHTML = `Did you mean <button type="button" class="btn btn--quiet">${esc(sg.host)}</button>${sg.name ? ` (${esc(sg.name)})` : ''}? That is a different address, so check it is the business you meant.`;
+      box.querySelector('button').addEventListener('click', () => { input.value = sg.host; lookup(sg.host); });
+      status.querySelector('.rw-note')?.append(box);
+    }
+    return;
   }
   status.innerHTML = '';
   render(body);

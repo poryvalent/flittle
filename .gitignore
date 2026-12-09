@@ -11,3 +11,11 @@ tsconfig.tsbuildinfo
 
 # Tracker snapshots are customer work, not site content
 data/trackers/
+
+# Private client boards: who the client is, whom they watch, what was read, and the board passwords.
+# Only the sealed files the reader publishes ever leave this machine.
+boards/
+# Tests and notes built on one client's real data: they would say who the client is.
+tests/board.test.mjs
+tests/fixtures/cookware-board-*.json
+.impeccable/surfaces/dashboard-board-index-html.md

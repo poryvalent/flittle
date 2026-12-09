@@ -21,8 +21,11 @@ http.createServer(async (req, res) => {
       const mod = await import(pathToFileURL(path.join(root, 'api', api[1] + '.mjs')).href + '?t=' + Date.now());
       return await mod.default(req, res);
     }
-    let file = path.join(root, decodeURIComponent(url.pathname));
-    if (!file.startsWith(root) || /[\\/]\.|node_modules/.test(path.relative(root, file))) { res.writeHead(404); return res.end(); }
+    // /demo/<id> is the private board app, as vercel.json rewrites it on the site
+    const board = /^\/demo\/[a-z0-9][a-z0-9-]{0,39}\/?$/.test(url.pathname);
+    let file = board ? path.join(root, 'dashboard', 'board', 'index.html') : path.join(root, decodeURIComponent(url.pathname));
+    // boards/ holds private client boards and their passwords: never served, as on the deployed site
+    if (!file.startsWith(root) || /[\\/]\.|node_modules|^boards(?:[\\/]|$)/.test(path.relative(root, file))) { res.writeHead(404); return res.end(); }
     const stat = await fs.stat(file).catch(() => null);
     if (stat && stat.isDirectory()) {
       if (!url.pathname.endsWith('/')) { res.writeHead(301, { location: url.pathname + '/' + url.search }); return res.end(); }

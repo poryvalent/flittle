@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Private board · Flittle</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#06070a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/products.css">
+<link rel="stylesheet" href="/dashboard/board/board.css">
+<script type="module" src="/dashboard/board/board.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 18 18"><rect x="2.5" y="2.5" width="5" height="5" rx="1.2"/><rect x="10.5" y="2.5" width="5" height="5" rx="1.2"/><rect x="2.5" y="10.5" width="5" height="5" rx="1.2"/><rect x="10.5" y="10.5" width="5" height="5" rx="1.2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 18 18"><path d="M2.5 9.6V3.4a.9.9 0 0 1 .9-.9h6.2a.9.9 0 0 1 .64.26l5 5a.9.9 0 0 1 0 1.28l-6.2 6.2a.9.9 0 0 1-1.28 0l-5-5a.9.9 0 0 1-.26-.64Z"/><circle cx="6.2" cy="6.2" r="1"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 18 18"><path d="M1.5 9.5h3.2l2-5 3.6 9 2-4h4.2"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 18 18"><path d="m4 14 10-10"/><circle cx="5.2" cy="5.2" r="1.9"/><circle cx="12.8" cy="12.8" r="1.9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 18 18"><path d="M4.5 12.5V8a4.5 4.5 0 0 1 9 0v4.5l1.3 1.5H3.2l1.3-1.5Z"/><path d="M7.4 15.8a1.7 1.7 0 0 0 3.2 0"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 18 18"><circle cx="4" cy="4.5" r="1.8"/><circle cx="4" cy="13.5" r="1.8"/><circle cx="14" cy="9" r="1.8"/><path d="M5.8 4.5h2.4a2 2 0 0 1 2 2v.5a2 2 0 0 0 2 2M5.8 13.5h2.4a2 2 0 0 0 2-2V11"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M6 3h7v7M13 3 4 12"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4.5L12.5 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 18 18"><rect x="3.5" y="8" width="11" height="7.5" rx="1.8"/><path d="M6 8V5.8a3 3 0 0 1 6 0V8"/></symbol>
+  <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(236,240,255,.085)" stroke-width="1"/></pattern></defs>
+</svg>
+
+<!-- Nothing about the client is in this page until the board is opened: the board itself arrives
+     sealed and is opened in the browser with the password (see /dashboard/vault.js). -->
+<section class="gate" data-gate aria-labelledby="gate-h" hidden>
+  <form class="gate__card" data-gate-form novalidate>
+    <span class="gate__mark" aria-hidden="true"><svg class="ic"><use href="#i-lock"/></svg></span>
+    <h1 id="gate-h">Private board</h1>
+    <p class="gate__lede" data-gate-lede>This board is confidential work, prepared for one client. Enter the password you were sent to open it.</p>
+    <div class="gate__field">
+      <label for="gate-pw">Password</label>
+      <div class="gate__row">
+        <input id="gate-pw" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="gate-err gate-how" required>
+        <button class="gate__show" type="button" data-gate-show aria-pressed="false" aria-controls="gate-pw">Show</button>
+      </div>
+      <p class="gate__err" id="gate-err" data-gate-err role="alert" hidden></p>
+    </div>
+    <label class="tick"><input type="checkbox" data-gate-keep checked><span>Keep this device signed in</span></label>
+    <button class="btn gate__go" type="submit" data-gate-go>Open board</button>
+    <p class="gate__how" id="gate-how">The board is stored encrypted. Your password opens it in this browser and is never sent to Flittle.</p>
+  </form>
+  <p class="gate__foot">Run by <a href="/">Flittle</a>. No password? Ask the person who sent you this link.</p>
+</section>
+
+<div class="app" data-board aria-busy="true" hidden>
+  <aside class="side">
+    <a class="side__org" href="#/overview">
+      <span class="side__mark" aria-hidden="true" data-mark></span>
+      <span><b data-client></b><small>Market board</small></span>
+      <span class="side__mini" data-status-mini></span>
+    </a>
+    <nav class="side__nav" aria-label="Views" data-nav>
+      <a href="#/overview" data-nav-to="overview"><svg class="ic"><use href="#i-grid"/></svg><span>Overview</span></a>
+      <a href="#/prices" data-nav-to="prices"><svg class="ic"><use href="#i-tag"/></svg><span>Prices</span></a>
+      <a href="#/changes" data-nav-to="changes"><svg class="ic"><use href="#i-pulse"/></svg><span>Changes</span><i class="badge" data-badge="changes" hidden></i></a>
+      <a href="#/sales" data-nav-to="sales"><svg class="ic"><use href="#i-percent"/></svg><span>Sales and stock</span></a>
+      <a href="#/alerts" data-nav-to="alerts"><svg class="ic"><use href="#i-bell"/></svg><span>Alerts</span><i class="badge" data-badge="alerts" hidden></i></a>
+      <a href="#/sources" data-nav-to="sources"><svg class="ic"><use href="#i-flow"/></svg><span>Sources</span></a>
+    </nav>
+    <div class="side__rivals">
+      <p>Rivals tracked</p>
+      <div data-focus role="group" aria-label="Show one rival"></div>
+    </div>
+    <div class="side__foot">
+      <p class="side__status" data-status aria-live="polite"></p>
+      <p class="side__by">Run by <a href="/">Flittle</a><span data-contact-wrap hidden> · <a data-contact target="_blank" rel="noopener"></a></span></p>
+      <button class="side__lock" type="button" data-lock><svg class="ic"><use href="#i-lock"/></svg>Lock on this device</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- ============ overview ============ -->
+    <section class="view" data-view="overview" aria-labelledby="h-overview">
+      <header class="view__h">
+        <div><h1 id="h-overview">Overview</h1><p data-ov-sub></p></div>
+      </header>
+      <div class="kpis" data-kpis></div>
+      <div class="cols cols--main">
+        <section class="panel" aria-labelledby="h-look">
+          <div class="panel__h"><h2 id="h-look">Needs a look</h2><span data-look-note></span><a class="more" href="#/alerts">Alert rules</a></div>
+          <div class="looks" data-looks></div>
+        </section>
+        <section class="panel" aria-labelledby="h-home">
+          <div class="panel__h"><h2 id="h-home">On their homepages now</h2></div>
+          <div class="offers" data-offers></div>
+        </section>
+      </div>
+      <section class="panel" aria-labelledby="h-rivals">
+        <div class="panel__h"><h2 id="h-rivals">Rivals against your range</h2><span>each rival's closest product for every pan and set you sell</span><a class="more" href="#/prices">All prices</a></div>
+        <div class="tbl-wrap" data-rivals></div>
+      </section>
+      <section class="panel" aria-labelledby="h-tape1">
+        <div class="panel__h"><h2 id="h-tape1">New products, last 30 days</h2><span data-tape-note></span><a class="more" href="#/changes">All changes</a></div>
+        <div class="tape" data-tape="overview"></div>
+        <p class="keyline" data-tape-key></p>
+      </section>
+    </section>
+
+    <!-- ============ prices ============ -->
+    <section class="view" data-view="prices" aria-labelledby="h-prices" hidden>
+      <header class="view__h">
+        <div><h1 id="h-prices">Prices</h1><p data-range-lede></p></div>
+        <button class="btn btn--quiet" type="button" data-export="prices"><svg class="ic"><use href="#i-file"/></svg>Export CSV</button>
+      </header>
+      <div class="tools">
+        <div class="seg" role="tablist" aria-label="Part of the range" data-tabs></div>
+        <div class="seg" role="tablist" aria-label="Show as" data-modes></div>
+        <label class="tick"><input type="checkbox" data-strict><span>Same material only</span></label>
+        <label class="pick"><span>Sort</span><select data-sort><option value="range">Range order</option><option value="undercut">Most undercut first</option><option value="gap">Cheapest rival first</option></select></label>
+        <button class="btn btn--quiet tools__reset" type="button" data-sim-reset hidden>Clear what-if prices</button>
+      </div>
+      <section class="panel panel--flush">
+        <div data-range></div>
+      </section>
+      <p class="note" data-range-note></p>
+    </section>
+
+    <!-- ============ changes ============ -->
+    <section class="view" data-view="changes" aria-labelledby="h-changes" hidden>
+      <header class="view__h">
+        <div><h1 id="h-changes">Changes</h1><p data-moves-note></p></div>
+        <button class="btn btn--quiet" type="button" data-export="changes"><svg class="ic"><use href="#i-file"/></svg>Export CSV</button>
+      </header>
+      <section class="panel" aria-labelledby="h-tape2">
+        <div class="panel__h"><h2 id="h-tape2">New products, last 30 days</h2><span data-tape-note></span></div>
+        <div class="tape" data-tape="changes"></div>
+        <p class="keyline" data-tape-key></p>
+      </section>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Kind of change" data-types></div>
+        <label class="tick"><input type="checkbox" data-mine checked><span>Only pans and sets like mine</span></label>
+      </div>
+      <section class="panel panel--flush">
+        <div class="moves" data-moves></div>
+      </section>
+      <button class="btn btn--quiet more-btn" type="button" data-moves-more hidden></button>
+    </section>
+
+    <!-- ============ sales and stock ============ -->
+    <section class="view" data-view="sales" aria-labelledby="h-sales" hidden>
+      <header class="view__h">
+        <div><h1 id="h-sales">Sales and stock</h1><p data-sales-lede></p></div>
+      </header>
+      <section class="panel" aria-labelledby="h-onsale">
+        <div class="panel__h"><h2 id="h-onsale">On sale now</h2><span>single products more than 10% under their crossed-out price</span></div>
+        <div class="tbl-wrap" data-sales></div>
+        <p class="keyline">Read from product pages. Homepage lines are quoted as shown and not tested at checkout.</p>
+      </section>
+      <section class="panel" aria-labelledby="h-stock">
+        <div class="panel__h"><h2 id="h-stock">Out of stock at rivals</h2><span data-open-lede></span></div>
+        <div data-openings></div>
+      </section>
+    </section>
+
+    <!-- ============ alerts ============ -->
+    <section class="view" data-view="alerts" aria-labelledby="h-alerts" hidden>
+      <header class="view__h">
+        <div><h1 id="h-alerts">Alerts</h1><p>Rules are checked on every read. Change a rule and the list updates.</p></div>
+      </header>
+      <div class="cols cols--alerts">
+        <section class="panel" aria-labelledby="h-rules">
+          <div class="panel__h"><h2 id="h-rules">Rules</h2></div>
+          <div class="rules" data-rules></div>
+          <p class="keyline" data-delivery></p>
+        </section>
+        <section class="panel" aria-labelledby="h-fired">
+          <div class="panel__h"><h2 id="h-fired">Triggered</h2><span data-fired-note></span></div>
+          <div class="looks" data-fired></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ sources ============ -->
+    <section class="view" data-view="sources" aria-labelledby="h-sources" hidden>
+      <header class="view__h">
+        <div><h1 id="h-sources">Sources</h1><p data-src-sub></p></div>
+      </header>
+      <section class="panel" aria-labelledby="h-stores">
+        <div class="panel__h"><h2 id="h-stores">Stores</h2><span data-src-note></span></div>
+        <div class="tbl-wrap" data-stores></div>
+      </section>
+      <section class="panel" aria-labelledby="h-reads">
+        <div class="panel__h"><h2 id="h-reads">Reads</h2><span data-reads-note></span></div>
+        <div class="reads" data-reads></div>
+      </section>
+      <div class="cols cols--even">
+        <section class="panel" aria-labelledby="h-method">
+          <div class="panel__h"><h2 id="h-method">How it is read and matched</h2></div>
+          <ul class="method" data-method></ul>
+        </section>
+        <section class="panel" aria-labelledby="h-add">
+          <div class="panel__h"><h2 id="h-add">Look at another store</h2></div>
+          <form class="add" data-add>
+            <label for="add-url">Store address</label>
+            <div><input id="add-url" name="u" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="brand.com" required><button class="btn btn--ghost btn--sm" type="submit">Open report</button></div>
+            <p>Opens a one-off report on any Shopify or WooCommerce store. To add it to this board, message <span data-contact-name>Flittle</span>.</p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="tip" data-tipbox role="status" hidden></div>
+</body>
+</html>

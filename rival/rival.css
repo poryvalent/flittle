@@ -348,3 +348,37 @@
 @media (prefers-reduced-motion: reduce) {
   .rw-run__bar i, .rx-meter i, .rx-log li, .rx-map__grid i { animation: none; }
 }
+
+/* ===================================================================== evidence
+   Every sentence carries where it came from: seen on their pages, read from their catalogue,
+   advertised but not tested, or not knowable from outside. */
+.rx-headline { padding: 14px 16px; border-radius: 16px; background: rgba(143, 216, 255, .045); box-shadow: inset 0 0 0 1px rgba(143, 216, 255, .22); }
+.rx-headline .rx-claims li span:last-child { font-size: 15.5px; color: var(--ink-1); }
+.rx-claims { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.rx-claims li { display: grid; grid-template-columns: 11.5em 1fr; gap: 12px; align-items: baseline; font-size: 14px; line-height: 1.45; color: var(--ink-1); }
+.rx-grade { display: inline-block; width: max-content; padding: 2px 7px; border-radius: 6px; font: 500 10px/1.5 var(--font-num); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.rx-grade.is-page { color: #9de2b8; background: rgba(77, 200, 130, .1); box-shadow: inset 0 0 0 1px rgba(77, 200, 130, .28); }
+.rx-grade.is-feed { color: #bfe6ff; background: rgba(143, 216, 255, .08); box-shadow: inset 0 0 0 1px rgba(143, 216, 255, .25); }
+.rx-grade.is-adv { color: #ffd08a; background: rgba(255, 178, 107, .1); box-shadow: inset 0 0 0 1px rgba(255, 178, 107, .3); }
+.rx-grade.is-unk { color: var(--ink-3); background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--line); }
+.rx-grade.is-warn { color: #ffb3bf; background: rgba(255, 61, 90, .1); box-shadow: inset 0 0 0 1px rgba(255, 61, 90, .3); }
+.rx-cols--wide { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+.rx-insights .rx-claims li span:last-child { color: var(--ink-1); }
+.rx-quote { display: grid; gap: 10px; padding: 14px 16px; border-radius: 16px; background: rgba(77, 200, 130, .04); box-shadow: inset 0 0 0 1px rgba(77, 200, 130, .2); }
+.rx-quote b { font-size: 15px; font-weight: 600; }
+.rx-quote p { margin: 0; font-size: 12.5px; color: var(--ink-3); }
+.rx-quote ul { margin: 0; padding: 0 0 0 16px; display: grid; gap: 6px; font-size: 13.5px; color: var(--ink-1); line-height: 1.45; }
+.rx-quote .btn { justify-self: start; height: 34px; }
+.rx-bundles td:first-child { white-space: normal; min-width: 220px; }
+.rx-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.rx-packs > div { display: grid; gap: 3px; padding: 12px 14px; border-radius: 12px; background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; color: var(--ink-2); }
+.rx-packs b { color: var(--ink-1); font-weight: 500; font-size: 13.5px; }
+.rx-packs em { font-style: normal; font: 500 12px var(--font-num); color: #9de2b8; margin-left: 4px; }
+.rx-packs i { font-style: normal; color: #ffb26b; font-size: 12px; }
+.rw-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--ink-2); font-size: 14px; }
+.rw-suggest .btn { height: 32px; }
+@media (max-width: 1000px) { .rx-cols--wide { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .rx-claims li { grid-template-columns: 1fr; gap: 4px; } }
+.rx-insights .rx-claims li { grid-template-columns: 11.5em 1fr; gap: 12px; counter-increment: none; }
+.rx-insights .rx-claims li::before { content: none; }
+@media (max-width: 640px) { .rx-insights .rx-claims li { grid-template-columns: 1fr; gap: 4px; } }

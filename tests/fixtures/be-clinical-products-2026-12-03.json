@@ -1,0 +1,1207 @@
+{
+ "note": "Public /products.json of be-clinical.com, read 2026-12-03, trimmed to the fields Rival Watch reads; descriptions as plain text.",
+ "products": [
+  {
+   "title": "🎁 FirmX Serum Mini | 5 ml",
+   "handle": "🎁-firmx-serum-mini-5-ml",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [
+    "hide",
+    "kwikcart-freebie"
+   ],
+   "created_at": "2026-11-02T06:46:01-05:00",
+   "published_at": "2026-12-01T08:48:09-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "0.00",
+     "compare_at_price": "0.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "🎁 PlumpX Serum Mini | 5 ml",
+   "handle": "🎁-plumpx-serum-mini-5-ml",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [
+    "hide",
+    "kwikcart-freebie"
+   ],
+   "created_at": "2026-11-02T06:46:04-05:00",
+   "published_at": "2026-11-24T06:56:53-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "0.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "SculptX Body Cream for Men | For Cellulite and Body Sagging | 80g",
+   "handle": "sculptx-body-cream-for-men-for-cellulite-and-body-sagging-80g",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-11-13T04:35:13-05:00",
+   "published_at": "2026-11-13T04:38:50-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "A targeted body treatment formulated for visible sagging, crepey texture and loss of firmness. Powered by 10% Urea, 1% V3DS Sculpt and 1% Morpholyss™, it works across skin texture, firmness, elasticity and the appearance of body contours. The formula comes with an integrated gua sha applicator for targeted massage, helping support a smoother, firmer and more sculpted-looking appearance.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "1299.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "🎁 Blemish Balance Serum Mini | 5 ml",
+   "handle": "🎁-blemish-balance-serum-mini-5-ml",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [
+    "hide",
+    "kwikcart-freebie"
+   ],
+   "created_at": "2026-11-11T03:19:26-05:00",
+   "published_at": "2026-11-11T03:19:27-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "0.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "🎁 Lip Reset Balm | Reduces Lip Wrinkles and Hyperpigmentation | 5g",
+   "handle": "🎁-lip-reset-balm-reduces-lip-wrinkles-and-hyperpigmentation-5g",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [
+    "hide",
+    "kwikcart-freebie"
+   ],
+   "created_at": "2026-11-03T04:18:05-05:00",
+   "published_at": "2026-11-04T02:34:11-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "0.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "🎁 Neck Repair Night Cream Mini | 5 ml",
+   "handle": "🎁-neck-repair-night-cream-mini-5-ml",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [
+    "hide",
+    "kwikcart-freebie"
+   ],
+   "created_at": "2026-11-02T06:46:03-05:00",
+   "published_at": "2026-11-04T02:33:50-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "0.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "🎁 RootX Serum Mini | 5 ml",
+   "handle": "🎁-rootx-serum-mini-5-ml",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [
+    "hide",
+    "kwikcart-freebie"
+   ],
+   "created_at": "2026-11-02T06:46:07-05:00",
+   "published_at": "2026-11-04T02:32:36-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "0.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "🎁 Revive 10 Eye Cream Mini | 5 ml",
+   "handle": "🎁-revive-10-eye-cream-mini-5-ml",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [
+    "hide",
+    "kwikcart-freebie"
+   ],
+   "created_at": "2026-11-02T06:46:06-05:00",
+   "published_at": "2026-11-04T02:32:16-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "0.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "🎁 SmoothX Hand Cream Mini | 5 ml",
+   "handle": "🎁-smoothx-hand-cream-mini-5-ml",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [
+    "hide",
+    "kwikcart-freebie"
+   ],
+   "created_at": "2026-11-02T06:46:08-05:00",
+   "published_at": "2026-11-04T02:27:43-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "0.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "RestorX Cream",
+   "handle": "restorx-cream",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-10-21T08:45:17-04:00",
+   "published_at": "2026-10-21T08:45:20-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "RestorX is a dual-action day and night anti-ageing cream designed around the skin’s natural circadian rhythm. During the day, the skin is more focused on defence. The Day Cream helps strengthen the skin barrier, reduce cellular inflammation, defend against oxidative stress and UV-induced photoageing, support hydration, and improve firmness, elasticity and radiance. At night, the skin shifts into repair and renewal. The Night Cream combines retinyl retinoate, EGF, ceramides, 5’CMP and targeted peptides to support cell turnover, collagen and elastin production, barrier repair and skin regeneration. Together, the two formulas help address multiple signs of skin ageing, including fine lines, wrinkles, sagging, loss of firmness, weakened barrier function and uneven texture, while supporting stronger, smoother and more resilient skin over time.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "1399.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Eye & Neck Wrinkle Repair Duo",
+   "handle": "neck-repair-revive-10-eye-neck-age-repair-duo",
+   "product_type": "Skincare Bundle",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-09-11T08:04:59-04:00",
+   "published_at": "2026-09-14T08:05:11-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "The eyes and neck are often among the first areas to show visible signs of ageing. Revive 10 targets crow’s feet, puffiness and dark circles around the eyes, while Neck Repair works on neck lines, sagging and loss of firmness — together delivering targeted care for smoother, firmer and more refreshed-looking skin.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2698.00",
+     "compare_at_price": "2998.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Hand & Hair Care Duo",
+   "handle": "rootx-smoothx-hair-hand-ageing-duo",
+   "product_type": "Skincare Bundle",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-09-11T06:13:59-04:00",
+   "published_at": "2026-09-14T08:04:40-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "Experience targeted age care with RootX and SmoothX. RootX helps reduce visible greying and hair fall while supporting stronger, denser-looking hair, while SmoothX smooths hand wrinkles, restores elasticity and strengthens the skin barrier - together targeting two areas where visible signs of ageing are often hard to ignore.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2338.00",
+     "compare_at_price": "2598.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Neck & Hand Anti-Ageing Duo",
+   "handle": "neck-repair-and-smoothx-neck-hand-anti-ageing-duo",
+   "product_type": "Skincare Bundle",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-09-11T04:17:21-04:00",
+   "published_at": "2026-09-14T08:04:01-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "Extend your anti-ageing routine beyond the face with Neck Repair and SmoothX. Neck Repair targets neck lines, sagging and loss of firmness, while SmoothX smooths hand wrinkles, restores hydration and strengthens the skin barrier, together delivering smoother, firmer, more resilient-looking skin where ageing is often overlooked.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2159.00",
+     "compare_at_price": "2399.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Anti-Wrinkle & Eye Tightening Duo",
+   "handle": "firmx-revive-10-anti-wrinkle-eye-tightening-duo",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-09-11T03:12:48-04:00",
+   "published_at": "2026-09-14T08:02:16-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "Experience targeted anti-ageing care with FirmX and Revive 10. FirmX smooths expression lines and strengthens skin structure, while Revive 10 targets crow’s feet, puffiness and dark circles around the eyes, together delivering a smoother, firmer and more refreshed appearance.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2698.00",
+     "compare_at_price": "2998.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "SculptX Body Cream | For Cellulite and Body Sagging | 80g",
+   "handle": "sculptx-body-cream",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-08-18T07:35:14-04:00",
+   "published_at": "2026-08-19T14:30:35-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "With ageing, weight fluctuations, postpartum changes and shifts in body composition, body skin can gradually lose firmness and elasticity. Dryness can make it appear thinner and more crepey, while changes beneath the skin can affect the way body contours look. Urea provides deep hydration and helps smooth rough, crepey skin. V3DS Sculpt supports firmness and elasticity, while Morpholyss™ targets pathways involved in age-related changes to adipose tissue to help support a more defined-looking silhouette.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "1299.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Lip Reset Balm | Reduces Lip Wrinkles and Hyperpigmentation | 5g",
+   "handle": "lip-reset-balm-reduces-lip-wrinkles-and-hyperpigmentation",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-06-09T06:52:12-04:00",
+   "published_at": "2026-06-09T13:30:35-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "Lip skin is up to 5× thinner than facial skin and lacks the natural protection found elsewhere on the face, making it more prone to wrinkles, volume loss, pigmentation, and dehydration. Lip Reset Balm is a corrective treatment designed to address multiple signs of lip ageing. Powered by a multi-peptide complex, hyaluronic acid delivery technology, brightening actives, barrier-strengthening lipids, Vitamin C, and SPF 15, it works beyond surface hydration to improve lip structure, fullness, texture, and tone. Formulated with Hilurlip®, SpecPed® Lip Plump, SWT™-7 L, VitEline®, SymBright Plus®, and VC-IP, it helps smooth vertical lip lines, restore visible volume, reduce pigmentation, and strengthen the lip barrier over time. The dual-action balm texture melts on contact, delivering long-lasting hydration without stickiness or heaviness. Suitable for daily use.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "999.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "RootX Scalp Serum | 50ml",
+   "handle": "rootx-scalp-serum-for-women",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-04-13T14:25:18-04:00",
+   "published_at": "2026-04-13T14:25:21-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "A targeted scalp treatment for women experiencing grey hair and hair thinning. Powered by biomimetic peptides and growth-support actives, it works at the root to stimulate new growth, and improve overall hair density with consistent use.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "1599.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "SmoothX Hand Cream | 50g",
+   "handle": "smoothx-hand-cream",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-01-28T03:06:35-05:00",
+   "published_at": "2026-02-10T03:21:57-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Packs"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "Hands are one of the first areas to show signs of ageing; thinner skin, constant washing, and environmental exposure accelerate dryness, wrinkles, and barrier damage. SmoothX Hand Cream is a clinically advanced anti-ageing formulation powered by high-performance peptides, ceramides, and intense hydrators to visibly smooth wrinkles, restore softness, and improve skin resilience. Formulated with Matrixyl™ Synthe’6™, Cyclopeptide-5, Ceramide Complex, and Hyaluronic Acid , it works on both surface texture and deeper structural support. With regular use, hands appear smoother, firmer, and visibly more youthful without heaviness or residue.",
+   "variants": [
+    {
+     "title": "Pack of 1",
+     "price": "999.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "title": "Pack of 2",
+     "price": "1799.00",
+     "compare_at_price": "1998.00",
+     "available": true
+    },
+    {
+     "title": "Pack of 3",
+     "price": "2549.00",
+     "compare_at_price": "2997.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Neck Repair Skin Tightening Night Cream for Men | 50g",
+   "handle": "neck-repair-skin-tightening-night-cream-for-men",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-01-23T02:41:52-05:00",
+   "published_at": "2026-01-23T03:20:37-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "Formulated for the unique needs of the neck, this advanced treatment targets everything from early fine lines to more pronounced sagging and wrinkles, particularly those caused by repetitive tech-related movements. With 0.1% pure Retinol, 2.5% Matrixyl 3000, and a 5% Glaucine complex, it works to visibly lift, firm, and improve skin texture and tone over time. Gentle enough for daily use, yet powerful enough to support in-clinic results.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "1399.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "FirmX Serum for Men | Anti-wrinkle Serum",
+   "handle": "firmx-serum-for-men-anti-wrinkle-serum",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2026-01-15T04:31:33-05:00",
+   "published_at": "2026-01-15T04:31:36-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "1599.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Revive 10 Eye Cream",
+   "handle": "revive-10-under-eye-cream",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2025-11-05T01:44:33-05:00",
+   "published_at": "2025-12-15T12:36:44-05:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "Powered by clinically proven peptides, tightening biopolymers, and brightening plant extracts, Revive 10 is an advanced corrective eye cream designed to address multiple signs of ageing around the eyes. Formulated with Pullulan, Haloxyl, and Acetyl Hexapeptide-8, it delivers both immediate tightening and long-term rejuvenation. The delicate skin around the eye appears smoother, brighter, and more resilient with every use, without any white cast . Suitable for all skin types, including sensitive.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "1399.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "FirmX, Neck Repair and PlumpX | Advanced skincare trio for volume, lift, and firmness",
+   "handle": "skincare-bundle-firmx-neck-repair-and-plumpx",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2025-10-19T04:55:01-04:00",
+   "published_at": "2025-10-28T03:52:39-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "4047.00",
+     "compare_at_price": "4497.00",
+     "available": false
+    }
+   ]
+  },
+  {
+   "title": "Blemish Balance, FirmX and PlumpX | Advanced corrective trio for plumper, firmer, and clearer skin",
+   "handle": "blemish-balance-firmx-and-plumpx-advanced-corrective-trio-for-plumper-firmer-and-clearer-skin",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2025-10-19T07:38:21-04:00",
+   "published_at": "2025-10-28T03:51:03-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "3687.00",
+     "compare_at_price": "4097.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Neck Repair and Blemish Balance | The Refined Balance Set",
+   "handle": "neck-repair-and-blemish-balance-duo",
+   "product_type": "Skincare Bundle",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2025-10-14T07:53:45-04:00",
+   "published_at": "2025-10-19T09:19:04-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2159.00",
+     "compare_at_price": "2399.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Blemish Balance and FirmX | Advanced corrective duo for clearer and firmer skin",
+   "handle": "blemish-balance-and-firmx-advanced-corrective-duo-for-a-clearer-and-firmer-face-and-neck",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [
+    "bundle"
+   ],
+   "created_at": "2025-10-19T06:57:01-04:00",
+   "published_at": "2025-10-19T08:35:17-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2338.00",
+     "compare_at_price": "2998.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "PlumpX and FirmX | Targeted Skincare for Volume and Firmness",
+   "handle": "plumpx-and-firmx-anti-wrinkle-and-skin-tightening-duo",
+   "product_type": "Skincare Bundle",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2025-10-14T07:50:23-04:00",
+   "published_at": "2025-10-19T08:17:39-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2789.00",
+     "compare_at_price": "3099.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "FirmX Serum with Niacinamide & Advanced Peptide | Anti Wrinkle Serum",
+   "handle": "firmx-anti-wrinkle-serum",
+   "product_type": "Serum",
+   "vendor": "Be Clinical",
+   "tags": [
+    "QR_FirmX"
+   ],
+   "created_at": "2025-09-17T09:10:22-04:00",
+   "published_at": "2025-09-25T09:43:45-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Pack"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "Powered by Advanced Peptide Complex, PHA, Niacinamide, and Laminaria Extract, this serum works by softening visible expression lines, reducing the depth of wrinkles, and supporting the skin’s natural renewal process. This formula helps relax the look of tension-prone areas while promoting long-term firmness and smoothness. Clinically proven to visibly reduce wrinkle depth and improve overall skin texture, FirmX is suitable for all skin types, including sensitive.",
+   "variants": [
+    {
+     "title": "Pack of 1",
+     "price": "1599.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "title": "Pack of 2",
+     "price": "2879.00",
+     "compare_at_price": "3198.00",
+     "available": true
+    },
+    {
+     "title": "Pack of 3",
+     "price": "4079.00",
+     "compare_at_price": "4797.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Blemish Balance Serum | For Menopausal skin",
+   "handle": "blemish-balance-serum-reduces-acne-marks-hyperpigmentation",
+   "product_type": "Serum",
+   "vendor": "Be Clinical",
+   "tags": [
+    "QR_BlemishSerum"
+   ],
+   "created_at": "2025-08-07T04:19:04-04:00",
+   "published_at": "2025-08-10T14:54:23-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "A daily corrective serum that clears, smooths, brightens, and balances blemish-prone skin. Formulated for adult skin, this advanced treatment targets breakouts, clogged pores, dark spots, and early signs of ageing, all without disrupting the skin barrier. With 3.5% Glycolic Acid, 2% Dioic Acid, 1.5% Salicylic Acid, and 0.3% LHA, it helps decongest pores, fade post-acne marks, hyperpigmentation and sunspots, and visibly refine skin texture over time. Gentle enough for sensitive skin, yet potent enough to support visible, long-term clarity and tone correction.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "999.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "PlumpX and Neck Repair | Skincare for Face and Neck",
+   "handle": "skincare-for-face-and-neck",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [],
+   "created_at": "2025-08-02T02:28:24-04:00",
+   "published_at": "2025-08-02T03:30:47-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Title"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": "2609.00",
+     "compare_at_price": "2899.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Neck Repair Skin Tightening Night Cream | 50g",
+   "handle": "neck-firming-cream-for-sagging-skin",
+   "product_type": "",
+   "vendor": "Be Clinical",
+   "tags": [
+    "QR_NeckRepair"
+   ],
+   "created_at": "2025-06-19T11:51:58-04:00",
+   "published_at": "2025-06-30T14:19:30-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Pack"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "Formulated for the unique needs of the neck, this advanced treatment targets everything from early fine lines to more pronounced sagging and wrinkles, particularly those caused by repetitive tech-related movements. With 0.1% pure Retinol, 2.5% Matrixyl 3000, and a 5% Glaucine complex, it works to visibly lift, firm, and improve skin texture and tone over time. Gentle enough for daily use, yet powerful enough to support in-clinic results.",
+   "variants": [
+    {
+     "title": "Pack of 1",
+     "price": "1399.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "title": "Pack of 2",
+     "price": "2462.00",
+     "compare_at_price": "2798.00",
+     "available": false
+    },
+    {
+     "title": "Pack of 3",
+     "price": "3567.00",
+     "compare_at_price": "4197.00",
+     "available": false
+    }
+   ]
+  },
+  {
+   "title": "PlumpX Serum | Anti-Sagging | 1.3% Hyaluronic Acid",
+   "handle": "plumpx-anti-ageing-serum",
+   "product_type": "Serum",
+   "vendor": "Be Clinical",
+   "tags": [
+    "QR_PlumpX"
+   ],
+   "created_at": "2025-02-26T04:58:07-05:00",
+   "published_at": "2025-04-30T09:46:39-04:00",
+   "updated_at": "2026-12-03T06:40:10-05:00",
+   "options": [
+    {
+     "name": "Pack"
+    }
+   ],
+   "images": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "body_html": "",
+   "variants": [
+    {
+     "title": "Pack of 1",
+     "price": "1499.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "title": "Pack of 2",
+     "price": "2638.24",
+     "compare_at_price": "2998.00",
+     "available": true
+    },
+    {
+     "title": "Pack of 3",
+     "price": "3822.45",
+     "compare_at_price": "4497.00",
+     "available": true
+    }
+   ]
+  }
+ ]
+}

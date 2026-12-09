@@ -1,0 +1,56 @@
+# Private client boards: read the stores every 30 minutes and publish the board, sealed.
+#
+# Nothing here says who a client is. The board's config (the client's store and its rivals) and its
+# password live in this repository's secrets. The board and its history are kept only as sealed
+# files on the "board-data" release, which /api/board hands to the page; they open in a browser
+# with the password and nowhere else. The run logs are public, so the reader runs with --quiet and
+# prints no client or store name.
+name: Read private boards
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to replace the sealed files on the board-data release
+
+concurrency:
+  group: private-boards   # two reads at once would each write a different history
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BOARD_ID: asai
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch the sealed board and its history
+        run: gh release download board-data --pattern "${BOARD_ID}.*" --dir out
+
+      - name: Open the history
+        env:
+          BOARD_PASSWORD: ${{ secrets.BOARD_PASSWORD }}
+          BOARD_CONFIG: ${{ secrets.BOARD_CONFIG }}
+        # --require-state: if the history did not come down, stop rather than start a new one
+        run: node tools/board-publish.mjs unpack out "$BOARD_ID" "boards/$BOARD_ID" --require-state
+
+      - name: Read the stores
+        env:
+          BOARD_PASSWORD: ${{ secrets.BOARD_PASSWORD }}
+        # exit 1 is a read skipped because a store did not answer: the skip is still recorded
+        run: node tools/board-snapshot.mjs "boards/$BOARD_ID" --quiet || [ $? -eq 1 ]
+
+      - name: Publish the sealed board and history
+        env:
+          BOARD_PASSWORD: ${{ secrets.BOARD_PASSWORD }}
+        run: |
+          node tools/board-publish.mjs pack "boards/$BOARD_ID" out "$BOARD_ID"
+          gh release upload board-data "out/${BOARD_ID}.state.enc" "out/${BOARD_ID}.enc" --clobber
