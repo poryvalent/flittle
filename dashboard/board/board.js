@@ -83,6 +83,9 @@ function adopt(data) {
 // a what-if price replaces the live one everywhere on the Prices view, and nowhere else
 const P = (l) => ui.sim[l.id] ?? l.price;
 const gapOf = (l, c) => ((c.price - P(l)) / P(l)) * 100;
+// like for like: the same material, the same size (within half a size step) and no difference in lid.
+// The headline figures and the undercut alert use only these; a pan that merely shares a material does not count.
+const likeFor = (c) => !!c && c.same.material && c.same.size === 'same' && c.same.lid !== 'differs';
 const compsOf = (l, strict = ui.strict) => rivals.map((r) => ({ r, c: l.comps[r.host] })).filter((m) => m.c && (!strict || m.c.same.material)).map((m) => ({ ...m, gap: gapOf(l, m.c) }));
 
 /* ---------------------------------------------------------------- marks: each rival has a hue and a shape */
@@ -349,7 +352,7 @@ function buildAlerts() {
   }
   if (rules.undercut.on) {
     for (const r of rivals) {
-      const hits = all.map((l) => ({ l, c: l.comps[r.host] })).filter((x) => x.c && x.c.same.material && x.c.gap <= -rules.undercut.min).sort((a, b) => a.c.gap - b.c.gap);
+      const hits = all.map((l) => ({ l, c: l.comps[r.host] })).filter((x) => likeFor(x.c) && x.c.gap <= -rules.undercut.min).sort((a, b) => a.c.gap - b.c.gap);
       if (!hits.length) continue;
       const worst = hits[0];
       push({ id: `undercut|${r.host}|${hits.length}|${Math.round(worst.c.gap)}`, rule: 'undercut', tag: 'Undercut', t: null, host: r.host,
@@ -386,15 +389,15 @@ function renderOverview() {
   const since = Date.parse(D.since), products = D.brands.reduce((a, b) => a + b.counts.products, 0), prices = D.brands.reduce((a, b) => a + b.counts.prices, 0);
   $('[data-ov-sub]').textContent = `${fLong.format(now)} · ${count(products)} products and ${count(prices)} prices read at ${plural(D.brands.length, 'store')}${D.every ? `, every ${D.every} minutes` : ''} since ${fDay.format(since)}${lastGap() ? `, with ${lastGap()}` : ''}`;
 
-  // like for like = the same material; the number a pricing desk would defend
-  const like = all.map((l) => ({ l, cs: compsOf(l, true) })).filter((x) => x.cs.length);
+  // like for like: the number a pricing desk would defend (see likeFor)
+  const like = all.map((l) => ({ l, cs: compsOf(l, true).filter((m) => likeFor(m.c)) })).filter((x) => x.cs.length);
   const cheapest = like.filter((x) => x.cs.every((m) => m.c.price >= x.l.price)).length;
   const under = like.filter((x) => x.cs.some((m) => m.c.gap <= -rules.undercut.min)).length;
   const fresh = D.launches.filter((l) => l.host !== anchor.host && now - Date.parse(l.t) < 7 * DAY), freshLike = fresh.filter((l) => l.range).length;
   const gaps = D.openings.filter((o) => o.lines.length), gone = gaps.filter((o) => o.state === 'out').length;
   $('[data-kpis]').innerHTML = [
-    ['#/prices', 'Cheapest like for like', `${cheapest}<small> of ${like.length}</small>`, 'lines where no rival sells the same material for less'],
-    ['#/prices', `Undercut by over ${rules.undercut.min}%`, `${under}<small> of ${like.length}</small>`, 'like for like · threshold set in Alerts'],
+    ['#/prices', 'Cheapest like for like', `${cheapest}<small> of ${like.length}</small>`, 'where no rival sells the same pan or set for less: same material, size and lid'],
+    ['#/prices', `Undercut by over ${rules.undercut.min}%`, `${under}<small> of ${like.length}</small>`, 'same material, size and lid · threshold set in Alerts'],
     ['#/changes', 'New at rivals, 7 days', `${freshLike}`, `pans and sets like yours · ${fresh.length} products in all`],
     ['#/sales', 'Stock gaps on your comps', `${gaps.length}`, `${gone} fully sold out · the rest missing sizes or colours`],
   ].map(([href, k, v, d]) => `<a class="kpi" href="${href}"><span class="kpi__k">${k}</span><b class="kpi__v num">${v}</b><span class="kpi__d">${d}</span></a>`).join('');
