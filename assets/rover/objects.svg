@@ -72,27 +72,4 @@
     <path d="M-33-20 0 7 32-20" fill="#fffaf0"/>
     <path d="M0 14C-31-5-6-17 0-6 7-17 29-5 0 14Z" fill="#ff716e"/>
   </g>
-  <!-- Three visible faces, an inset opening, and a separate lift-off lid. -->
-  <g id="chest">
-    <path d="M8 72 51 97 100 77 65 52Z" fill="#223958" opacity=".22" stroke="none"/>
-    <path d="M8 34 56 54V94L8 72Z" fill="var(--face)"/>
-    <path d="M56 54 92 32V72L56 94Z" fill="var(--shade)"/>
-    <path d="M56 54 92 32V72L56 94Z" fill="url(#hatch)"/>
-    <path d="M8 34 43 13 92 32 56 54Z" fill="var(--pale)"/>
-    <path d="M16 34 44 18 84 33 56 49Z" fill="#243958"/>
-    <path d="m66 56 17-10v6L66 62Z" fill="#fff8df"/>
-    <path d="m12 67 7 3m25 12 7 3m10 1 27-17" fill="none" stroke-width="1.4"/>
-  </g>
-  <g id="lid">
-    <path d="M4 27 56 48V59L4 37Z" fill="var(--face)"/>
-    <path d="M56 48 96 24V35L56 59Z" fill="var(--shade)"/>
-    <path d="M4 27 43 4 96 24 56 48Z" fill="var(--pale)"/>
-    <path d="M19 18 33 10 85 31 71 39Z" fill="#fffaf0"/>
-    <path d="m71 39 14-8v9l-14 8Z" fill="#fffaf0"/>
-    <path d="m75 36 6-3" stroke-width="1.5"/>
-  </g>
-  <path id="mystery" d="M-10-6Q-10-16 0-16T10-7Q10-2 4 1L3 5H-4V0Q-4-3 1-6 5-10 0-10-3-10-3-6ZM-4 9H3V16H-4Z"/>
-  <path id="plus" d="M-4-14H4V-4H14V4H4V14H-4V4H-14V-4H-4Z"/>
-  <path id="spark" d="M-3-15H3V-6L11-11 15-5 6 0 15 5 11 11 3 6V15H-3V6L-11 11-15 5-6 0-15-5-11-11-3-6Z"/>
-  <path id="opened" d="M-13 0-9-4-3 2 9-11 14-6-3 12Z"/>
 </svg>

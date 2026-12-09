@@ -50,30 +50,30 @@
   user-select: none;
   -webkit-user-drag: none;
 }
-.studio-nav__brand > .flittle-wordmark { font-size: 32px; }
-.navbar__logo > .flittle-wordmark { font-size: 30px; }
-.brand > .flittle-wordmark { font-size: 30px; }
-.brand.brand--wordmark { flex-direction: column; align-items: flex-start; gap: 8px; }
-.brand.brand--wordmark > .brand__catalogue { margin: 0; font: 500 8px/1.2 'Exo 2', Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-.destination-entry .destination-entry__brand > .flittle-wordmark { font-size: 29px; }
-.hd__tile.hd__wordmark { width: auto; min-width: 86px; padding: 0 10px; }
-.hd__wordmark > .flittle-wordmark { font-size: 25px; }
+.site-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 44px;
+  gap: 9px;
+  color: inherit;
+  font: 550 15px/1 'Flittle Brand', Arial, sans-serif;
+  letter-spacing: -.015em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-back > span { font: 400 21px/1 Arial, sans-serif; }
+.site-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-back:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .badge > .flittle-wordmark { font-size: 17px; }
 .flittle-wordmark.flittle-wordmark--inline { font-size: 1.5em; }
-.connect__fallback > .flittle-wordmark { font-size: inherit; }
-.connect-letter--mascot .connect-letter-motion { transform-origin: 50% 100%; }
 
-@media (max-width: 743px) {
-  .studio-nav__brand > .flittle-wordmark { font-size: 28px; }
-  .brand > .flittle-wordmark { font-size: 27px; }
-  .hd__tile.hd__wordmark { min-width: 68px; padding: 0 7px; }
-  .hd__wordmark > .flittle-wordmark { font-size: 22px; }
-}
 @media (max-width: 600px) {
-  .hd__wordmark ~ .hd__prod { margin: 0; }
-  .hd__wordmark ~ .hd__prod a { padding-inline: 6px; font-size: 12px; }
-  .hd__wordmark ~ .btn--sm { padding-inline: 10px; font-size: 12px; }
+  .site-back ~ .hd__prod { margin: 0; }
+  .site-back ~ .hd__prod a { padding-inline: 6px; font-size: 12px; }
+  .site-back ~ .btn--sm { padding-inline: 10px; font-size: 12px; }
 }
 @media (max-width: 359px) {
-  .hd__wordmark ~ .btn--sm { display: none; }
+  .site-back ~ .btn--sm { display: none; }
 }

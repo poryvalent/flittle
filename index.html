@@ -1,18 +1,22 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#dcefff">
   <meta name="description" content="Flittle builds software, uncovers useful signals, and explores ideas with synthetic customers. Come take a look around our studio.">
-  <title>Flittle — A little curiosity goes a long way</title>
+  <title>Flittle â€” A little curiosity goes a long way</title>
+  <script>
+    // Avoid flashing the playground before the assembly module takes over.
+    document.documentElement.classList.add('awaiting-assembly');
+    addEventListener('load', () => document.documentElement.classList.remove('awaiting-assembly'), {once:true});
+  </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/rover/robot.webp" as="image">
   <link rel="preload" href="/assets/rover/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/rover.css">
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/rover-boot.css">
-  <link rel="stylesheet" href="/rover-surprises.css">
   <link rel="stylesheet" href="/rover-lettering.css">
   <link rel="stylesheet" href="/rover-objects.css">
 </head>
@@ -27,7 +31,7 @@
     <section class="hero" id="hero" aria-labelledby="hub-title">
       <header class="hero-nav">
         <span class="studio-note"><span class="status-dot" aria-hidden="true"></span> An independent technology studio.</span>
-        <button class="reset-playground" type="button" data-reset-playground>Reset playground <span aria-hidden="true">↻</span></button>
+        <button class="reset-playground" type="button" data-reset-playground>Reset playground <span aria-hidden="true">â†»</span></button>
       </header>
       <div class="hero-copy">
         <p class="eyebrow">A LITTLE CURIOSITY. A LOT OF POSSIBILITY.</p>
@@ -35,53 +39,82 @@
       </div>
       <div class="hero-lower">
         <div class="hero-intro">
-          <p class="hero-promise">Build what’s next.<br><span>Know why it matters.</span></p>
-          <p class="hero-description">Custom software, market intelligence and synthetic customer research. From the first question to a working answer.</p>
-          <a class="catalogue-cta" href="#catalogue" data-to-catalogue>
-            <span>Explore the catalogue</span><span class="catalogue-cta__arrow" aria-hidden="true">↘</span>
-          </a>
+          <img class="floor-words" src="/assets/rover/floor-words.svg" width="915" height="545"
+               alt="Track markets. Model audiences. Build softwares." draggable="false">
         </div>
         <div class="playfield" data-playfield aria-hidden="true">
           <span class="rover-home" data-rover-home></span>
           <span class="floor-cross floor-cross--one">+</span><span class="floor-cross floor-cross--two">+</span>
           <span class="floor-cross floor-cross--three">+</span>
-          <p class="robot-greeting">Bump a box.<br>Expect the unexpected.<svg width="37" height="45" viewBox="0 0 37 45" fill="none"><path d="M4 3c30-3 33 18 16 34m-2-10 1 13 13-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <p class="robot-greeting">Drive through Flittle.<br>Watch the letters part.<svg width="37" height="45" viewBox="0 0 37 45" fill="none"><path d="M4 3c30-3 33 18 16 34m-2-10 1 13 13-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
         </div>
       </div>
-      <div class="crate crate--peach" data-crate data-x=".14" data-y=".18" data-secret="A little outside-the-box thinking." aria-hidden="true">
-        <svg class="chest" viewBox="0 0 100 100">
-          <use href="/assets/rover/objects.svg#chest"/>
-          <g transform="translate(32 65) skewY(24) scale(.94 .84)"><use class="chest-mark" href="/assets/rover/objects.svg#mystery"/><use class="chest-check" href="/assets/rover/objects.svg#opened"/></g>
-          <use class="chest-lid" href="/assets/rover/objects.svg#lid"/>
-        </svg>
-        <span class="crate-prize">✦</span></div>
-      <div class="crate crate--blue" data-crate data-x=".20" data-y=".79" data-secret="Good things start with hello." aria-hidden="true">
-        <svg class="chest" viewBox="0 0 100 100">
-          <use href="/assets/rover/objects.svg#chest"/>
-          <g transform="translate(32 65) skewY(24) scale(.94 .84)"><use class="chest-mark" href="/assets/rover/objects.svg#plus"/><use class="chest-check" href="/assets/rover/objects.svg#opened"/></g>
-          <use class="chest-lid" href="/assets/rover/objects.svg#lid"/>
-        </svg>
-        <span class="crate-prize">♡</span></div>
-      <div class="crate crate--yellow" data-crate data-x=".91" data-y=".78" data-secret="Fresh ideas, delivered." aria-hidden="true">
-        <svg class="chest" viewBox="0 0 100 100">
-          <use href="/assets/rover/objects.svg#chest"/>
-          <g transform="translate(32 65) skewY(24) scale(.94 .84)"><use class="chest-mark" href="/assets/rover/objects.svg#mystery"/><use class="chest-check" href="/assets/rover/objects.svg#opened"/></g>
-          <use class="chest-lid" href="/assets/rover/objects.svg#lid"/>
-        </svg>
-        <span class="crate-prize">✿</span></div>
-      <div class="crate crate--lavender" data-crate data-x=".84" data-y=".16" data-secret="Stay a little curious." aria-hidden="true">
-        <svg class="chest" viewBox="0 0 100 100">
-          <use href="/assets/rover/objects.svg#chest"/>
-          <g transform="translate(32 65) skewY(24) scale(.94 .84)"><use class="chest-mark" href="/assets/rover/objects.svg#spark"/><use class="chest-check" href="/assets/rover/objects.svg#opened"/></g>
-          <use class="chest-lid" href="/assets/rover/objects.svg#lid"/>
-        </svg>
-        <span class="crate-prize">⚡</span></div>
     </section>
     <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title" tabindex="-1">
       <header class="catalogue-title">
-        <p class="eyebrow">THE CATALOGUE / 05 FOLDERS</p>
-        <h2 id="catalogue-title">Where shall we go?</h2>
-        <p>Pick a folder. I’ll take you there.</p>
+        <h2 id="catalogue-title">
+          <a class="floor-direction" href="#catalogue" data-to-catalogue aria-label="Catalogue">
+            <svg class="catalogue-blocks" viewBox="0 0 650 180" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="block-hatch" patternUnits="userSpaceOnUse" width="4" height="4">
+                  <path d="M-1 1L1-1M0 4L4 0M3 5L5 3" stroke="#142747" stroke-opacity=".38" stroke-width=".8"/>
+                </pattern>
+                <path id="block-shadow" d="M0 49L16 39H70L54 54H3Z" fill="#263e6838"/>
+                <g id="letter-block" stroke="#152647" stroke-width="2" stroke-linejoin="round">
+                  <path d="M0 0L16-10H67L51 0Z" fill="#edf6ff"/>
+                  <path d="M51 0L67-10V38L51 48Z" fill="currentColor"/>
+                  <path d="M51 0L67-10V38L51 48Z" fill="url(#block-hatch)"/>
+                  <rect width="51" height="48" rx="1" fill="#fffdf5"/>
+                  <path d="M4 43H47" stroke="currentColor" stroke-width="2.5"/>
+                </g>
+              </defs>
+              <g text-anchor="middle">
+                <g transform="translate(5 36)" color="#98b6f3">
+                  <use href="#block-shadow"/>
+                  <g class="catalogue-block"><use href="#letter-block"/><text x="25.5" y="37">C</text></g>
+                </g>
+                <g transform="translate(77 36)" color="#ffab9c">
+                  <use href="#block-shadow"/>
+                  <g class="catalogue-block"><use href="#letter-block"/><text x="25.5" y="37">A</text></g>
+                </g>
+                <g transform="translate(149 36)" color="#b7aafa">
+                  <use href="#block-shadow"/>
+                  <g class="catalogue-block"><use href="#letter-block"/><text x="25.5" y="37">T</text></g>
+                </g>
+                <g transform="translate(221 36)" color="#ffcc71">
+                  <use href="#block-shadow"/>
+                  <g class="catalogue-block"><use href="#letter-block"/><text x="25.5" y="37">A</text></g>
+                </g>
+                <g transform="translate(293 36)" color="#83d6cc">
+                  <use href="#block-shadow"/>
+                  <g class="catalogue-block"><use href="#letter-block"/><text x="25.5" y="37">L</text></g>
+                </g>
+                <g transform="translate(365 36)" color="#98b6f3">
+                  <use href="#block-shadow"/>
+                  <g class="catalogue-block"><use href="#letter-block"/><text x="25.5" y="37">O</text></g>
+                </g>
+                <g transform="translate(437 36)" color="#ffab9c">
+                  <use href="#block-shadow"/>
+                  <g class="catalogue-block"><use href="#letter-block"/><text x="25.5" y="37">G</text></g>
+                </g>
+                <g transform="translate(509 36)" color="#b7aafa">
+                  <use href="#block-shadow"/>
+                  <g class="catalogue-block"><use href="#letter-block"/><text x="25.5" y="37">U</text></g>
+                </g>
+                <g transform="translate(581 36)" color="#ffcc71">
+                  <use href="#block-shadow"/>
+                  <g class="catalogue-block"><use href="#letter-block"/><text x="25.5" y="37">E</text></g>
+                </g>
+              </g>
+              <g class="catalogue-arrow" stroke="#152647" stroke-width="2" stroke-linejoin="round">
+                <path d="M283 128V140L325 170L367 140V128Z" fill="#98b6f3"/>
+                <path d="M283 128V140L325 170L367 140V128Z" fill="url(#block-hatch)"/>
+                <path d="M325 157V170"/>
+                <path class="arrow-face" d="M312 104H338V128H367L325 158L283 128H312Z" fill="#fffdf5"/>
+              </g>
+            </svg>
+          </a>
+        </h2>
       </header>
       <nav class="folders" aria-label="Flittle catalogue">
         <a class="folder folder--dev" href="/studio.html?view=dev-shop" data-folder="dev-shop">
@@ -134,7 +167,7 @@
               </g>
             </svg>
           </span>
-          <span class="folder-label">Portfolio</span><span class="folder-caption">A few things we’ve made.</span>
+          <span class="folder-label">Portfolio</span><span class="folder-caption">A few things weâ€™ve made.</span>
         </a>
         <a class="folder folder--connect" href="/studio.html?view=connect" data-folder="connect">
           <span class="folder-number" aria-hidden="true">05</span>
@@ -150,22 +183,22 @@
           <span class="folder-label">Connect<br>with us</span><span class="folder-caption">It starts with a hello.</span>
         </a>
       </nav>
-      <a class="back-to-playground" href="#hero" data-to-hero>↑ Back to the playground</a>
-      <span class="catalogue-bottom-note" aria-hidden="true">A LITTLE CURIOSITY GOES A LONG WAY.</span>
+      <a class="back-to-playground" href="#hero" data-to-hero>â†‘ Back to the playground</a>
     </section>
     <div class="rover spr" aria-hidden="true">
+      <span class="sprint-dust"></span>
       <svg class="robot-fallback" viewBox="0 0 80 90" shape-rendering="crispEdges"><path fill="#10223f" d="M37 2h6v17h15v5h8v40h7v20H7V64h7V24h8v-5h15z"/><path fill="#ff8a3d" d="M34 0h12v9H34z"/><path fill="#fff" d="M20 25h40v33H20zM24 62h32v14H24z"/><path fill="#5b9bea" d="M26 33h28v15H26z"/><path fill="#10223f" d="M30 36h5v7h-5zM46 36h5v7h-5z"/><path fill="#8aa8c6" d="M11 69h9v4h-9zM11 77h9v4h-9zM60 69h9v4h-9zM60 77h9v4h-9z"/></svg>
     </div>
     <span class="ground-target" aria-hidden="true"></span>
-    <p class="discovery-toast" role="status" aria-live="polite" hidden><span data-discovery-text></span><small data-discovery-count></small></p>
-    <p class="key-hint"><span class="desktop-hint"><kbd>W</kbd><span class="key-row"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span class="hint-caption">Move around<br><span>or click the ground</span></span></span><span class="touch-hint">TAP THE GROUND<br>TO TAKE A LITTLE WALK</span></p>
+    <p class="key-hint"><span class="desktop-hint"><kbd>W</kbd><span class="key-row"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span class="hint-caption">Drive or click to move<br><span>Hold Shift to sprint</span></span></span><span class="touch-hint">TAP TO DRIVE<br>Â» TO SPRINT</span></p>
     <div class="dpad" role="group" aria-label="Drive the robot">
-      <button type="button" data-drive="ArrowUp" aria-label="Drive up" aria-pressed="false">▲</button>
-      <button type="button" data-drive="ArrowLeft" aria-label="Drive left" aria-pressed="false">◀</button>
-      <button type="button" data-drive="ArrowRight" aria-label="Drive right" aria-pressed="false">▶</button>
-      <button type="button" data-drive="ArrowDown" aria-label="Drive down" aria-pressed="false">▼</button>
+      <button type="button" data-sprint aria-label="Toggle sprint" title="Toggle sprint" aria-pressed="false">Â»</button>
+      <button type="button" data-drive="ArrowUp" aria-label="Drive up" aria-pressed="false">â–²</button>
+      <button type="button" data-drive="ArrowLeft" aria-label="Drive left" aria-pressed="false">â—€</button>
+      <button type="button" data-drive="ArrowRight" aria-label="Drive right" aria-pressed="false">â–¶</button>
+      <button type="button" data-drive="ArrowDown" aria-label="Drive down" aria-pressed="false">â–¼</button>
     </div>
-    <p class="asset-notice" hidden>Some artwork couldn’t load. You can still explore. <button type="button" data-retry-art>Retry artwork</button></p>
+    <p class="asset-notice" hidden>Some artwork couldnâ€™t load. You can still explore. <button type="button" data-retry-art>Retry artwork</button></p>
   </main>
   <section class="loader" id="loader" hidden aria-label="Loading Flittle">
     <div class="boot-door boot-door--left" aria-hidden="true"></div><div class="boot-door boot-door--right" aria-hidden="true"></div>
@@ -177,7 +210,7 @@
       <div class="boot-progress"><span class="boot-phase">Fitting the tracks</span><div class="loader-bar" role="progressbar" aria-label="Preparing the playground" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div>
       <p class="loader-percent" aria-hidden="true"><span>000</span><small>%</small></p>
     </div>
-    <button class="loader-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+    <button class="loader-skip" type="button">Skip intro <span aria-hidden="true">â†—</span></button>
   </section>
   <p class="sr-only" role="status" aria-live="polite" data-status></p>
   <noscript><p class="noscript">Scroll down and choose a folder to explore. Driving the robot needs JavaScript.</p></noscript>

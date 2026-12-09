@@ -1,33 +1,18 @@
-/* The artwork is local SVG. The driver moves the outer hit areas, while
-   these inner layers open independently and retain their projected angles. */
-.crate--peach,.folder--quant { --face:#ff9a80; --pale:#ffe2cc; --shade:#e96c66; }
-.crate--blue,.folder--dev { --face:#83bcff; --pale:#d0eaff; --shade:#577ed1; }
-.crate--yellow,.folder--synthetic { --face:#ffcf53; --pale:#ffefae; --shade:#ef9541; }
-.crate--lavender,.folder--portfolio { --face:#b6a7ff; --pale:#eee8ff; --shade:#8476d4; }
+/* The folder covers and sheets move independently. */
+.folder--quant { --face:#ff9a80; --pale:#ffe2cc; --shade:#e96c66; }
+.folder--dev { --face:#83bcff; --pale:#d0eaff; --shade:#577ed1; }
+.folder--synthetic { --face:#ffcf53; --pale:#ffefae; --shade:#ef9541; }
+.folder--portfolio { --face:#b6a7ff; --pale:#eee8ff; --shade:#8476d4; }
 .folder--connect { --face:#72d5c9; --pale:#d5fff0; --shade:#48a2ae; }
+@media(max-width:819px) {
+  .catalogue { min-height:740px; }
+}
 
-.chest,.folder .art svg {
-  display:block; width:100%; height:100%; overflow:visible;
+.folder .art svg {
+  display:block; width:112%; height:112%; margin-left:-6%; transform:translateY(-6%); overflow:visible;
   stroke:#152747; stroke-linejoin:round; stroke-linecap:round; stroke-width:2;
   pointer-events:none;
 }
-.hero .crate { width:clamp(62px,8.4svh,84px); }
-.chest { stroke-width:2.4; transform:translateY(calc(var(--impact) * -6px)); }
-.chest-mark,.chest-check { fill:#fffaf0; stroke-width:2; }
-.chest-check,.is-opened .chest-mark { display:none; }
-.is-opened .chest-check { display:inline; }
-.chest-lid {
-  transform-origin:43% 26%;
-  transition:transform .32s cubic-bezier(.2,.85,.3,1.25);
-}
-.crate:hover .chest-lid { transform:translateY(-6%); }
-.crate.is-opened .chest-lid { transform:translate(28%,-21%) rotate(24deg); }
-.crate.is-opened .crate-prize {
-  top:-14%; left:30%; line-height:1; font-size:clamp(22px,3svh,30px);
-  text-shadow:0 2px #fffaf0,1px 0 #fffaf0,-1px 0 #fffaf0,0 -1px #fffaf0;
-}
-
-.folder .art svg { width:112%; height:112%; margin-left:-6%; transform:translateY(-6%); }
 .file-cover,.file-sheets { transition:transform .25s cubic-bezier(.2,.8,.25,1); }
 .file-cover { transform-origin:47% 87%; }
 .folder .folder-fill { position:static; image-rendering:auto; }
@@ -41,16 +26,10 @@
 .folder.is-entering .file-sheets { transform:translateY(-16%); }
 .folder .folder-label { padding-top:16px; }
 @media(max-width:859px) {
-  .hero .crate { width:54px; }
   .folder .folder-label { padding-top:11px; }
-}
-@media(max-width:599px) and (max-height:799px) {
-  .hero .crate { width:47px; }
 }
 @media(max-width:599px) and (max-height:759px) and (orientation:portrait) {
   .catalogue { min-height:635px; }
-  .catalogue-title { top:4%; }
-  .catalogue-title h2 { margin:9px 0 12px; }
   .folder { --folder-width:min(23vw,11.4svh); }
   .folder--dev,.folder--quant { --y:35%; }
   .folder--synthetic,.folder--portfolio { --y:58%; }
@@ -58,5 +37,5 @@
   .folder .folder-label { padding-top:8px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .chest-lid,.file-cover,.file-sheets,.folder .art,.crate .crate-prize { transition:none; }
+  .file-cover,.file-sheets,.folder .art { transition:none; }
 }

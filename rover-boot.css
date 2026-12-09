@@ -1,8 +1,10 @@
-/* The opening is a construction drawing, not a second loading destination. */
-.playground-booting body { overflow:hidden; }
-.playground-booting .rover { opacity:0; }
+/* Keep the live rover measurable for the handoff. */
+.awaiting-assembly .hub { visibility:hidden; }
+.playground-booting,.playground-booting body { overflow:hidden; }
+.playground-booting .rover { visibility:hidden; }
+:root:not(.robot-art-ready) :is(.boot-part,.rover) { background-image:none!important; }
 .loader { background:transparent; overflow:hidden; }
-.boot-door { position:absolute;inset:0 50% 0 0;background:#dcefff;transition:transform .36s cubic-bezier(.76,0,.24,1); }
+.boot-door { position:absolute;inset:0 50% 0 0;background:#dcefff;transition:transform var(--landing-time) cubic-bezier(.76,0,.24,1); }
 .boot-door::before {
   content:'';position:absolute;inset:0;
   background-image:linear-gradient(31deg,transparent 49.4%,#92adc7 50%,transparent 50.6%),
@@ -22,8 +24,8 @@
 .boot-orbit { position:absolute;inset:12%;border:1px dashed #a8c1db8c;border-radius:50%; }
 .boot-dimension { position:absolute;top:50%;font:6px/2 var(--pixel);color:#8095ae;writing-mode:vertical-rl;translate:0 -50%; }
 .boot-dimension--left { left:-45px;transform:rotate(180deg); }.boot-dimension--right { right:-45px; }
-.boot-assembly { position:absolute;left:50%;top:48%;translate:-50% -50%;transition:transform .36s cubic-bezier(.4,0,.2,1); }
-.boot-part { position:absolute;inset:0;opacity:.12;transform:translate(var(--from-x),var(--from-y)) rotate(var(--from-r));transition:transform .22s cubic-bezier(.25,1.35,.5,1),opacity .16s; }
+.boot-assembly { position:absolute;left:50%;top:48%;translate:-50% -50%;transition:transform var(--landing-time) cubic-bezier(.4,0,.2,1); }
+.boot-part { position:absolute;inset:0;opacity:.12;transform:translate(var(--from-x),var(--from-y)) rotate(var(--from-r));transition:transform .36s cubic-bezier(.25,1.35,.5,1),opacity .2s; }
 .boot-part.is-fitted { transform:none;opacity:1; }
 .boot-caption { position:absolute;top:calc(48% + min(240px,24vh));left:24px;right:24px;text-align:center;font:13px/1.7 Inter,Arial,sans-serif;color:#627b95; }
 .boot-progress { position:absolute;left:var(--edge);bottom:38px;width:180px; }

@@ -5,10 +5,10 @@ const status = document.querySelector('.media-status');
 const message = document.querySelector('[data-media-message]');
 const retry = document.querySelector('[data-retry]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-// Both films have a seek point every six frames. Let the native decoder
-// service one seek at a time, always taking the newest scroll position.
 const MAX_TIME = 7.5, FPS = 24;
+const chapters = [0, .38, .75];
 let duration = MAX_TIME, start = 0, span = 1, progress = 0, target = 0;
+let shown = 0, lastTick = null;
 let raf = 0, sectionIndex = -1, mediaReady = false, loadTimeout;
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 
@@ -62,11 +62,16 @@ function measure() {
 }
 function onScroll() {
   progress = clamp((scrollY - start) / span);
-  const position = reduced.matches ? [0, .38, .75][Math.min(2, Math.floor(progress * 3))] : progress;
-  target = Math.round(position * duration * FPS) / FPS;
-  document.documentElement.style.setProperty('--progress', progress.toFixed(4));
-  updateSections(progress);
+  // Deep links, restored positions and the poster fallback work immediately.
+  if (sectionIndex < 0 || !mediaReady || reduced.matches) present(progress);
   requestTick();
+}
+function present(position) {
+  shown = position;
+  const time = reduced.matches ? chapters[Math.min(2, Math.floor(shown * 3))] : shown;
+  target = Math.round(time * duration * FPS) / FPS;
+  document.documentElement.style.setProperty('--progress', shown.toFixed(4));
+  updateSections(shown);
 }
 function updateSections(p) {
   const index = Math.min(2, Math.floor(p * 3));
@@ -87,13 +92,26 @@ function updateSections(p) {
 }
 
 function requestTick() {
-  if (raf || document.hidden || !mediaReady || video.seeking) return;
-  raf = requestAnimationFrame(() => {
-    raf = 0;
-    if (!video.seeking && Math.abs(video.currentTime - target) > .5 / FPS) {
-      video.currentTime = Math.min(target, duration);
-    }
-  });
+  if (raf || document.hidden || !mediaReady) return;
+  raf = requestAnimationFrame(tick);
+}
+function tick(now) {
+  raf = 0;
+  const dt = lastTick === null ? 1/60 : clamp((now-lastTick)/1000, 0, .06);
+  lastTick = now;
+  if (shown !== progress) {
+    // Ease ordinary wheel steps and limit large flicks so the middle chapter
+    // stays visible. Reversing scroll immediately changes the direction.
+    const gap = progress-shown;
+    const step = clamp(gap * (1-Math.exp(-dt/.12)), -dt*.76, dt*.76);
+    present(reduced.matches || Math.abs(gap)<.001 ? progress : shown+step);
+  }
+  // Never interrupt an outstanding seek. Its completion schedules the latest frame.
+  if (!video.seeking && Math.abs(video.currentTime-target) > .5/FPS) {
+    video.currentTime = Math.min(target,duration);
+  }
+  if (shown !== progress) requestTick();
+  else lastTick = null;
 }
 
 const hamburger = document.querySelector('.hamburger');
@@ -124,7 +142,7 @@ document.addEventListener('keydown', event => {
 });
 document.querySelectorAll('[data-chapter]').forEach(link => link.addEventListener('click', event => {
   event.preventDefault();
-  const fraction = [0, .38, .75][+link.dataset.chapter];
+  const fraction = chapters[+link.dataset.chapter];
   history.replaceState(null, '', link.getAttribute('href'));
   scrollTo({ top: start + span * fraction, behavior: reduced.matches ? 'instant' : 'smooth' });
 }));
@@ -134,19 +152,20 @@ let resizeTimeout;
 addEventListener('resize', () => { clearTimeout(resizeTimeout); resizeTimeout = setTimeout(() => { measure(); if (innerWidth > 768 && menuOpen) setMenu(false, false); }, 100); });
 addEventListener('orientationchange', () => setTimeout(measure, 100));
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { cancelAnimationFrame(raf); raf = 0; video.pause(); }
+  if (document.hidden) { cancelAnimationFrame(raf); raf = 0; lastTick = null; video.pause(); }
   else requestTick();
 });
 reduced.addEventListener('change', onScroll);
 addEventListener('pagehide', () => {
   cancelAnimationFrame(raf);
   raf = 0;
+  lastTick = null;
   video.pause();
 });
 addEventListener('pageshow', measure);
 measure();
 
 window.__flittleSynthetic = { state: () => ({
-  pageReady:true, mediaReady, progress, current:video.currentTime, target, sectionIndex,
+  pageReady:true, mediaReady, progress, shown, current:video.currentTime, target, sectionIndex,
   paused:video.paused, duration, seeking:video.seeking, reducedMotion:reduced.matches, running:Boolean(raf)
 }) };
