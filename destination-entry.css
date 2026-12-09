@@ -183,3 +183,11 @@ html.entry-pending .studio-status, html.entry-pending .media-status { visibility
   .entry-dev-scan, .entry-quant-sweep { opacity: .15; }
   .entry-orbit-satellite { transform: translateX(294px); }
 }
+
+.destination-entry.is-revealing,
+.destination-entry.is-revealing :is(.entry-art,.entry-dev-particle,.entry-dna-strands,.entry-connect-mascot) {
+  animation-duration:.32s;
+}
+@media(prefers-reduced-motion:reduce) {
+  .destination-entry.is-revealing { animation-duration:.1s !important; }
+}

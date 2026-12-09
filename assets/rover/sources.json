@@ -25,7 +25,7 @@
       "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
     }
   ],
-  "remoteSpriteSheets": [
+  "spriteSheets": [
     {
       "name": "robot",
       "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_114219_da7f3bc1-706d-4ffb-b8e0-c0a2f6b40c76.png&w=2240&q=85",
@@ -37,20 +37,7 @@
       "bytes": 468014,
       "cors": "*",
       "verified": "2026-12-09",
-      "hosting": "Original remote URL, not copied into this repository"
-    },
-    {
-      "name": "folders",
-      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_114224_7032252c-8d7d-4220-a222-70699b1e8d9f.png&w=2048&q=85",
-      "source": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261119_114224_7032252c-8d7d-4220-a222-70699b1e8d9f.png",
-      "dimensions": [
-        2048,
-        2048
-      ],
-      "bytes": 107870,
-      "cors": "*",
-      "verified": "2026-12-09",
-      "hosting": "Original remote URL, not copied into this repository"
+      "hosting": "Local copy in robot.webp for the playground and assembly animation."
     }
   ]
 }

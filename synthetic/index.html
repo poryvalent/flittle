@@ -11,15 +11,15 @@
   <link rel="preload" href="/assets/synthetic/helvetica-neue-me.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/synthetic/style.css">
   <script type="module" src="/lib/destination-entry.js"></script>
-  <script async src="https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js"></script>
   <script type="module" src="/synthetic/main.js"></script>
   <link rel="stylesheet" href="/destination-entry.css">
+<link rel="stylesheet" href="/brand.css">
 </head>
 <body>
   <a class="skip-link" href="#audiences">Skip to content</a>
   <header class="navbar">
     <div class="navbar__inner">
-      <a class="navbar__logo" href="/?destination=synthetic" aria-label="Flittle catalogue">flittle<span>Synthetic Customers</span></a>
+      <a class="navbar__logo" href="/?destination=synthetic" aria-label="Flittle catalogue"><span class="flittle-wordmark" role="img" aria-label="Flittle"><span class="flittle-wordmark__letters" aria-hidden="true">fli</span><img class="flittle-wordmark__mascot" src="/assets/mascot.svg" width="354" height="361" alt="" draggable="false"><span class="flittle-wordmark__letters" aria-hidden="true">le</span></span><span class="navbar__section">Synthetic Customers</span></a>
       <nav class="navbar__links" aria-label="Chapters">
         <a href="#audiences" data-chapter="0" aria-current="location">Audiences</a>
         <a href="#ideas" data-chapter="1">Ideas</a>
@@ -44,9 +44,9 @@
 
   <main class="scroll-video" id="journey" aria-label="Explore synthetic customers">
     <video id="scrollVideo" muted playsinline preload="auto" poster="/assets/synthetic/poster.jpg" aria-hidden="true" tabindex="-1">
-      <source src="/assets/synthetic/audience-film.mp4" type="video/mp4">
+      <source media="(max-width: 768px)" src="/assets/synthetic/scroll-mobile.mp4" type="video/mp4">
+      <source src="/assets/synthetic/scroll-desktop.mp4" type="video/mp4">
     </video>
-    <canvas id="scrollCanvas" class="scroll-canvas" aria-hidden="true"></canvas>
     <span class="chapter-anchor" id="audiences" style="--position:0" tabindex="-1"></span>
     <span class="chapter-anchor" id="ideas" style="--position:0.38" tabindex="-1"></span>
     <span class="chapter-anchor" id="confidence" style="--position:0.75" tabindex="-1"></span>
@@ -82,6 +82,6 @@
   <div class="journey-meta" aria-hidden="true"><span data-scroll-label>Scroll to explore</span><span class="journey-track"><i></i></span><span data-chapter-count>01 — 03</span></div>
   <div class="media-status" role="status" hidden><span data-media-message></span><button type="button" data-retry hidden>Retry animation</button></div>
   <a class="font-credit" href="https://www.onlinewebfonts.com/fonts" target="_blank" rel="noopener">Type: Web Fonts</a>
-  <noscript><style>.section-content{position:relative;opacity:1;inset:auto;min-height:90vh;pointer-events:auto}.section-content *{opacity:1!important;transform:none!important}.content-overlay{position:absolute;height:auto;pointer-events:auto}.scroll-canvas{display:none}.section-content[inert]{display:none}</style></noscript>
+  <noscript><style>.section-content{position:relative;opacity:1;inset:auto;min-height:90vh;pointer-events:auto}.section-content *{opacity:1!important;transform:none!important}.content-overlay{position:absolute;height:auto;pointer-events:auto}.section-content[inert]{display:none}</style></noscript>
 </body>
 </html>

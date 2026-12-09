@@ -1,0 +1,37 @@
+/* The six moving parts share a 440 × 170 orthographic drawing. */
+.hero-copy #hub-title.is-dimensional {
+  position:relative;
+  width:min(3.05em, 89vw);
+  height:auto;
+  aspect-ratio:440 / 170;
+  vertical-align:middle;
+  filter:drop-shadow(0 .035em 0 rgb(41 63 109 / .16));
+}
+#hub-title.is-dimensional [data-wordmark-part] {
+  position:absolute;
+  margin:0;
+  color:transparent;
+  -webkit-text-stroke:0;
+  text-shadow:none;
+  line-height:0;
+  font-size:0;
+}
+#hub-title.is-dimensional img { visibility:hidden; }
+#hub-title.is-dimensional canvas {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+@media (max-width:859px) {
+  .hero-copy #hub-title.is-dimensional { width:min(2.6em, 91vw); }
+}
+@media (max-width:599px) and (max-height:799px) {
+  .hero-copy #hub-title.is-dimensional { width:min(2.7em, 89vw); }
+}
+#hub-title.is-dimensional .hero-mascot canvas {
+  filter:drop-shadow(1px 0 #152647) drop-shadow(-1px 0 #152647)
+    drop-shadow(0 1px #152647) drop-shadow(0 -1px #152647);
+}

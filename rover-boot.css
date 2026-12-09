@@ -1,0 +1,45 @@
+/* The opening is a construction drawing, not a second loading destination. */
+.playground-booting body { overflow:hidden; }
+.playground-booting .rover { opacity:0; }
+.loader { background:transparent; overflow:hidden; }
+.boot-door { position:absolute;inset:0 50% 0 0;background:#dcefff;transition:transform .36s cubic-bezier(.76,0,.24,1); }
+.boot-door::before {
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(31deg,transparent 49.4%,#92adc7 50%,transparent 50.6%),
+    linear-gradient(-31deg,transparent 49.4%,#92adc7 50%,transparent 50.6%);
+  background-size:90px 54px;background-position:right top;
+  mask-image:linear-gradient(to left,transparent,#000 95%);
+}
+.boot-door--right::before { transform:scaleX(-1); }
+.loader :is(.loader-title,.boot-caption,.boot-phase,.loader-skip,.boot-dimension) { color:#29425a; }
+.boot-door--right { inset:0 0 0 50%;border-left:1px solid #a6bfd33b; }
+.loader-content { display:block;padding:0; }
+.loader-title { position:absolute;top:18%;left:20px;right:20px;text-align:center;font:8px/1.8 var(--pixel);letter-spacing:.06em;color:#657d98; }
+.boot-drawing { position:absolute;left:50%;top:48%;width:min(430px,80vw);aspect-ratio:1;translate:-50% -50%;border:1px solid #a8c1db70;border-radius:50%; }
+.boot-drawing::before,.boot-drawing::after { content:'';position:absolute;background:#a8c1db80; }
+.boot-drawing::before { left:50%;top:-25px;bottom:-25px;width:1px; }
+.boot-drawing::after { top:50%;left:-25px;right:-25px;height:1px; }
+.boot-orbit { position:absolute;inset:12%;border:1px dashed #a8c1db8c;border-radius:50%; }
+.boot-dimension { position:absolute;top:50%;font:6px/2 var(--pixel);color:#8095ae;writing-mode:vertical-rl;translate:0 -50%; }
+.boot-dimension--left { left:-45px;transform:rotate(180deg); }.boot-dimension--right { right:-45px; }
+.boot-assembly { position:absolute;left:50%;top:48%;translate:-50% -50%;transition:transform .36s cubic-bezier(.4,0,.2,1); }
+.boot-part { position:absolute;inset:0;opacity:.12;transform:translate(var(--from-x),var(--from-y)) rotate(var(--from-r));transition:transform .22s cubic-bezier(.25,1.35,.5,1),opacity .16s; }
+.boot-part.is-fitted { transform:none;opacity:1; }
+.boot-caption { position:absolute;top:calc(48% + min(240px,24vh));left:24px;right:24px;text-align:center;font:13px/1.7 Inter,Arial,sans-serif;color:#627b95; }
+.boot-progress { position:absolute;left:var(--edge);bottom:38px;width:180px; }
+.boot-phase { display:block;font:7px/1.8 var(--pixel);color:#627b95;margin-bottom:14px; }
+.loader-bar { width:100%;max-width:none;border:0;background:#bdd1e8;height:2px;padding:0; }
+.loader-bar>span { background:var(--ink);transition:none; }
+.loader-percent { position:absolute;right:var(--edge);bottom:26px;margin:0;display:flex;gap:9px;align-items:baseline;font:500 clamp(52px,8vw,110px)/1 Inter,Arial,sans-serif;letter-spacing:-.08em;font-variant-numeric:tabular-nums; }
+.loader-percent small { font-size:15px;letter-spacing:0;color:#627b95; }
+.loader-skip { left:auto;right:var(--edge);top:24px;bottom:auto;translate:none;padding:7px 0;font-size:11px; }
+.loader-skip span { margin-left:7px; }
+.loader-title,.boot-drawing,.boot-caption,.boot-progress,.loader-percent,.loader-skip { transition:opacity .22s; }
+.is-opening .boot-door--left { transform:translateX(-100%); }.is-opening .boot-door--right { transform:translateX(100%); }
+.is-opening .boot-assembly { transform:translate(var(--landing-x),var(--landing-y)) scale(var(--landing-scale)); }
+.is-opening :is(.loader-title,.boot-drawing,.boot-caption,.boot-progress,.loader-percent,.loader-skip) { opacity:0;pointer-events:none; }
+@media(max-width:600px) {
+  .loader-title { top:20%;font-size:6px; }.boot-drawing{width:75vw}.boot-dimension{display:none}
+  .boot-caption{font-size:11px;top:70%;max-width:250px;margin:auto}.boot-progress{bottom:30px;width:140px}.boot-phase{font-size:6px}.loader-percent{bottom:23px}
+}
+@media(prefers-reduced-motion:reduce) { .boot-part{transform:none}.boot-part:not(.is-fitted){opacity:0}.boot-assembly,.boot-door{transition:none} }

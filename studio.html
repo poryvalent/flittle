@@ -13,11 +13,12 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 <link rel="stylesheet" href="/destination-entry.css">
 <script type="module" src="/lib/destination-entry.js"></script>
+<link rel="stylesheet" href="/brand.css">
 </head>
 <body>
 <a class="studio-skip" href="#studio-main">Skip to content</a>
 <header class="studio-nav" data-header>
-  <a class="studio-nav__brand" href="/" aria-label="Flittle catalogue">flittle<span>®</span></a>
+  <a class="studio-nav__brand" href="/" aria-label="Flittle catalogue"><span class="flittle-wordmark" role="img" aria-label="Flittle"><span class="flittle-wordmark__letters" aria-hidden="true">fli</span><img class="flittle-wordmark__mascot" src="/assets/mascot.svg" width="354" height="361" alt="" draggable="false"><span class="flittle-wordmark__letters" aria-hidden="true">le</span></span></a>
   <a class="studio-nav__back" data-catalogue href="/">↖ <span>Catalogue</span></a>
   <nav aria-label="Flittle destinations"><a href="studio.html?view=dev-shop" data-view-link="dev-shop">Dev shop</a><a href="studio.html?view=portfolio" data-view-link="portfolio">Portfolio</a><a href="studio.html?view=connect" data-view-link="connect">Connect ↗</a></nav>
 </header>
@@ -26,7 +27,7 @@
 <noscript><section class="studio-noscript"><h1>Welcome to Flittle.</h1><p>Enable JavaScript to explore our interactive studio, or <a href="https://www.linkedin.com/company/flittle/">connect with us on LinkedIn</a>.</p></section></noscript>
 <template id="view-dev-shop">
 <section class="hero" aria-labelledby="dev-title">
-  <div class="hero__note"><div class="hero__meta"><span class="badge"><i class="badge__dot" aria-hidden="true"></i>Design + development</span><span>Flittle · Dev shop</span></div>
+  <div class="hero__note"><div class="hero__meta"><span class="badge"><i class="badge__dot" aria-hidden="true"></i>Design + development</span><span><span class="flittle-wordmark flittle-wordmark--inline" role="img" aria-label="Flittle"><span class="flittle-wordmark__letters" aria-hidden="true">fli</span><img class="flittle-wordmark__mascot" src="/assets/mascot.svg" width="354" height="361" alt="" draggable="false"><span class="flittle-wordmark__letters" aria-hidden="true">le</span></span> &middot; Dev shop</span></div>
   <h1 class="hero__lead" id="dev-title">From “what if”<br>to working software.<span>A small team. The whole build.</span></h1>
   <a class="dev-scroll" href="#os">Scroll to see how we build <span aria-hidden="true">↓</span></a></div>
 </section>
@@ -81,7 +82,7 @@
     <article class="panel" data-sq data-reveal><div class="panel__head"><h3 class="panel__title">Your build. Your keys.</h3><span class="badge badge--quiet">Handover</span></div><p class="panel__copy">The source, the accounts and the context to keep going. We agree the handover and support before launch, so you know what comes next.</p><a class="panel__link" href="studio.html?view=connect">Tell us about your project <span aria-hidden="true">↗</span></a></article>
   </div>
 </section>
-<div class="stage" data-stage aria-hidden="true"><div class="frame-head" data-frame-head><span class="badge"><i class="badge__dot"></i>Flittle</span><p class="frame-head__title">Your idea, brought together.<span>Design and development. One team.</span></p></div></div>
+<div class="stage" data-stage aria-hidden="true"><div class="frame-head" data-frame-head><span class="badge"><i class="badge__dot"></i><span class="flittle-wordmark" role="img" aria-label="Flittle"><span class="flittle-wordmark__letters" aria-hidden="true">fli</span><img class="flittle-wordmark__mascot" src="/assets/mascot.svg" width="354" height="361" alt="" draggable="false"><span class="flittle-wordmark__letters" aria-hidden="true">le</span></span></span><p class="frame-head__title">Your idea, brought together.<span>Design and development. One team.</span></p></div></div>
 </template>
 <template id="view-portfolio">  <section class="portfolio" id="work" data-screen="work" aria-labelledby="work-title">
     <canvas class="portfolio__canvas" data-orbit aria-label="Orbit of project cards; spin it with the wheel, drag to turn, click a card to read about the project"></canvas>
@@ -106,7 +107,7 @@
 <div class="focus" data-focus hidden role="dialog" aria-modal="true" aria-label="Project">
   <div class="focus__fog" aria-hidden="true"></div>
   <div class="focus__vignette" aria-hidden="true"></div>
-  <p class="focus__brand" aria-hidden="true"><span>fli</span><img class="focus__mascot" src="assets/mascot.svg" width="354" height="361" alt="" draggable="false"><span>le</span></p>
+  <p class="focus__brand" aria-hidden="true"><span class="flittle-wordmark" role="img" aria-label="Flittle"><span class="flittle-wordmark__letters" aria-hidden="true">fli</span><img class="flittle-wordmark__mascot" src="/assets/mascot.svg" width="354" height="361" alt="" draggable="false"><span class="flittle-wordmark__letters" aria-hidden="true">le</span></span></p>
   <button class="focus__close" type="button" data-focus-close data-text="Close">Close</button>
   <p class="focus__loader" data-focus-loader aria-hidden="true" hidden>+--------+</p>
   <div class="focus__col" data-focus-col></div>
@@ -118,7 +119,7 @@
 <template id="view-connect">  <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="connect">
       <div class="connect__world">
-        <div data-contact-scene><span class="connect__fallback" aria-hidden="true">FLITTLE</span></div>
+        <div data-contact-scene><span class="connect__fallback" aria-hidden="true"><span class="flittle-wordmark" role="img" aria-label="Flittle"><span class="flittle-wordmark__letters" aria-hidden="true">fli</span><img class="flittle-wordmark__mascot" src="/assets/mascot.svg" width="354" height="361" alt="" draggable="false"><span class="flittle-wordmark__letters" aria-hidden="true">le</span></span></span></div>
         <p class="connect__bubble" data-contact-bubble aria-hidden="true" hidden></p>
         <p class="sr-only" data-contact-announcement role="status" aria-live="polite" aria-atomic="true"></p>
       </div>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- All parts use the same origin so the cover and inserts can move separately. -->
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5">
+      <path d="M-1 4 4-1M0 8 8 0" stroke="#142747" stroke-width=".85" opacity=".45"/>
+    </pattern>
+    <path id="flap" d="M12 57Q11 52 17 53L66 62L79 54L174 72Q179 73 178 79L164 151Q163 157 157 156L27 131Q22 130 22 124Z"/>
+  </defs>
+  <g id="file-back">
+    <path d="M20 130 58 106 201 134 164 163Z" fill="#293953" opacity=".18" stroke="none"/>
+    <path d="M48 110V18Q48 12 54 13L104 22L116 36L182 48Q188 49 188 55V130L162 155 23 130Z" fill="var(--shade)"/>
+    <path d="M44 113V21Q44 15 50 16L100 25L113 39L178 51Q184 52 184 58V133L162 155 23 130Z" fill="var(--pale)"/>
+    <path d="m53 24 32 6m-32 0 16 3" stroke-width="2.5"/>
+    <path d="m23 130 139 25 22-22-139-26Z" fill="#314572"/>
+    <path d="m162 155 22-22 4-62-17 21Z" fill="var(--shade)"/>
+    <path d="m162 155 22-22 4-62-17 21Z" fill="url(#hatch)"/>
+  </g>
+  <g id="sheets">
+    <path d="M38 115V32L172 56V136Z" fill="#fff8df"/>
+    <path d="M32 118V37L167 62V143Z" fill="#b6c8eb"/>
+    <path d="M30 119V44L162 68V148Z" fill="#fffdf5"/>
+  </g>
+  <g id="file-front">
+    <use href="#flap" transform="translate(3 -3)" fill="var(--pale)"/>
+    <use href="#flap" fill="var(--face)"/>
+    <path d="M17 58 66 67 80 59 171 76" stroke="#fff" opacity=".7" fill="none"/>
+    <path d="m25 122 136 26-1 5-135-25Z" fill="var(--shade)" stroke="none"/>
+    <path d="m32 119 20 4m-20-9 11 2m95 21 4 1m2 0 4 1m2 0 4 1" stroke-width="2.5"/>
+    <circle cx="153" cy="83" r="4" fill="#fff9e9"/>
+  </g>
+  <g id="file-charge">
+    <use href="#flap" fill="#ffdb68"/>
+    <path d="m25 122 136 26-1 5-135-25Z" fill="#ff975e" stroke="none"/>
+  </g>
+  <!-- Die-cut emblems on the front of the five folders. -->
+  <g id="terminal">
+    <rect x="-33" y="-23" width="66" height="49" rx="5" fill="#142747"/>
+    <rect x="-35" y="-26" width="66" height="49" rx="5" fill="#fffaf0"/>
+    <path d="M-35-12H31"/>
+    <circle cx="-27" cy="-19" r="2.4" fill="#ff866c"/><circle cx="-19" cy="-19" r="2.4" fill="#ffca56"/>
+    <path d="m-9-4-11 9 11 8M7-4l11 9-11 8M3-5l-8 20" fill="none" stroke-width="4"/>
+  </g>
+  <g id="chart">
+    <path d="M-33 24V3h15v21m8 0v-33H5v33m8 0v-48h15v48M-37 25h72" fill="#fffaf0" stroke-width="3"/>
+    <path d="M-33 17h15v7h-15zm23-8H5v15h-15zM13-7h15v31H13Z" fill="#9dcaff"/>
+    <path d="m-35-8 13-11 7 3 15-16m-10 0H0v10" stroke-width="4" fill="none"/>
+  </g>
+  <g id="people">
+    <g fill="#c0a7ff">
+      <circle cx="-22" cy="-10" r="12"/><path d="M-38 15a16 16 0 0 1 32 0Z"/>
+    </g>
+    <g fill="#ff9c89">
+      <circle cx="22" cy="-10" r="12"/><path d="M6 15a16 16 0 0 1 32 0Z"/>
+    </g>
+    <path d="M-22 26a22 22 0 0 1 44 0Z" fill="#fffaf0"/>
+    <rect x="-17" y="-23" width="34" height="28" rx="10" fill="#fffaf0"/>
+    <path d="M0-23v-7"/><circle cy="-31" r="3.5" fill="#ff6d61"/>
+    <rect x="-12" y="-16" width="24" height="15" rx="6" fill="#142747"/>
+    <path d="M-5-10v3m10-3v3" stroke="#fff" stroke-width="3"/>
+  </g>
+  <g id="gallery">
+    <rect x="-29" y="-29" width="56" height="49" rx="3" transform="rotate(-14)" fill="#ffbd71"/>
+    <rect x="-29" y="-22" width="62" height="49" rx="3" fill="#fffaf0"/>
+    <path d="M-23-16h50v31h-50Z" fill="#9ad6ff"/>
+    <circle cx="15" cy="-7" r="5" fill="#ffdc75"/>
+    <path d="M-23 10-7-7 5 6l7-6 15 12v3h-50Z" fill="#ff9380"/>
+  </g>
+  <g id="mail">
+    <rect x="-33" y="-19" width="69" height="46" rx="4" fill="#142747"/>
+    <rect x="-35" y="-22" width="69" height="46" rx="4" fill="#fffaf0"/>
+    <path d="m-33 21 26-22h14l25 22" fill="#ffe5da"/>
+    <path d="M-33-20 0 7 32-20" fill="#fffaf0"/>
+    <path d="M0 14C-31-5-6-17 0-6 7-17 29-5 0 14Z" fill="#ff716e"/>
+  </g>
+  <!-- Three visible faces, an inset opening, and a separate lift-off lid. -->
+  <g id="chest">
+    <path d="M8 72 51 97 100 77 65 52Z" fill="#223958" opacity=".22" stroke="none"/>
+    <path d="M8 34 56 54V94L8 72Z" fill="var(--face)"/>
+    <path d="M56 54 92 32V72L56 94Z" fill="var(--shade)"/>
+    <path d="M56 54 92 32V72L56 94Z" fill="url(#hatch)"/>
+    <path d="M8 34 43 13 92 32 56 54Z" fill="var(--pale)"/>
+    <path d="M16 34 44 18 84 33 56 49Z" fill="#243958"/>
+    <path d="m66 56 17-10v6L66 62Z" fill="#fff8df"/>
+    <path d="m12 67 7 3m25 12 7 3m10 1 27-17" fill="none" stroke-width="1.4"/>
+  </g>
+  <g id="lid">
+    <path d="M4 27 56 48V59L4 37Z" fill="var(--face)"/>
+    <path d="M56 48 96 24V35L56 59Z" fill="var(--shade)"/>
+    <path d="M4 27 43 4 96 24 56 48Z" fill="var(--pale)"/>
+    <path d="M19 18 33 10 85 31 71 39Z" fill="#fffaf0"/>
+    <path d="m71 39 14-8v9l-14 8Z" fill="#fffaf0"/>
+    <path d="m75 36 6-3" stroke-width="1.5"/>
+  </g>
+  <path id="mystery" d="M-10-6Q-10-16 0-16T10-7Q10-2 4 1L3 5H-4V0Q-4-3 1-6 5-10 0-10-3-10-3-6ZM-4 9H3V16H-4Z"/>
+  <path id="plus" d="M-4-14H4V-4H14V4H4V14H-4V4H-14V-4H-4Z"/>
+  <path id="spark" d="M-3-15H3V-6L11-11 15-5 6 0 15 5 11 11 3 6V15H-3V6L-11 11-15 5-6 0-15-5-11-11-3-6Z"/>
+  <path id="opened" d="M-13 0-9-4-3 2 9-11 14-6-3 12Z"/>
+</svg>
