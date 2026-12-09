@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Synthetic Customers — Flittle</title>
+  <meta name="description" content="Explore your next idea with simulated audiences. Test messages, concepts and pricing, then check the important decisions with real customers.">
+  <meta name="theme-color" content="#000000">
+  <script src="/lib/entry-bootstrap.js"></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/synthetic/helvetica-neue-me.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/synthetic/style.css">
+  <script type="module" src="/lib/destination-entry.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js"></script>
+  <script type="module" src="/synthetic/main.js"></script>
+  <link rel="stylesheet" href="/destination-entry.css">
+</head>
+<body>
+  <a class="skip-link" href="#audiences">Skip to content</a>
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a class="navbar__logo" href="/?destination=synthetic" aria-label="Flittle catalogue">flittle<span>Synthetic Customers</span></a>
+      <nav class="navbar__links" aria-label="Chapters">
+        <a href="#audiences" data-chapter="0" aria-current="location">Audiences</a>
+        <a href="#ideas" data-chapter="1">Ideas</a>
+        <a href="#confidence" data-chapter="2">Confidence</a>
+      </nav>
+      <div class="navbar__actions">
+        <a class="navbar__back" href="/?destination=synthetic">Catalogue <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--primary navbar__cta" href="/panels/">Try Panels demo</a>
+        <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" inert>
+    <a href="#audiences" data-chapter="0">Audiences</a>
+    <a href="#ideas" data-chapter="1">Ideas</a>
+    <a href="#confidence" data-chapter="2">Confidence</a>
+    <a href="/?destination=synthetic">Back to catalogue ↗</a>
+    <a class="btn btn--primary" href="/panels/">Try Panels demo</a>
+  </nav>
+
+  <main class="scroll-video" id="journey" aria-label="Explore synthetic customers">
+    <video id="scrollVideo" muted playsinline preload="auto" poster="/assets/synthetic/poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="/assets/synthetic/audience-film.mp4" type="video/mp4">
+    </video>
+    <canvas id="scrollCanvas" class="scroll-canvas" aria-hidden="true"></canvas>
+    <span class="chapter-anchor" id="audiences" style="--position:0" tabindex="-1"></span>
+    <span class="chapter-anchor" id="ideas" style="--position:0.38" tabindex="-1"></span>
+    <span class="chapter-anchor" id="confidence" style="--position:0.75" tabindex="-1"></span>
+  </main>
+
+  <div class="content-overlay">
+    <section class="section-content section-content--1 active" data-section="0" aria-labelledby="audiences-title">
+      <div class="content">
+        <span class="eyebrow">01 / Synthetic customers</span>
+        <h1 id="audiences-title">Meet your audience.<br>Before you make your move.</h1>
+        <p>Explore how different customers might respond to your next idea. Start with a simulated audience, built around the people you want to reach.</p>
+        <a class="btn btn--primary" href="/panels/">Try Panels demo <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="section-content section-content--2" data-section="1" aria-labelledby="ideas-title" inert>
+      <div class="content">
+        <span class="eyebrow">02 / Explore the possibilities</span>
+        <h2 id="ideas-title">A new idea.<br>A thousand perspectives.</h2>
+        <p>Compare messages, product concepts and prices. Look beyond a single answer to see where customer segments agree—and where they don’t.</p>
+        <a class="btn btn--primary" href="/panels/#simulator">Explore the simulator <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="section-content section-content--3" data-section="2" aria-labelledby="confidence-title" inert>
+      <div class="content">
+        <span class="eyebrow">03 / Make the next move count</span>
+        <h2 id="confidence-title">Simulate possibilities.<br>Validate with people.</h2>
+        <p>Synthetic responses are a starting point, not proof of real demand. We help define the study, test the assumptions and plan what to check with real customers.</p>
+        <a class="btn btn--outline" href="/studio.html?view=connect">Build a study with us <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </div>
+
+  <div class="journey-meta" aria-hidden="true"><span data-scroll-label>Scroll to explore</span><span class="journey-track"><i></i></span><span data-chapter-count>01 — 03</span></div>
+  <div class="media-status" role="status" hidden><span data-media-message></span><button type="button" data-retry hidden>Retry animation</button></div>
+  <a class="font-credit" href="https://www.onlinewebfonts.com/fonts" target="_blank" rel="noopener">Type: Web Fonts</a>
+  <noscript><style>.section-content{position:relative;opacity:1;inset:auto;min-height:90vh;pointer-events:auto}.section-content *{opacity:1!important;transform:none!important}.content-overlay{position:absolute;height:auto;pointer-events:auto}.scroll-canvas{display:none}.section-content[inert]{display:none}</style></noscript>
+</body>
+</html>
