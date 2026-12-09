@@ -146,7 +146,7 @@ function renderStatus() {
   const stale = every ? age > every * 60e3 * 1.7 : age > 6 * 36e5;
   const ago = mins < 1 ? 'just now' : mins < 60 ? `${mins} min ago` : mins < 36 * 60 ? `${Math.round(mins / 60)} h ago` : fDay.format(now);
   $('[data-status-mini]').innerHTML = `<i class="dot${stale ? ' is-stale' : ''}"></i><span>${stale ? 'Last read' : 'Read'} <b class="num">${fTime.format(now)}</b></span>`;
-  $('[data-status]').innerHTML = `<i class="dot${stale ? ' is-stale' : ''}"></i><span>${stale ? 'Last read' : 'Read'} <b class="num">${fTime.format(now)}</b> IST<small>${ago}${stale ? ' · reads paused' : every ? ` · next ${fTime.format(now + every * 60e3)}` : ''}</small></span>`;
+  $('[data-status]').innerHTML = `<i class="dot${stale ? ' is-stale' : ''}"></i><span>${stale ? 'Last read' : 'Read'} <b class="num">${fTime.format(now)}</b> IST<small>${ago}${stale ? ' · reads paused' : !every ? '' : Date.now() > now + every * 60e3 ? ' · next read due now' : ` · next ${fTime.format(now + every * 60e3)}`}</small></span>`;
 }
 function renderBadges() {
   const fresh = lastSeen ? buildMoves(false).filter((m) => m.t > lastSeen).length : 0, open = buildAlerts().filter((a) => !dismissed.has(a.id)).length;

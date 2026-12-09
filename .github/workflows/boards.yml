@@ -8,8 +8,10 @@
 name: Read private boards
 
 on:
+  # GitHub delays or skips scheduled runs when it is busy, so it is asked every 10 minutes and a
+  # run reads only when the last read is 25 minutes old or more: a dropped slot costs 10 minutes.
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '3-59/10 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,10 +34,20 @@ jobs:
         with:
           node-version: 22
 
+      - name: Read only if the last read is 25 minutes old
+        id: due
+        run: |
+          last=$(gh release view board-data --json assets -q ".assets[] | select(.name == \"${BOARD_ID}.enc\") | .updatedAt")
+          age=$(( $(date +%s) - $(date -d "${last:-1970-01-01}" +%s) ))
+          echo "last read ${age}s ago"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$age" -lt 1500 ]; then echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+
       - name: Fetch the sealed board and its history
+        if: steps.due.outputs.go == 'yes'
         run: gh release download board-data --pattern "${BOARD_ID}.*" --dir out
 
       - name: Open the history
+        if: steps.due.outputs.go == 'yes'
         env:
           BOARD_PASSWORD: ${{ secrets.BOARD_PASSWORD }}
           BOARD_CONFIG: ${{ secrets.BOARD_CONFIG }}
@@ -43,12 +55,14 @@ jobs:
         run: node tools/board-publish.mjs unpack out "$BOARD_ID" "boards/$BOARD_ID" --require-state
 
       - name: Read the stores
+        if: steps.due.outputs.go == 'yes'
         env:
           BOARD_PASSWORD: ${{ secrets.BOARD_PASSWORD }}
         # exit 1 is a read skipped because a store did not answer: the skip is still recorded
         run: node tools/board-snapshot.mjs "boards/$BOARD_ID" --quiet || [ $? -eq 1 ]
 
       - name: Publish the sealed board and history
+        if: steps.due.outputs.go == 'yes'
         env:
           BOARD_PASSWORD: ${{ secrets.BOARD_PASSWORD }}
         run: |
