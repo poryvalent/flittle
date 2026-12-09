@@ -1,11 +1,11 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#E3EEFB">
-  <meta name="description" content="A studio you can drive around. Explore Flittle’s Dev Shop, Quantitative Analysis, Synthetic Customers, portfolio and contact.">
-  <title>Flittle — Pick a folder</title>
+  <meta name="theme-color" content="#e3eefb">
+  <meta name="description" content="Flittle builds software, uncovers useful signals, and explores ideas with synthetic customers. Come take a look around our studio.">
+  <title>Flittle — A little curiosity goes a long way</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://images.higgs.ai" crossorigin>
   <link rel="preload" href="/assets/rover/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,47 +13,87 @@
 </head>
 <body>
   <main class="hub" id="hub" aria-labelledby="hub-title">
-    <header class="hub-title"><h1 id="hub-title">FLITTLE</h1><p>WALK OVER A FOLDER OR CLICK</p></header>
-    <nav class="folders" aria-label="Flittle catalogue">
-      <a class="folder folder--dev" href="/studio.html?view=dev-shop" data-folder="dev-shop" data-color="0">
-        <span class="art" aria-hidden="true"><span class="folder-fallback"></span><span class="folder-sprite"></span><span class="folder-fill"><span class="folder-fallback"></span></span></span>
-        <span class="folder-label">Dev Shop</span>
+    <section class="hero" id="hero" aria-labelledby="hub-title">
+      <header class="hero-nav">
+        <span class="studio-note"><span class="status-dot" aria-hidden="true"></span> A small, curious technology studio.</span>
+        <button class="reset-playground" type="button" data-reset-playground>Reset playground <span aria-hidden="true">↻</span></button>
+      </header>
+      <div class="hero-copy">
+        <p class="eyebrow">BIG IDEAS. LITTLE DETAILS.</p>
+        <h1 id="hub-title">flittle<span class="wordmark-star" aria-hidden="true">✳</span></h1>
+        <p class="hero-description">We build software, uncover useful signals,<br class="desktop-break"> and test ideas with synthetic customers.</p>
+      </div>
+      <div class="playground-floor" aria-hidden="true">
+        <span class="floor-cross floor-cross--one">+</span><span class="floor-cross floor-cross--two">+</span>
+        <span class="floor-cross floor-cross--three">+</span><span class="floor-cross floor-cross--four">+</span>
+        <span class="floor-route"></span>
+      </div>
+      <div class="crate crate--peach" data-crate data-x=".16" data-y=".65" data-secret="A little outside-the-box thinking." aria-hidden="true"><span class="crate-face"><span>?</span></span><span class="crate-prize">✦</span></div>
+      <div class="crate crate--blue" data-crate data-x=".32" data-y=".80" data-secret="Good things start with hello." aria-hidden="true"><span class="crate-face"><span>+</span></span><span class="crate-prize">♡</span></div>
+      <div class="crate crate--yellow" data-crate data-x=".72" data-y=".76" data-secret="Fresh ideas, delivered." aria-hidden="true"><span class="crate-face"><span>?</span></span><span class="crate-prize">✿</span></div>
+      <div class="crate crate--lavender" data-crate data-x=".86" data-y=".57" data-secret="Stay a little curious." aria-hidden="true"><span class="crate-face"><span>✳</span></span><span class="crate-prize">⚡</span></div>
+      <p class="robot-greeting" aria-hidden="true">go on, bump into something<span>↓</span></p>
+      <a class="catalogue-cta" href="#catalogue" data-to-catalogue>
+        <span><strong>Explore the catalogue</strong><small>Five ways to work with us</small></span>
+        <span class="catalogue-cta__arrow" aria-hidden="true">↓</span>
       </a>
-      <a class="folder folder--quant" href="/quantitative/" data-folder="quantitative" data-color="1">
-        <span class="art" aria-hidden="true"><span class="folder-fallback"></span><span class="folder-sprite"></span><span class="folder-fill"><span class="folder-fallback"></span></span></span>
-        <span class="folder-label">Quantitative<br>Analysis</span>
-      </a>
-      <a class="folder folder--synthetic" href="/synthetic/" data-folder="synthetic" data-color="2">
-        <span class="art" aria-hidden="true"><span class="folder-fallback"></span><span class="folder-sprite"></span><span class="folder-fill"><span class="folder-fallback"></span></span></span>
-        <span class="folder-label">Synthetic<br>Customers</span>
-      </a>
-      <a class="folder folder--portfolio" href="/studio.html?view=portfolio" data-folder="portfolio" data-color="1">
-        <span class="art" aria-hidden="true"><span class="folder-fallback"></span><span class="folder-sprite"></span><span class="folder-fill"><span class="folder-fallback"></span></span></span>
-        <span class="folder-label">Portfolio</span>
-      </a>
-      <a class="folder folder--connect" href="/studio.html?view=connect" data-folder="connect" data-color="0">
-        <span class="art" aria-hidden="true"><span class="folder-fallback"></span><span class="folder-sprite"></span><span class="folder-fill"><span class="folder-fallback"></span></span></span>
-        <span class="folder-label">Connect<br>with us</span>
-      </a>
-    </nav>
+    </section>
+    <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title" tabindex="-1">
+      <header class="catalogue-title">
+        <p class="eyebrow">THE CATALOGUE / 05 FOLDERS</p>
+        <h2 id="catalogue-title">Where shall we go?</h2>
+        <p>Pick a folder. I’ll take you there.</p>
+      </header>
+      <nav class="folders" aria-label="Flittle catalogue">
+        <a class="folder folder--dev" href="/studio.html?view=dev-shop" data-folder="dev-shop" data-color="0">
+          <span class="folder-number" aria-hidden="true">01</span>
+          <span class="art" aria-hidden="true"><span class="folder-fallback"></span><span class="folder-sprite"></span><span class="folder-fill"><span class="folder-fallback"></span></span></span>
+          <span class="folder-label">Dev Shop</span><span class="folder-caption">Make something work.</span>
+        </a>
+        <a class="folder folder--quant" href="/quantitative/" data-folder="quantitative" data-color="1">
+          <span class="folder-number" aria-hidden="true">02</span>
+          <span class="art" aria-hidden="true"><span class="folder-fallback"></span><span class="folder-sprite"></span><span class="folder-fill"><span class="folder-fallback"></span></span></span>
+          <span class="folder-label">Quantitative<br>Analysis</span><span class="folder-caption">Find the useful signal.</span>
+        </a>
+        <a class="folder folder--synthetic" href="/synthetic/" data-folder="synthetic" data-color="2">
+          <span class="folder-number" aria-hidden="true">03</span>
+          <span class="art" aria-hidden="true"><span class="folder-fallback"></span><span class="folder-sprite"></span><span class="folder-fill"><span class="folder-fallback"></span></span></span>
+          <span class="folder-label">Synthetic<br>Customers</span><span class="folder-caption">Explore the what-ifs.</span>
+        </a>
+        <a class="folder folder--portfolio" href="/studio.html?view=portfolio" data-folder="portfolio" data-color="1">
+          <span class="folder-number" aria-hidden="true">04</span>
+          <span class="art" aria-hidden="true"><span class="folder-fallback"></span><span class="folder-sprite"></span><span class="folder-fill"><span class="folder-fallback"></span></span></span>
+          <span class="folder-label">Portfolio</span><span class="folder-caption">A few things we’ve made.</span>
+        </a>
+        <a class="folder folder--connect" href="/studio.html?view=connect" data-folder="connect" data-color="0">
+          <span class="folder-number" aria-hidden="true">05</span>
+          <span class="art" aria-hidden="true"><span class="folder-fallback"></span><span class="folder-sprite"></span><span class="folder-fill"><span class="folder-fallback"></span></span></span>
+          <span class="folder-label">Connect<br>with us</span><span class="folder-caption">It starts with a hello.</span>
+        </a>
+      </nav>
+      <a class="back-to-playground" href="#hero" data-to-hero>↑ Back to the playground</a>
+      <span class="catalogue-bottom-note" aria-hidden="true">A LITTLE CURIOSITY GOES A LONG WAY.</span>
+    </section>
     <div class="rover spr" aria-hidden="true">
       <svg class="robot-fallback" viewBox="0 0 80 90" shape-rendering="crispEdges"><path fill="#10223f" d="M37 2h6v17h15v5h8v40h7v20H7V64h7V24h8v-5h15z"/><path fill="#ff8a3d" d="M34 0h12v9H34z"/><path fill="#fff" d="M20 25h40v33H20zM24 62h32v14H24z"/><path fill="#5b9bea" d="M26 33h28v15H26z"/><path fill="#10223f" d="M30 36h5v7h-5zM46 36h5v7h-5z"/><path fill="#8aa8c6" d="M11 69h9v4h-9zM11 77h9v4h-9zM60 69h9v4h-9zM60 77h9v4h-9z"/></svg>
     </div>
-    <p class="key-hint"><span class="desktop-hint">WASD OR ARROW KEYS TO MOVE</span><span class="touch-hint">DRIVE WITH THE ARROWS<br>OR TAP A FOLDER</span></p>
+    <span class="ground-target" aria-hidden="true"></span>
+    <p class="discovery-toast" role="status" aria-live="polite" hidden><span data-discovery-text></span><small data-discovery-count></small></p>
+    <p class="key-hint"><span class="desktop-hint"><kbd>W</kbd><span class="key-row"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span class="hint-caption">Move around<br><span>or click the ground</span></span></span><span class="touch-hint">TAP THE GROUND<br>TO TAKE A LITTLE WALK</span></p>
     <div class="dpad" role="group" aria-label="Drive the robot">
       <button type="button" data-drive="ArrowUp" aria-label="Drive up" aria-pressed="false">▲</button>
       <button type="button" data-drive="ArrowLeft" aria-label="Drive left" aria-pressed="false">◀</button>
       <button type="button" data-drive="ArrowRight" aria-label="Drive right" aria-pressed="false">▶</button>
       <button type="button" data-drive="ArrowDown" aria-label="Drive down" aria-pressed="false">▼</button>
     </div>
-    <p class="asset-notice" hidden>Some artwork couldn’t load. Every folder still works. <button type="button" data-retry-art>Retry artwork</button></p>
+    <p class="asset-notice" hidden>Some artwork couldn’t load. You can still explore. <button type="button" data-retry-art>Retry artwork</button></p>
   </main>
-  <section class="loader" id="loader" hidden aria-label="Loading the catalogue">
-    <div class="loader-content"><p class="loader-title">LOADING</p><div class="loader-bar" role="progressbar" aria-label="Catalogue artwork" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><p class="loader-percent" aria-hidden="true">0%</p><div class="loader-rover spr" aria-hidden="true"></div></div>
-    <button class="loader-skip" type="button">Skip to catalogue ↗</button>
+  <section class="loader" id="loader" hidden aria-label="Loading Flittle">
+    <div class="loader-content"><p class="loader-title">A LITTLE MOMENT</p><div class="loader-bar" role="progressbar" aria-label="Playground artwork" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><p class="loader-percent" aria-hidden="true">0%</p><div class="loader-rover spr" aria-hidden="true"></div></div>
+    <button class="loader-skip" type="button">Start exploring ↗</button>
   </section>
   <p class="sr-only" role="status" aria-live="polite" data-status></p>
-  <noscript><p class="noscript">Click a folder to explore. Keyboard driving needs JavaScript.</p></noscript>
+  <noscript><p class="noscript">Scroll down and choose a folder to explore. Driving the robot needs JavaScript.</p></noscript>
   <script type="module" src="/lib/rover-hub.js"></script>
 </body>
 </html>
