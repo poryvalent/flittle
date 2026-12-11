@@ -102,6 +102,48 @@ assert.equal(video.currentTime,0);
 video.error=true;
 video.dispatchEvent(new Event('error'));
 assert.equal(get('[data-retry]').hidden,false);
+
+// A warm media cache invokes metadata/firstFrame synchronously during module
+// initialization. Exercise that path as well as the cold poster-only path,
+// including a restored chapter position while the shared entrance is active.
+for (const readyState of [0,1,2]) for (const scrollY of [0,2000]) {
+  const startupNodes=new Map();
+  const query=key=>{
+    if(!startupNodes.has(key))startupNodes.set(key,element());
+    return startupNodes.get(key);
+  };
+  const startupPanels=[element(),element(),element()];
+  const startupDocument=Object.assign(element(),{
+    documentElement:element(),body:element(),hidden:false,querySelector:query,
+    querySelectorAll:key=>key==='[data-section]'?startupPanels:[],
+  });
+  const startupVideo=Object.assign(query('#scrollVideo'),{
+    readyState,duration:7.58,currentTime:0,paused:true,
+    pause(){this.paused=true},load(){},
+  });
+  Object.assign(query('.scroll-video'),{offsetTop:0,offsetHeight:5000});
+  const startupEvents=element();
+  let startupFrame,readyEvents=0;
+  startupEvents.addEventListener('flittle:destination-ready',()=>readyEvents++);
+  const startup={
+    document:startupDocument,innerHeight:1000,innerWidth:1200,scrollY,
+    matchMedia:()=>Object.assign(element(),{matches:false}),
+    addEventListener:startupEvents.addEventListener.bind(startupEvents),
+    dispatchEvent:startupEvents.dispatchEvent.bind(startupEvents),CustomEvent,
+    requestAnimationFrame:fn=>{startupFrame=fn;return 1},
+    cancelAnimationFrame:()=>{startupFrame=null},setTimeout:()=>1,clearTimeout(){},
+    __flittleEntry:{view:'synthetic',phase:'assembling'},
+  };
+  startup.window=startup;
+  vm.runInNewContext(readFileSync(new URL('../synthetic/main.js',import.meta.url),'utf8'),startup);
+  assert.equal(startupDocument.documentElement.dataset.pageReady,'true');
+  assert.equal(readyEvents,1);
+  assert.equal(startup.__flittleSynthetic.state().sectionIndex,scrollY?1:0);
+  assert.equal(startup.__flittleSynthetic.state().mediaReady,readyState>=2);
+  assert.equal(startup.__flittleEntry.phase,'assembling','media startup must not cancel the entrance');
+  startupFrame?.(0);
+  assert.equal(startupVideo.currentTime,readyState>=2&&scrollY?3.75:0);
+}
 for(const size of ['mobile','desktop']){
   const data=readFileSync(new URL('../assets/synthetic/scroll-'+size+'.mp4',import.meta.url));
   assert(data.indexOf('moov')>0 && data.indexOf('moov')<data.indexOf('mdat'));
@@ -111,4 +153,4 @@ for(const size of ['mobile','desktop']){
   assert(count>=30);
   for(let i=1;i<count;i++) assert(data.readUInt32BE(pos+12+i*4)-data.readUInt32BE(pos+8+i*4)<=6);
 }
-console.log('Passed framing, scroll distance, easing, reversal, chapter visibility, seek coalescing, reduced motion, failure, fast-start and keyframe checks.');
+console.log('Passed cold/cached startup, framing, scroll distance, easing, reversal, chapter visibility, seek coalescing, reduced motion, failure, fast-start and keyframe checks.');

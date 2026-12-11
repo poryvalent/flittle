@@ -461,51 +461,6 @@ body.is-long .atlas #close {
   transform: none;
   pointer-events: auto;
 }
-.atlas .curtain {
-  position: fixed;
-  z-index: 30;
-  inset: 0;
-  pointer-events: none;
-  opacity: 1;
-  transition: opacity 1.3s var(--in-out);
-}
-.atlas .curtain:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #070919;
-  transition: opacity 1s var(--in-out);
-}
-.atlas .curtain .line {
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  width: 96px;
-  height: 1px;
-  transform: translateX(-50%);
-  background: rgba(244, 238, 228, 0.16);
-  opacity: 0;
-  animation: atlas-line 0.6s var(--out) 0.3s forwards;
-}
-.atlas #lineFill {
-  display: block;
-  height: 100%;
-  background: rgba(244, 238, 228, 0.72);
-  transform-origin: left;
-  transform: scaleX(0.06);
-  transition: transform 0.6s var(--out);
-}
-body.is-opening .atlas .curtain:before {
-  opacity: 0;
-}
-body.is-ready .atlas .curtain {
-  opacity: 0;
-}
-@keyframes atlas-line {
-  to {
-    opacity: 1;
-  }
-}
 .atlas #plain {
   position: absolute;
   width: 1px;
@@ -901,7 +856,6 @@ html.calm .atlas .atlas-project-spread.is-previous {
 body.atlas-fallback .atlas #room,
 body.atlas-fallback .atlas .vignette,
 body.atlas-fallback .atlas .grain,
-body.atlas-fallback .atlas .curtain,
 body.atlas-fallback .atlas .atlas-mark,
 body.atlas-fallback .atlas .views {
   display: none;
@@ -971,20 +925,13 @@ body.atlas-fallback .atlas #plain {
   .atlas #close,
   .atlas #close svg,
   .atlas #cursorTag i,
-  .atlas #inHint,
-  .atlas .curtain,
-  .atlas .curtain:before,
-  .atlas .curtain .line {
+  .atlas #inHint {
     transition: none;
     animation: none;
-  }
-  .atlas .curtain .line {
-    opacity: 1;
   }
 }
 html.calm .atlas #close,
 html.calm .atlas #cursorTag i,
-html.calm .atlas #inHint,
-html.calm .atlas .curtain {
+html.calm .atlas #inHint {
   transition: none;
 }

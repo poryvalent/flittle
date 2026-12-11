@@ -26,10 +26,19 @@ let renderer, system, post, raf = 0, disposed = false, ready = false;
 let width = innerWidth, height = innerHeight, dpr = Math.min(devicePixelRatio, coarse ? 1.25 : 1.5);
 let starts = [], lengths = [], maxScroll = 1;
 let elapsed = 0, lastTime = 0, introStart = 0, currentY = 0, currentScene = -1;
+let sharedEntryRevealed = ['assembling', 'revealing', 'complete'].includes(window.__flittleEntry?.phase);
 let pointer = { x: 0, y: 0, roll: 0, drag: 0 }, aim = { x: 0, y: 0 }, lagX = 0, pointerDown = false;
 let soundContext, soundGain, soundOn = false, soundSource, soundLfo;
-// Start the scene's own camera entrance as its catalogue curtain opens.
-on(window, 'flittle:entry-reveal', () => { introStart = performance.now(); });
+// The cursor assembly needs the live opening copy in its final position.
+// Keep that position after handoff instead of replaying the camera entrance.
+on(window, 'flittle:entry-reveal', () => {
+  sharedEntryRevealed = true;
+  introStart = performance.now() - 3000;
+  if (!ready || body.classList.contains('simple')) return;
+  const index = Math.max(0, currentScene);
+  setCopy(index, sceneProgress(index, currentY), 1);
+  cue.style.opacity = currentY < height * .45 ? '1' : '0';
+});
 
 function setMenu(open) {
   menu.hidden = !open; toggle.setAttribute('aria-expanded', String(open));
@@ -197,13 +206,14 @@ async function boot() {
     }
     system.worlds[0].update(0, 0, .016, pointer, 0);
     post.render(system.worlds[0], null, -1, 0, 0, .016);
-    ready = true; introStart = performance.now(); currentY = scrollY; loading.classList.add('is-ready');
+    ready = true; introStart = performance.now() - (sharedEntryRevealed ? 3000 : 0); currentY = scrollY; loading.classList.add('is-ready');
     root.dataset.pageReady = 'true'; raf = requestAnimationFrame(frame);
     const unlock = () => { root.style.overflow = ''; if (location.hash === '#tools') jump(3, true); else if (location.hash) { const i = chapters.findIndex(s => `#${s.id}` === location.hash); if (i >= 0) jump(i); } };
     if (root.classList.contains('entry-enhanced')) {
       loading.hidden = true;
       root.style.overflow = '';
-      on(window, 'flittle:entry-complete', unlock, { once: true });
+      if (window.__flittleEntry?.phase === 'complete') unlock();
+      else on(window, 'flittle:entry-complete', unlock, { once: true });
     } else {
       setTimeout(() => { loading.hidden = true; }, 850);
       setTimeout(unlock, 1600);
