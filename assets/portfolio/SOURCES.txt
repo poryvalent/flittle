@@ -1,0 +1,33 @@
+Portfolio notebook study
+
+Scene specification supplied by the user in the December 11 attachment.
+Three.js 0.160.0 and RoundedBoxGeometry
+https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js
+https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js
+MIT license in vendor/LICENSE-three.txt.
+
+Inter variable Latin font, supplied specification URL
+https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2
+SIL Open Font License in LICENSE-Inter.txt.
+
+Project descriptions and destinations are taken from lib/projects.js. The shelf contains seven unique notebooks, with one notebook for each project. Book art uses the original local project screenshots in assets/work/. Every device opens project details in a static HTML reader with the complete image, readable text and available links.
+
+The Lawit.ai platform description and the claim of use by 50+ law firms across Delhi NCR were supplied by the user. The remaining existing project descriptions and links have been preserved.
+
+New screenshot provenance
+
+assets/work/lawyer-management-crm.png
+Original screenshot 2 supplied by the user in the December 11, 2026 portfolio update. It shows the intellectual-property firm's internal dashboard with document generation, mail merge, email, clients, billing and invoices. Copied without image edits.
+Dimensions 1898 x 772 pixels.
+SHA-256 c4b51ae25ec84851aacf76e653483faa35a0f67bc62562f67cab9a80bfb3defe
+
+assets/work/hotel-management-crm.png
+Original screenshot 3 supplied by the user in the same December 11, 2026 update. It shows an internal team-management calendar with workspace, follow-ups, replies, tasks and team navigation. The descriptive portfolio title is Work Management Platform, based on the visible features and standard work-management terminology. The screenshot alone does not establish sales-specific functionality. The original asset filename is retained. Copied without image edits.
+Dimensions 1888 x 685 pixels.
+SHA-256 a4fff023648eaf607baaf0f19fc96d32269a2f1ea11024184506e3e1ae1313d4
+
+The two new private-project descriptions use the user's project context and visible interface capabilities. Their client names and access links are omitted under NDA.
+
+Naming reference for Work Management Platform, reviewed December 11, 2026
+https://help.asana.com/s/article/how-asana-works?language=en_US
+This source describes work management through tasks, team collaboration and calendar views. It informs the portfolio category, without attributing Asana-specific features to the project.
