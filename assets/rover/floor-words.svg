@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 915 545" width="915" height="545" fill-rule="evenodd" stroke="#14243b" stroke-width="1.85" stroke-linejoin="round">
-  <title>Track markets. Model audiences. Build softwares.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1026 545" width="1026" height="545" fill-rule="evenodd" stroke="#14243b" stroke-width="1.85" stroke-linejoin="round">
+  <title>Track markets. Model audiences. Engineer solutions.</title>
   <!-- Inter Bold outlines projected onto the 1:0.61 tile axes, with 19 units of depth. -->
   <defs>
     <pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4" stroke="none">
@@ -91,6 +91,11 @@
     <path fill="none" d="M42.73 -26.06V-7.06M54.12 -33.01V-14.01M19.03 -70.17V-52.71M8.08 -63.49V-47.24M37.94 -35.44V-27.78M-8.52 -53.36V-36.55M-18.88 -47.04V-30.61M10.55 -18.63V-10.18M-35.51 -36.9V-26.39M-46.43 -30.24V-11.24M14.45 -8.81V10.19M25.85 -15.77V3.23M-1.69 -42.82V-29.64"/>
     <path fill="#fffdf5" d="M-1.69 -42.82L10.39 -37.7L42.73 -26.06L54.12 -33.01L19.03 -70.17L8.08 -63.49L26.35 -45.52L37.94 -35.44L22.49 -41.91L-8.52 -53.36L-18.88 -47.04L-0.14 -28.11L10.55 -18.63L-4.81 -25.27L-35.51 -36.9L-46.43 -30.24L14.45 -8.81L25.85 -15.77L6.73 -35.55L3.1 -38.88Z"/>
   </g>
+  <g id="G">
+    <path fill="url(#hatch)" d="M-25.23 -43.86L-27.78 -41.78L-29.82 -39.57L-31.32 -37.23L-32.29 -34.79L-32.68 -32.3L-32.68 -12.47L-32.48 -10.78L-32.02 -9.08L-31.3 -7.36L-30.3 -5.64L-29.01 -3.95L-27.43 -2.28L-23.4 0.98L-19.68 3.33L-15.81 5.32L-11.84 6.95L-9.14 7.82L-5.01 8.82L-0.84 9.45L3.29 9.72L7.38 9.62L11.44 9.16L15.4 8.34L19.19 7.17L22.81 5.65L26.26 3.77L29.04 1.88L31.35 -0.08L33.7 -2.83L35.18 -5.71L35.59 -7.16L35.77 -8.62L35.72 -29.08L34.93 -32L33.72 -34.16L31.96 -36.26L28.74 -38.94L20.74 -43.92L13.38 -39.43L13.38 -47.82L8.44 -49.61L5.43 -50.3L2.3 -50.74L-1.68 -50.94L-4.93 -50.84L-8.17 -50.48L-12.15 -49.71L-16.05 -48.56L-19.02 -47.38L-22.55 -45.58ZM-2.47 -18.84L-6.69 -20.43L-10.72 -22.56L-7.93 -23.36L-4.96 -23.75L-1.97 -23.71L0.72 -23.32L0.72 -18.07Z"/>
+    <path fill="none" d="M3.23 -41.62V-33.24M13.38 -47.82V-39.43M20.74 -43.92V-31.75M0.72 -31.71V-18.07M8.27 -27.1V-17.68M18.6 -33.4V-21.41"/>
+    <path fill="#fffdf5" d="M18.6 -33.4L20.88 -31.62L21.77 -30.58L22.39 -29.5L22.82 -27.66L22.72 -26.55L22.33 -25.42L21.68 -24.29L20.74 -23.19L18.04 -21.03L14.83 -19.32L11.26 -18.16L8.19 -17.67L5.01 -17.58L1.74 -17.89L-1.62 -18.6L-5.01 -19.72L-8.38 -21.25L-11.73 -23.19L-14.58 -25.24L-16.26 -26.79L-17.91 -28.86L-18.88 -30.9L-19.19 -32.38L-19.12 -33.84L-18.48 -35.72L-17.59 -37.05L-15.89 -38.71L-13.89 -40.07L-11.5 -41.26L-9.38 -42L-6.83 -42.56L-4.22 -42.78L-1.59 -42.68L1.02 -42.25L3.23 -41.62L13.38 -47.82L9.18 -49.4L5.43 -50.3L1.51 -50.81L-3.3 -50.92L-8.97 -50.36L-14.5 -49.07L-19.75 -47.05L-24.26 -44.52L-27.78 -41.78L-29.82 -39.57L-30.88 -38.02L-31.71 -36.43L-32.29 -34.79L-32.62 -33.14L-32.68 -31.47L-32.48 -29.78L-31.69 -27.22L-30.3 -24.64L-29.01 -22.95L-25.56 -19.64L-23.4 -18.02L-19.68 -15.67L-14.5 -13.09L-11.84 -12.05L-7.77 -10.8L-5.01 -10.18L-0.84 -9.55L3.29 -9.28L6.02 -9.3L11.44 -9.84L15.4 -10.66L19.19 -11.83L22.81 -13.35L26.26 -15.23L29.87 -17.76L32.63 -20.44L34.55 -23.26L35.59 -26.16L35.77 -27.62L35.72 -29.08L34.93 -32L33.72 -34.16L31.96 -36.26L29.64 -38.28L27.79 -39.6L20.74 -43.92L0.72 -31.71L8.27 -27.1Z"/>
+  </g>
   </defs>
   <g id="track-markets">
     <use href="#S" transform="translate(630 56.61)"/>
@@ -122,20 +127,23 @@
     <use href="#O" transform="translate(210.17 424.95)"/>
     <use href="#M" transform="translate(145.6 464.33)"/>
   </g>
-  <g id="build-softwares">
-    <use href="#S" transform="translate(874.38 132.02)"/>
-    <use href="#E" transform="translate(831.31 158.29)"/>
-    <use href="#R" transform="translate(784.94 186.57)"/>
-    <use href="#A" transform="translate(732.53 218.55)"/>
-    <use href="#W" transform="translate(660.94 262.21)"/>
-    <use href="#T" transform="translate(613.84 290.95)"/>
-    <use href="#F" transform="translate(572.12 316.4)"/>
-    <use href="#O" transform="translate(518.28 349.24)"/>
-    <use href="#S" transform="translate(472.05 377.44)"/>
-    <use href="#D" transform="translate(397.4 422.97)"/>
-    <use href="#L" transform="translate(357.1 447.56)"/>
-    <use href="#I" transform="translate(335.54 460.71)"/>
-    <use href="#U" transform="translate(284.29 491.97)"/>
-    <use href="#B" transform="translate(237.6 520.45)"/>
+  <g id="engineer-solutions">
+    <use href="#S" transform="translate(985.37 64.31)"/>
+    <use href="#N" transform="translate(932.05 96.84)"/>
+    <use href="#O" transform="translate(878.22 129.67)"/>
+    <use href="#I" transform="translate(856.66 142.82)"/>
+    <use href="#T" transform="translate(809.56 171.56)"/>
+    <use href="#U" transform="translate(758.3 202.82)"/>
+    <use href="#L" transform="translate(718 227.41)"/>
+    <use href="#O" transform="translate(664.16 260.25)"/>
+    <use href="#S" transform="translate(617.93 288.45)"/>
+    <use href="#R" transform="translate(547.57 331.37)"/>
+    <use href="#E" transform="translate(504.49 357.65)"/>
+    <use href="#E" transform="translate(461.42 383.92)"/>
+    <use href="#N" transform="translate(408.1 416.45)"/>
+    <use href="#I" transform="translate(386.54 429.6)"/>
+    <use href="#G" transform="translate(334 461.65)"/>
+    <use href="#N" transform="translate(280.68 494.17)"/>
+    <use href="#E" transform="translate(237.6 520.45)"/>
   </g>
 </svg>

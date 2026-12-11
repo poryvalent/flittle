@@ -3,6 +3,9 @@ import {readFileSync} from 'node:fs';
 import {animateCatalogue} from '../lib/rover-catalogue.js';
 
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const hub=readFileSync(new URL('../lib/rover-hub.js',import.meta.url),'utf8');
+assert(!html.includes('back-to-playground'),'the removed playground link stays absent');
+assert(!hub.includes('data-to-hero'),'the removed link has no startup listener');
 const letters=[...html.matchAll(/class="catalogue-block">.*?<text[^>]*>(.)<\/text>/g)];
 assert.equal(letters.map(match=>match[1]).join(''),'CATALOGUE');
 let observe, pending;
