@@ -1,0 +1,17 @@
+{
+  "reference": "Planet Jumping — supplied recreation prompt",
+  "media": {
+    "mars.mp4": "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/3c83091e-4046-4fd6-adbb-2edb728be79a.mp4",
+    "earth.mp4": "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4",
+    "venus.mp4": "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b30f64d9-1637-477a-83df-d0fc6461a422.mp4",
+    "arrival.mp4": "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/5fc5651c-3b5d-4171-b507-87f7e635d1b4.mp4",
+    "mercury.jpg": "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/d6fb8b6b-c15e-4aaa-9cf7-45bbb5e33372.jpg"
+  },
+  "posters": "mars.jpg, earth.jpg, venus.jpg and arrival.jpg are frames extracted at 1.5 seconds from their corresponding supplied films.",
+  "displayFont": {
+    "family": "Barlow Condensed",
+    "weight": 600,
+    "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873_3E.ttf",
+    "license": "OFL.txt"
+  }
+}

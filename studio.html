@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06070a">
+<title>Flittle — Studio</title>
+<meta name="description" content="Explore Flittle’s development studio, selected projects and playful place to connect.">
+<script src="/lib/entry-bootstrap.js"></script>
+<link rel="icon" href="assets/mascot.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;800;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="contact.css"><link rel="stylesheet" href="portfolio-mobile.css"><link rel="stylesheet" href="studio.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<link rel="stylesheet" href="/destination-entry.css">
+<script type="module" src="/lib/destination-entry.js"></script>
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/portfolio-atlas.css">
+</head>
+<body>
+<a class="studio-skip" href="#studio-main">Skip to content</a>
+<header class="studio-nav" data-header>
+  <a class="site-back" data-catalogue href="/" aria-label="Back to catalogue"><span aria-hidden="true">←</span> Back</a>
+  <nav aria-label="Flittle destinations"><a href="studio.html?view=dev-shop" data-view-link="dev-shop">Dev shop</a><a href="studio.html?view=portfolio" data-view-link="portfolio">Portfolio</a><a href="studio.html?view=connect" data-view-link="connect">Connect ↗</a></nav>
+</header>
+<div class="studio-status" data-studio-status role="status" aria-live="polite"><i aria-hidden="true"></i><span data-studio-message>Opening your destination</span><button type="button" data-studio-retry hidden>Retry ↻</button></div>
+<main id="studio-main" tabindex="-1"></main>
+<noscript><section class="studio-noscript"><h1>Welcome to Flittle.</h1><p>Enable JavaScript to explore our interactive studio, or <a href="https://www.linkedin.com/company/flittle/">connect with us on LinkedIn</a>.</p></section></noscript>
+<template id="view-dev-shop">
+<section class="hero" aria-labelledby="dev-title">
+  <div class="hero__note"><div class="hero__meta"><span class="badge"><i class="badge__dot" aria-hidden="true"></i>Design + development</span><span>Dev shop</span></div>
+  <h1 class="hero__lead" id="dev-title">From “what if”<br>to working software.<span>A small team. The whole build.</span></h1>
+  <a class="dev-scroll" href="#os">Scroll to see how we build <span aria-hidden="true">↓</span></a></div>
+</section>
+  <section class="os" id="os" data-screen="os" aria-labelledby="os-title">
+    <h2 class="sr-only" id="os-title">From a first idea to a working product.</h2>
+    <div class="os__pin">
+      <figure class="ow ow--img ow--img-b" data-at=".42" data-drift="12" data-sq><img class="ph" src="assets/scene/engineers.webp" alt="" width="640" height="430" decoding="async" data-sq><figcaption>Design <span>+ Build</span></figcaption></figure>
+      <figure class="ow ow--img ow--img-c" data-at=".48" data-drift="16" data-sq><img class="ph" src="assets/scene/launches.webp" alt="" width="640" height="430" decoding="async" data-sq><figcaption>Working releases <span>↗</span></figcaption></figure>
+      <div class="ow ow--add" data-at=".50" data-drift="18" data-sq><span>New request</span><span class="lkey" data-sq aria-hidden="true"><i class="plus"></i></span></div>
+      <div class="ow ow--tools" data-at=".40" data-drift="9" data-sq>
+        <span class="lchip" data-sq>Plan<kbd data-sq>⌘S</kbd></span>
+        <span class="lchip" data-sq>Build<kbd data-sq>⌘T</kbd></span>
+        <span class="lchip" data-sq>Refine<kbd data-sq>D</kbd></span>
+      </div>
+      <article class="ow ow--chart" data-at=".46" data-drift="14" data-sq>
+        <div class="ow__head"><span>Build progress</span><span class="ow__up">Example</span></div>
+        <div class="minibars" aria-hidden="true"><i style="--h:46"></i><i style="--h:62"></i><i style="--h:34"></i><i style="--h:28"></i><i style="--h:74"></i><i style="--h:58"></i><i class="now" style="--h:66"></i></div>
+        <div class="minibars__axis"><span>Plan</span><span>Launch</span></div>
+      </article>
+      <div class="ow ow--composer" data-at=".58" data-drift="6" data-sq>
+        <p class="composer__text" data-type="Turn this manual workflow into a product my team can use."><span data-typed>Ask flittle anything…</span><i class="caret-text" aria-hidden="true"></i></p>
+        <div class="composer__bar">
+          <span class="lkey" data-sq aria-hidden="true"><i class="plus"></i></span>
+          <span class="lchip" data-sq>Brief</span>
+          <span class="lchip" data-sq>Codebase</span>
+          <span class="composer__end">
+            <span class="lkey" data-sq aria-hidden="true"><i class="mic"></i></span>
+            <span class="lkey lkey--send" data-sq aria-hidden="true"><i class="arrow arrow--up"></i></span>
+          </span>
+        </div>
+        <i class="composer__glow" aria-hidden="true"></i>
+      </div>
+      <div class="ow ow--toast" data-at=".72" data-drift="11" data-sq role="status">
+        <span class="done" aria-hidden="true"></span>Ready for your feedback.
+      </div>
+    </div>
+  </section>
+
+
+<section class="screen screen--right" id="services" data-screen="memory">
+  <div class="screen__col">
+    <header class="screen__head" data-reveal><p class="screen__eyebrow"><span class="badge">01 / Shape it</span><span>Make the useful thing</span></p><h2 class="screen__title">A website. An internal tool. <span class="screen__sub">A product that needs to exist.</span></h2><p class="screen__text">We turn the way your business works into software people can actually use. Start with a clear problem; we work through the design, the build and the details with you.</p></header>
+    <ul class="chips" data-reveal><li class="chip" data-sq>Websites</li><li class="chip" data-sq>Web apps</li><li class="chip" data-sq>Internal tools</li><li class="chip" data-sq>Integrations</li></ul>
+    <article class="panel" data-sq data-reveal><div class="panel__head"><h3 class="panel__title">Start with one useful version</h3><span class="badge badge--quiet">Define</span></div><p class="panel__copy">Agree the first release, its boundaries and what success looks like before the build begins. Enough to use and learn from, with a clear way forward.</p></article>
+    <article class="panel" data-sq data-reveal><div class="panel__head"><h3 class="panel__title">Made for your workflow</h3><span class="badge badge--quiet">Design</span></div><p class="panel__copy">Customer-facing screens, team dashboards, connected systems. We shape the interface around the people and the job it needs to do.</p><a class="panel__link" href="studio.html?view=portfolio">Explore the work <span aria-hidden="true">↗</span></a></article>
+  </div>
+</section>
+<section class="screen screen--left" id="approach" data-screen="agents">
+  <div class="screen__col">
+    <header class="screen__head" data-reveal><p class="screen__eyebrow"><span class="badge">02 / Build it</span><span>Stay close to the work</span></p><h2 class="screen__title">Something you can try. <span class="screen__sub">Then something you can ship.</span></h2><p class="screen__text">Review a working version, give feedback and watch it become your product. Design and engineering move together, with the same team from the brief to handover.</p></header>
+    <article class="panel" data-sq data-reveal><div class="panel__head"><h3 class="panel__title">Review the real thing</h3><span class="badge badge--quiet">Iterate</span></div><p class="panel__copy">Walk through the actual flow while we build it. We test the important paths, work through the edge cases and refine what feels unfinished.</p></article>
+    <article class="panel" data-sq data-reveal><div class="panel__head"><h3 class="panel__title">Your build. Your keys.</h3><span class="badge badge--quiet">Handover</span></div><p class="panel__copy">The source, the accounts and the context to keep going. We agree the handover and support before launch, so you know what comes next.</p><a class="panel__link" href="studio.html?view=connect">Tell us about your project <span aria-hidden="true">↗</span></a></article>
+  </div>
+</section>
+<div class="stage" data-stage aria-hidden="true"><div class="frame-head" data-frame-head><p class="frame-head__title">Your idea, brought together.<span>Design and development. One team.</span></p></div></div>
+</template>
+<template id="view-portfolio">
+<section class="atlas" aria-labelledby="atlas-title">
+  <canvas id="room" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <nav class="menu" aria-label="Portfolio"><a class="atlas-back" href="/?destination=portfolio" aria-label="Back to catalogue">&larr;</a><button id="aboutBtn" type="button">About</button><button id="contactBtn" type="button">Contact</button></nav>
+  <div class="views" role="group" aria-label="View">
+    <button id="viewShelf" type="button" aria-label="Shelf view" aria-pressed="true"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M4 2v14M8.7 2v14M13.3 2v14M18 2v14"/></svg></button>
+    <button id="viewList" type="button" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M2 3.5h18M2 9h18M2 14.5h18"/></svg></button>
+  </div>
+  <a class="atlas-mark" href="#" aria-label="Flittle portfolio, shelf view"><b>Our</b><span>Works</span></a>
+  <div id="label" aria-live="polite"><div class="line"></div><div class="words"><h2></h2><p></p></div></div>
+  <div id="tiles" aria-hidden="true"></div><div id="tether" aria-hidden="true"></div>
+  <div id="cursorTag" aria-hidden="true"><i></i><span>Open</span></div>
+  <p id="hint">Choose a book to view the project &middot; Esc returns to the shelf</p>
+  <button id="close" type="button" aria-label="Close"><svg viewBox="0 0 27 27" aria-hidden="true"><path d="M7 7 20 20M20 7 7 20"/></svg></button>
+  <section id="long" aria-label="Project details" hidden><div class="sheet"></div></section>
+  <p id="awayHint">Esc to return</p>
+  <a id="atlasProjectLink" target="_blank" rel="noopener noreferrer" hidden></a>
+  <a id="atlasContactLink" href="https://www.linkedin.com/company/flittle/" target="_blank" rel="noopener noreferrer" hidden>Message Flittle &#8599;</a>
+  <section id="plain"><h1 id="atlas-title">Flittle portfolio</h1><p>One notebook for each project on the upper shelf, with decorative books below. The room automatically moves closer to the projects. Hover to preview, click to open. Use the arrow keys to select a notebook and Enter to open it. Scroll to browse in list view. Press L to switch the lamp.</p><ol id="plainList"></ol></section>
+</section>
+</template>
+<template id="view-connect">  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="connect">
+      <div class="connect__world">
+        <div data-contact-scene><span class="connect__fallback" aria-hidden="true">FLITTLE</span></div>
+        <p class="connect__bubble" data-contact-bubble aria-hidden="true" hidden></p>
+        <p class="sr-only" data-contact-announcement role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <div class="connect__message">
+        <h2 id="contact-title">Connect with us<span>.</span></h2>
+        <p>Want a rival tracked, an idea tested, or something built? Message the Flittle page and we'll reply there.</p>
+        <a class="connect__mail" href="https://www.linkedin.com/company/flittle/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          <span>Message us on LinkedIn</span>
+          <svg class="connect__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+        </a>
+      </div>
+      <small class="connect__copyright">&copy; <span data-contact-year>2026</span> Flittle</small>
+    </div>
+  </section>
+</template>
+<script type="module" src="lib/studio.js"></script>
+</body></html>

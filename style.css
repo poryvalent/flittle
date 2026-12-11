@@ -451,16 +451,8 @@ html.has-focus { overflow: hidden; }
 @keyframes focus-grain { to { background-position: 220px 160px; } }
 .focus.is-open .focus__fog, .focus.is-open .focus__vignette { opacity: 1; }
 /* the chrome */
-.focus__brand {
-  position: absolute; left: var(--gutter); top: var(--s32); z-index: 2; margin: 0;
-  font-family: "Fredoka", var(--font-text); font-weight: 600; font-size: calc(var(--u) * 34); letter-spacing: 0; color: #fff;
-  line-height: 1; white-space: nowrap; font-kerning: none; font-variant-ligatures: none;
-  text-shadow: 0 0 calc(var(--u) * 18) rgba(255, 255, 255, .55), 0 0 calc(var(--u) * 2) rgba(255, 255, 255, .8);
-  opacity: 0; transform: translateY(-8px); transition: opacity 700ms var(--ease-out) 150ms, transform 700ms var(--ease-out) 150ms;
-}
-.focus__mascot { display: inline-block; width: .8em; height: .82em; margin: 0 .03em; vertical-align: -.016em; filter: drop-shadow(0 0 4px rgba(183, 224, 255, .3)); }
 .focus__close {
-  position: absolute; right: var(--gutter); top: var(--s32); z-index: 2; display: inline-flex; align-items: center; justify-content: center;
+  position: absolute; left: var(--gutter); top: var(--s32); z-index: 2; display: inline-flex; align-items: center; justify-content: center;
   height: calc(var(--u) * 44); padding: 0 var(--s24); border: 0; background: none; color: #e6eaf2;
   font: inherit; font-size: calc(var(--u) * 13); letter-spacing: .04em; text-shadow: 0 0 10px rgba(230, 234, 242, .35);
   opacity: 0; transform: translateY(-8px); transition: opacity 700ms var(--ease-out) 150ms, transform 700ms var(--ease-out) 150ms, color var(--dur-ui) var(--ease-out);
@@ -483,7 +475,7 @@ html.has-focus .hd, html.has-focus .portfolio__ui, html.has-focus .portfolio__hi
   font-size: calc(var(--u) * 12); letter-spacing: .04em; color: #9aa2b2; text-shadow: 0 0 8px rgba(154, 162, 178, .3);
   opacity: 0; transition: opacity 700ms var(--ease-out) 400ms;
 }
-.focus.is-open .focus__brand, .focus.is-open .focus__close, .focus.is-open .focus__meta { opacity: 1; transform: none; }
+.focus.is-open .focus__close, .focus.is-open .focus__meta { opacity: 1; transform: none; }
 /* the loader and the column */
 .focus__loader { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); margin: 0; font-size: calc(var(--u) * 14); letter-spacing: .1em; color: #fff; text-shadow: 0 0 10px rgba(255, 255, 255, .6); }
 .focus__loader[hidden] { display: none; }
@@ -511,12 +503,11 @@ html.has-focus .hd, html.has-focus .portfolio__ui, html.has-focus .portfolio__hi
 .focus__link i { font-style: normal; }
 @media (hover: hover) and (pointer: fine) { .focus__link:hover { color: #fff; text-shadow: 0 0 14px rgba(255, 255, 255, .7); } }
 @media (max-width: 767px) {
-  .focus__brand { top: var(--s24); font-size: 28px; }
-  .focus__close { top: var(--s24); right: var(--gutter); }
+  .focus__close { top: var(--s24); left: var(--gutter); }
   .focus__col { left: var(--gutter); right: var(--gutter); width: auto; top: auto; bottom: 56px; max-height: 56vh; transform: none; font-size: 12px; line-height: 1.55; }
   .focus__meta { bottom: var(--s24); right: var(--gutter); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (prefers-reduced-motion: reduce) {
   .focus__fog, .focus__grain { animation: none; }
-  .focus__fog, .focus__vignette, .focus__brand, .focus__close, .focus__meta, .focus__col { transition-duration: 200ms; transition-delay: 0s; }
+  .focus__fog, .focus__vignette, .focus__close, .focus__meta, .focus__col { transition-duration: 200ms; transition-delay: 0s; }
 }

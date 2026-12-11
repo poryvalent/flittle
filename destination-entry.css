@@ -1,0 +1,306 @@
+/* Ten cursors build the destination from an empty canvas. */
+html.entry-pending {
+  overflow: hidden !important;
+}
+html.entry-pending body {
+  overscroll-behavior: none;
+}
+html.entry-pending:not(.entry-mounted)::after {
+  content: "";
+  position: fixed;
+  z-index: 2147483646;
+  inset: 0;
+  background: #06070a;
+}
+html.entry-pending[data-entry-view="connect"]:not(.entry-mounted)::after {
+  background: #f6f4ee;
+}
+html.entry-enhanced .loading {
+  display: none !important;
+}
+html.entry-enhanced main:focus {
+  outline: none;
+}
+html.entry-pending .studio-status,
+html.entry-pending .media-status,
+html.entry-pending .site-back {
+  visibility: hidden !important;
+}
+/* The assembly owns these temporary transforms, then normal page motion resumes. */
+html.entry-building body > :not(.destination-entry),
+html.entry-building body > :not(.destination-entry) * {
+  transition: none !important;
+}
+/* Added only after measuring the live page. Preserve layout and reveal each
+   target with its own animation; hidden children keep their original state. */
+html.entry-constructing
+  body
+  :not(
+    .destination-entry,
+    .destination-entry *,
+    svg[width="0"][height="0"],
+    svg[width="0"][height="0"] *,
+    svg defs,
+    svg defs *,
+    .entry-swarm-surface,
+    .entry-swarm-target,
+    .entry-swarm-target *
+  ) {
+  visibility: hidden !important;
+}
+html.entry-constructing .entry-swarm-target,
+html.entry-constructing .entry-swarm-surface,
+html.entry-constructing svg defs,
+html.entry-constructing svg defs * {
+  visibility: visible !important;
+}
+html.entry-constructing body::before,
+html.entry-constructing body::after {
+  visibility: hidden !important;
+}
+.destination-entry {
+  --entry-bg: #06070a;
+  --entry-ink: #eef3fc;
+  --entry-muted: #a6b2c5;
+  --entry-accent: #a9cbff;
+  --entry-panel: #111823e8;
+  --entry-border: #b3c6e82b;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: 100svh;
+  box-sizing: border-box;
+  color: var(--entry-ink);
+  font:
+    400 12px/1.5 Inter,
+    Arial,
+    Helvetica,
+    sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+  cursor: default;
+  perspective: 1100px;
+  -webkit-font-smoothing: antialiased;
+}
+.destination-entry *,
+.destination-entry *::before,
+.destination-entry *::after {
+  box-sizing: border-box;
+}
+.destination-entry[hidden] {
+  display: none;
+}
+.destination-entry[data-entry-view="portfolio"] {
+  --entry-bg: #0a0c14;
+  --entry-accent: #e7cf9a;
+}
+.destination-entry[data-entry-view="quantitative"] {
+  --entry-bg: #1f1d1f;
+  --entry-accent: #d6e9c5;
+}
+.destination-entry[data-entry-view="synthetic"] {
+  --entry-bg: #000;
+  --entry-accent: #f1bd9d;
+}
+.destination-entry[data-entry-view="connect"] {
+  --entry-bg: #f6f4ee;
+  --entry-ink: #1a292d;
+  --entry-muted: #52656a;
+  --entry-accent: #386e70;
+  --entry-panel: #fffdf3ed;
+  --entry-border: #24494f30;
+}
+.destination-entry__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--entry-bg);
+  opacity: 1;
+  transition: opacity 0.16s linear;
+}
+.destination-entry.is-assembling .destination-entry__backdrop {
+  opacity: 0;
+}
+.destination-entry :is(a, button):focus-visible {
+  outline: 2px solid var(--entry-accent);
+  outline-offset: 4px;
+}
+.destination-entry__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.destination-entry .destination-entry__help {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 4;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--entry-panel);
+  border: 1px solid var(--entry-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 50px #0003;
+  color: var(--entry-muted);
+  font-size: 11px;
+  text-align: center;
+}
+.destination-entry .destination-entry__help[hidden] {
+  display: none;
+}
+.destination-entry [data-entry-retry] {
+  appearance: none;
+  border: 0;
+  padding: 3px 0;
+  background: transparent;
+  color: var(--entry-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  cursor: pointer;
+}
+.entry-swarm__cursors,
+.entry-swarm__guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.entry-swarm__cursors {
+  z-index: 3;
+}
+.entry-swarm__guides {
+  z-index: 2;
+}
+.entry-swarm__cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  color: #fff;
+  transform-origin: 0 0;
+  opacity: 0;
+}
+.entry-swarm__cursor svg {
+  display: block;
+  width: 13px;
+  height: 18px;
+  overflow: visible;
+  transform: none;
+  transform-origin: 3px 2px;
+  filter: drop-shadow(0 1px 1px #0008);
+}
+.entry-swarm__cursor-label {
+  display: none;
+}
+.destination-entry.is-waiting .entry-swarm__cursors {
+  visibility: hidden;
+}
+.entry-swarm__cursor[data-action="write"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-100%);
+  height: var(--caret-height, 22px);
+  width: 1px;
+  border-radius: 1px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #10182766;
+}
+.entry-swarm__cursor[data-action="write"] svg {
+  transform: translate(3px, -1px);
+}
+.entry-swarm__cursor[data-action="release"]::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  transform: scale(calc(0.25 + var(--cursor-click, 0) * 0.9));
+  opacity: calc(1 - var(--cursor-click, 0));
+}
+.entry-swarm__guide {
+  position: absolute;
+  border: 1px solid var(--guide-color, #fff);
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0.65;
+  box-shadow: 0 2px 12px #0002;
+  will-change: opacity, transform;
+}
+.entry-swarm__guide::before {
+  content: "";
+  position: absolute;
+  inset: 5px -6px -7px 5px;
+  border: 1px solid var(--guide-color, #fff);
+  border-radius: 3px;
+  opacity: 0.15;
+  z-index: -1;
+}
+.entry-swarm__handle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--guide-color, #fff);
+  background: #f1f6ff;
+  box-shadow: 0 2px 2px #0012;
+}
+.entry-swarm__handle[data-corner="nw"] {
+  top: -3px;
+  left: -3px;
+}
+.entry-swarm__handle[data-corner="ne"] {
+  top: -3px;
+  right: -3px;
+}
+.entry-swarm__handle[data-corner="se"] {
+  bottom: -3px;
+  right: -3px;
+}
+.entry-swarm__handle[data-corner="sw"] {
+  bottom: -3px;
+  left: -3px;
+}
+.destination-entry.is-revealing {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+@media (max-width: 650px) {
+  .destination-entry .destination-entry__help {
+    bottom: 14px;
+    padding: 12px 14px;
+  }
+}
+@media (max-height: 480px) {
+  .destination-entry .destination-entry__help {
+    bottom: 10px;
+    padding: 9px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .destination-entry *,
+  .destination-entry *::before,
+  .destination-entry *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .entry-swarm__cursors,
+  .entry-swarm__guides {
+    display: none;
+  }
+}

@@ -1,0 +1,41 @@
+/* The folder covers and sheets move independently. */
+.folder--quant { --face:#ff9a80; --pale:#ffe2cc; --shade:#e96c66; }
+.folder--dev { --face:#83bcff; --pale:#d0eaff; --shade:#577ed1; }
+.folder--synthetic { --face:#ffcf53; --pale:#ffefae; --shade:#ef9541; }
+.folder--portfolio { --face:#b6a7ff; --pale:#eee8ff; --shade:#8476d4; }
+.folder--connect { --face:#72d5c9; --pale:#d5fff0; --shade:#48a2ae; }
+@media(max-width:819px) {
+  .catalogue { min-height:740px; }
+}
+
+.folder .art svg {
+  display:block; width:112%; height:112%; margin-left:-6%; transform:translateY(-6%); overflow:visible;
+  stroke:#152747; stroke-linejoin:round; stroke-linecap:round; stroke-width:2;
+  pointer-events:none;
+}
+.file-cover,.file-sheets { transition:transform .25s cubic-bezier(.2,.8,.25,1); }
+.file-cover { transform-origin:47% 87%; }
+.folder .folder-fill { position:static; image-rendering:auto; }
+.folder:is(:hover,:focus-visible,.is-selected,.is-charging) .file-sheets {
+  transform:translateY(-11%);
+}
+.folder:is(:hover,:focus-visible,.is-selected,.is-charging) .file-cover {
+  transform:skewX(7deg) scaleY(.89);
+}
+.folder.is-entering .file-cover { transform:skewX(12deg) scaleY(.76); }
+.folder.is-entering .file-sheets { transform:translateY(-16%); }
+.folder .folder-label { padding-top:16px; }
+@media(max-width:859px) {
+  .folder .folder-label { padding-top:11px; }
+}
+@media(max-width:599px) and (max-height:759px) and (orientation:portrait) {
+  .catalogue { min-height:635px; }
+  .folder { --folder-width:min(23vw,11.4svh); }
+  .folder--dev,.folder--quant { --y:35%; }
+  .folder--synthetic,.folder--portfolio { --y:58%; }
+  .folder--connect { --y:78.5%; }
+  .folder .folder-label { padding-top:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .file-cover,.file-sheets,.folder .art { transition:none; }
+}
