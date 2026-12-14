@@ -129,6 +129,68 @@
  <text x="105" y="215" font-size="8" letter-spacing="1.5">250 G</text>
 </g>
 
+<!-- Publication artwork. Broad tonal surfaces stay quiet at fractional scroll positions. -->
+<linearGradient id="study-silver" x1="0" y1="0" x2="1" y2="1">
+ <stop stop-color="#fafafa"/><stop offset=".34" stop-color="#aaa"/><stop offset=".8" stop-color="#484848"/><stop offset="1" stop-color="#262626"/>
+</linearGradient>
+<radialGradient id="study-halo" cx=".45" cy=".4" r=".56">
+ <stop stop-color="#343434"/><stop offset="1" stop-color="#101010"/>
+</radialGradient>
+<linearGradient id="study-wave" x1="0" y1=".12" x2="1" y2=".78">
+ <stop stop-color="#242424"/><stop offset=".35" stop-color="#666"/><stop offset=".53" stop-color="#e3e3e3"/><stop offset=".78" stop-color="#505050"/><stop offset="1" stop-color="#151515"/>
+</linearGradient>
+<g id="cover-ai">
+ <rect width="600" height="360" fill="url(#study-halo)"/>
+ <path d="M-20 188C140 402 207 298 341 155S521 -9 620 -40V152C398 171 197 248 93 390H-20Z" fill="url(#study-wave)"/>
+ <path d="M-20 188C110 362 229 258 362 181S529 72 620 38V152C398 171 197 248 93 390H-20Z" fill="url(#study-silver)" opacity=".48"/>
+ <path d="M-20 188C140 402 207 298 341 155S521 -9 620 -40" fill="none" stroke="url(#study-wave)" stroke-width="2"/>
+</g>
+
+<radialGradient id="cup-shadow">
+ <stop offset=".35" stop-opacity=".92"/><stop offset=".7" stop-opacity=".55"/><stop offset="1" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="cup-well" x1="0" y1="0" x2=".85" y2="1">
+ <stop stop-color="#161616"/><stop offset=".45" stop-color="#484848"/><stop offset="1" stop-color="#999"/>
+</linearGradient>
+<radialGradient id="brew" cx=".73" cy=".74" r=".78">
+ <stop stop-color="#282828"/><stop offset=".8" stop-color="#101010"/><stop offset="1" stop-color="#060606"/>
+</radialGradient>
+<g id="study-cup">
+ <circle cx="15" cy="22" r="158" fill="url(#cup-shadow)"/>
+ <circle r="123" fill="url(#study-silver)"/>
+ <circle r="121" fill="url(#cup-well)"/>
+ <circle r="119" fill="currentColor" opacity=".45"/>
+ <circle cx="16" cy="19" r="111" fill="url(#cup-shadow)"/>
+ <rect x="58" y="-10" width="52" height="20" rx="9" fill="url(#study-silver)"/>
+ <rect x="61" y="-8" width="47" height="15" rx="7" fill="currentColor" opacity=".65"/>
+ <circle r="77" fill="url(#study-silver)"/>
+ <circle r="74" fill="url(#cup-well)"/>
+ <circle r="72" fill="currentColor" opacity=".49"/>
+ <circle cy="2" r="66" fill="url(#brew)"/>
+ <path d="M-56 28A63 63 0 0 0 46 45" fill="none" stroke="url(#study-silver)" stroke-width="3" stroke-linecap="round" opacity=".68"/>
+ <path d="M-48 -29Q-17 -65 28 -46Q-11 -50 -48 -29" fill="#fff" opacity=".12"/>
+ <g fill="#bcbcbc" opacity=".6"><circle cx="-47" cy="37" r="3.4"/><circle cx="-39" cy="40" r="1.9"/><circle cx="-49" cy="30" r="1.5"/></g>
+</g>
+<g id="cover-beverages">
+ <rect width="600" height="360" fill="url(#study-halo)"/>
+ <use href="#study-cup" transform="translate(170 149) rotate(-30)" color="#fff"/>
+ <use href="#study-cup" transform="translate(429 211) rotate(30)" color="#111"/>
+</g>
+
+<linearGradient id="study-link" x1="0" y1="0" x2="1" y2=".24">
+ <stop stop-color="#222"/><stop offset=".23" stop-color="#838383"/><stop offset=".35" stop-color="#303030"/><stop offset=".6" stop-color="#ddd"/><stop offset="1" stop-color="#393939"/>
+</linearGradient>
+<linearGradient id="study-weave" x1="0" y1="1" x2="1" y2=".75">
+ <stop stop-color="#3a3a3a"/><stop offset=".35" stop-color="#dadada"/><stop offset=".55" stop-color="#858585"/><stop offset=".7" stop-color="#292929"/><stop offset=".91" stop-color="#777"/><stop offset="1" stop-color="#4b4b4b"/>
+</linearGradient>
+<clipPath id="study-overlap"><rect width="300" height="360"/></clipPath>
+<g id="cover-profiles">
+ <rect width="600" height="360" fill="url(#study-halo)"/>
+ <path id="study-strand" d="M-15 256C119 267 175 97 289 97S448 262 615 240L615 288C425 318 369 142 289 142S104 374 -15 350Z" fill="url(#study-weave)"/>
+ <path d="M-15 96C139 42 227 267 324 267S510 72 615 86V22C468 9 415 216 324 216S138 -10 -15 8Z" fill="url(#study-link)"/>
+ <use href="#study-strand" clip-path="url(#study-overlap)"/>
+</g>
+
 </defs></svg>
 
 <header>
