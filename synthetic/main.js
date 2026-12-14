@@ -234,7 +234,7 @@ function playIntro(){
  run($('.floor'),[{transform:'scale(1)'},{transform:'scale(1.14)'}],0,950)
  run($('.portal'),[{clipPath:'inset(51% 50% 49% 50% round 32px)'},{clipPath:'inset(41% 40% 35% 40% round 42px)',offset:.3},{clipPath:'inset(0% 0% 0% 0% round 0px)'}],280,775,'cubic-bezier(.6,0,.14,1)')
  run(overlay,[{opacity:1},{opacity:0}],790,550)
- run($('header'),[{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],995,625)
+ run($('header'),[{opacity:0,transform:'translateY(-12px) scale(.965)'},{opacity:1,transform:'none'}],965,680,'cubic-bezier(.21,.95,.3,1.1)')
  run($('.universe'),[{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],890,1140)
  const targets=list('.hero .copy > *')
  targets.forEach((el,i)=>{
@@ -284,7 +284,8 @@ const projected=points.map(()=>[0,0,0])
 function render(){
  if(!w||!h)return
  ctx.clearRect(0,0,w,h)
- const c=Math.cos(tick*.035+turn),s=Math.sin(tick*.035+turn),u=Math.sin(tick*.079)*.12
+ const yaw=tick*.04+turn // 0.04 radians per second plus manual drag.
+ const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(tick*.079)*.12
  const radius=Math.min(w*.456,h*.477),X=w*.508,Y=h*.51
  const shadow=ctx.createRadialGradient(X,Y,radius*.02,X,Y,radius*1.08)
  shadow.addColorStop(0,'#ffffff04');shadow.addColorStop(.72,'#ffffff0a');shadow.addColorStop(1,'#ffffff00')
@@ -306,9 +307,9 @@ function render(){
  }
  ctx.lineWidth=.65
  for(const [a,b,r,off] of orbits){
-  const ph=tick*.035+turn,ax=X+Math.cos(a+ph)*radius*r,ay=Y+Math.sin(a+ph)*radius*r
-  const bx=X+Math.cos(b+ph)*radius*r,by=Y+Math.sin(b+ph)*radius*r
-  const cx=X+Math.cos((a+b)*.5+ph)*radius*(1+off),cy=Y+Math.sin((a+b)*.5+ph)*radius*(1+off)
+  const ax=X+Math.cos(a+yaw)*radius*r,ay=Y+Math.sin(a+yaw)*radius*r
+  const bx=X+Math.cos(b+yaw)*radius*r,by=Y+Math.sin(b+yaw)*radius*r
+  const cx=X+Math.cos((a+b)*.5+yaw)*radius*(1+off),cy=Y+Math.sin((a+b)*.5+yaw)*radius*(1+off)
   ctx.strokeStyle='#ffffff20';ctx.beginPath();ctx.moveTo(ax,ay);ctx.quadraticCurveTo(cx,cy,bx,by);ctx.stroke()
  }
  for(let i=0;i<points.length;i++){
@@ -707,7 +708,11 @@ function openSheet(id,push=true){
  if(push){save();history.pushState({...history.state,detail:id},'','#'+id)}
  sheet.getAnimations().forEach(a=>a.cancel())
  sheet.showModal();sheet.scrollTop=0
- if(motion())sheet.animate([{opacity:0,transform:'translateY(28px) scale(.982)'},{opacity:1,transform:'none'}],{duration:420,easing:ease})
+ if(motion())sheet.animate([
+  {opacity:0,transform:'translateY(18px) scale(.946)'},
+  {opacity:1,offset:.55},
+  {opacity:1,transform:'none'}
+ ],{duration:440,easing:'cubic-bezier(.22,.9,.29,1.09)'})
 }
 function dismiss(){if(history.state?.detail)history.back();else closeSheet()}
 function closeSheet(immediate=false){

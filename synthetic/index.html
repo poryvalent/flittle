@@ -92,6 +92,21 @@
 <path id="reset" d="M3.5 10a8.5 8.5 0 1 1 1.2 7M3.5 4v6h6"/>
 <path id="down" d="M12 3v17M5 13l7 7 7-7"/>
 <path id="menu" d="M3 9h18M3 15h18"/>
+<g id="overview-icon">
+ <rect x="3" y="3" width="7" height="7" rx="2.1"/><rect x="14" y="3" width="7" height="7" rx="2.1"/>
+ <rect x="3" y="14" width="7" height="7" rx="2.1"/><rect x="14" y="14" width="7" height="7" rx="2.1"/>
+</g>
+<path id="approach-icon" d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>
+<g id="panels-icon">
+ <circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.8 2.8-6.1 7-6.1s7 2.3 7 6.1H2Zm13-15.3a3.5 3.5 0 0 1 0 6.8M17 14c3 .6 5 2.6 5 6h-3"/>
+</g>
+<g id="graph-icon">
+ <circle cx="12" cy="5" r="2.9"/><circle cx="5" cy="18" r="2.9"/><circle cx="19" cy="18" r="2.9"/>
+ <path d="m10.6 7.6-4.2 7.8M8 18h8m1.6-2.6-4.2-7.8"/>
+</g>
+<path id="publications-icon" d="M12 6C9.6 4.2 6 3.7 2 4.7v14C6 17.7 9.6 18.2 12 20c2.4-1.8 6-2.3 10-1.3v-14C18 3.7 14.4 4.2 12 6Zm0 0v14"/>
+<path id="print-icon" d="M6 8V3h12v5M6 17H3V10q0-2 2-2h14q2 0 2 2v7h-3M6 14h12v7H6Zm11-3h1"/>
+<path id="brief-icon" d="M14 3H6Q4 3 4 5v14q0 2 2 2h12q2 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h5"/>
 <path id="cursor" d="M3 2v19l5.1-5 3.8 8.1 4.3-2.2-3.8-7.5H20Z"/>
 <linearGradient id="foil" x1="0" x2="1" y1="0" y2="0">
 <stop stop-color="#000" stop-opacity=".35"/><stop offset=".06" stop-color="#fff" stop-opacity=".19"/><stop offset=".12" stop-color="#321b05" stop-opacity=".09"/><stop offset=".24" stop-color="#fff" stop-opacity=".06"/><stop offset=".52" stop-color="#fff" stop-opacity=".25"/><stop offset=".77" stop-color="#fff" stop-opacity=".03"/><stop offset=".9" stop-color="#351300" stop-opacity=".17"/><stop offset=".955" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#260901" stop-opacity=".35"/>
@@ -119,7 +134,11 @@
 <header>
  <button class="brand" data-go="overview" aria-label="Flittle Research home"><span class="word">fli<img src="../assets/mascot.svg" alt="">le</span><span class="division">Research</span></button>
  <nav class="seg" id="chapters" aria-label="Research sections"><i></i>
- <button data-go="overview" aria-current="page">Overview</button><button data-go="approach">Approach</button><button data-go="panels">Panels</button><button data-go="graph">Knowledge graph</button><button data-go="publications">Publications</button>
+ <button data-go="overview" aria-current="page"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#overview-icon"/></svg>Overview</button>
+ <button data-go="approach"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#approach-icon"/></svg>Approach</button>
+ <button data-go="panels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#panels-icon"/></svg>Panels</button>
+ <button data-go="graph"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#graph-icon"/></svg>Knowledge graph</button>
+ <button data-go="publications"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#publications-icon"/></svg>Publications</button>
  </nav>
  <div class="head-end"><button class="plan" data-sheet="brief">Plan a study <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#external"/></svg></button><button class="circle" id="mobileMenu" aria-label="Section menu" aria-controls="chapters" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#menu"/></svg></button></div>
 </header>
@@ -127,7 +146,7 @@
 <section id="overview"><div class="hero">
  <div class="copy">
  <div class="label"><i class="spark"></i>Synthetic consumer research</div>
- <h1>We study how<br>India chooses.</h1>
+ <h1>We study how<br><span>India chooses.</span></h1>
  <p>Flittle is a technology consultancy. Our research team combines survey data with simulated audiences to help companies decide what to build, how to price it and what to test with customers.</p>
  <div class="actions"><button class="primary" data-go="approach">How we work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></button><button class="textBtn" data-go="publications">Read our research <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#external"/></svg></button></div>
  </div>
@@ -238,7 +257,11 @@
 <div id="pointers" aria-hidden="true"></div>
 
 <dialog id="reader" aria-labelledby="title">
- <div class="sheetTop"><button class="exit">← Publications</button><div><button id="print">Print / PDF</button><button class="close circle" aria-label="Close article" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button></div></div>
+ <div class="sheetTop">
+  <button class="close circle" aria-label="Close article" title="Close (Esc)" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+  <button class="exit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Publications</button>
+  <button id="print" aria-label="Print / PDF" title="Print or save as PDF"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#print-icon"/></svg><span>Print / PDF</span></button>
+ </div>
  <article><div class="label" id="byline"></div><h2 id="title"></h2><div id="contents"></div>
  <div class="paperlinks"><a id="download" download>Download data ↓</a><button id="trace">Explore this sample ↗</button></div>
  </article>
@@ -304,7 +327,10 @@
 </article>
 </template>
 <dialog id="brief" aria-labelledby="brief-title">
- <div class="sheetTop"><span>Flittle Research &nbsp; / &nbsp; Study brief</span><button class="circle close" aria-label="Close study planner" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button></div>
+ <div class="sheetTop">
+  <button class="circle close" aria-label="Close study planner" title="Close (Esc)" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+  <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#brief-icon"/></svg>Flittle Research <span aria-hidden="true">/</span> Study brief</span>
+ </div>
  <article>
  <h2 id="brief-title">Plan a study.</h2>
  <p>Start with one decision. Download a brief to share with your team or bring to Flittle.</p>
