@@ -642,24 +642,17 @@ function choosePop(n,idx=0,fx=true){
  if(fx)animate($('#branches'),6)
 }
 new ResizeObserver(connect).observe($('#branches'))
-function cover(i){
+function cover(slug){
  let drawing=''
  const r=seed(113)
- if(i===0){
-  for(let n=0;n<120;n++){
-   const y=n*2.65
-   drawing+='<path d="M-5 '+(180+y)+' C190 '+(560-y*1.4)+',275 '+(37+y*.95)+',620 '+(-120+y*.87)+'" fill="none" stroke="white" stroke-opacity="'+(.95-.006*n)+'" stroke-width=".92"/>'
-  }
- }else if(i===1){
-  for(let j=0;j<3;j++)for(let k=0;k<48;k++)drawing+='<ellipse cx="'+(145+168*j)+'" cy="'+(186+Math.sin(j*2)*36)+'" rx="'+(12+k*2.4)+'" ry="'+(13+k*2.6)+'" stroke="white" fill="none" opacity="'+(.23+.64*k/48)+'" stroke-width=".82"/>'
- }else if(i===2){
+ if(slug==='plus'){
   for(let n=0;n<1500;n++){const a=r()*TAU,rad=Math.sqrt(r())*138;drawing+=svg(290+1.25*Math.cos(a)*rad,178+Math.sin(a)*rad,.6+r()**2*2.4,'white',a<1.24?1:r()*.4+.1)}
- }else if(i===3){
+ }else if(slug==='languages'){
   for(let n=0;n<58;n++){const x=n*10.6;drawing+='<path d="M'+x+' 340V'+(174+Math.sin(n*.19)*50+Math.cos(n*.061)*50+r()*30)+'" stroke="white" stroke-width="6" opacity="'+(.3+r()*.66)+'"/>'}
- }else for(let n=0;n<90;n++){drawing+='<path d="M0 '+(80+n*3)+' Q240 '+(n*3)+' 300 180 T600 '+(70+n*3)+'" fill="none" stroke="white" opacity=".55" stroke-width=".7"/>'}
+ }else drawing='<use href="#cover-'+slug+'"/>'
  return '<svg aria-hidden="true" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">'+drawing+'</svg>'
 }
-const covers=papers.map((_,i)=>cover(i))
+const covers=papers.map(paper=>cover(paper.slug))
 function library(n,fx=true){
  filter=n;pick($('#filters'),n)
  const out=$('#library')
