@@ -4,7 +4,8 @@
 // Guards: only our own pages may call it (Sec-Fetch-Site / Origin / Referer), a honeypot field
 // must stay empty, and each visitor gets a modest number of fresh lookups. The in-memory counter
 // resets when the function instance is recycled; a durable limiter is the next step if traffic
-// grows. Successful answers are cached at the edge for an hour, so a popular store costs nothing.
+// grows. Successful answers are cached at the edge for an hour, so a popular store costs nothing;
+// failures are never cached.
 
 import { collect } from './_lib/collect.mjs';
 import { FetchError } from './_lib/safe-fetch.mjs';
@@ -51,7 +52,8 @@ export default async function handler(req, res) {
 
   try {
     const result = await collect(url.searchParams.get('u'));
-    const cache = result.supported ? 'public, s-maxage=3600, stale-while-revalidate=86400' : 'public, s-maxage=600';
+    // only good answers are cached: a failed read is retried fresh by the next visitor
+    const cache = result.supported ? 'public, s-maxage=3600, stale-while-revalidate=86400' : null;
     return send(res, 200, result, cache);
   } catch (e) {
     if (e instanceof FetchError) {

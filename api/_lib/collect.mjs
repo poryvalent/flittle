@@ -64,12 +64,19 @@ function item(p) {
   };
 }
 
+// Answers that mean the site turned our reader away (bot protection, rate limits, Shopify's 430),
+// not that the address isn't a shop. Kept apart so a refusal is never reported as "not Shopify".
+const REFUSALS = new Set([401, 403, 429, 430, 503]);
+function noteRefusal(stats, status) {
+  if (REFUSALS.has(status) && !stats.refused) stats.refused = status;
+}
+
 async function shopify(origin, rules, stats) {
   if (!isAllowed(rules, '/products.json')) return { blocked: true };
   const first = await safeGet(`${origin}/products.json?limit=${SHOPIFY_PAGE}&page=1`);
   stats.requests++;
   const data = json(first.body);
-  if (first.status !== 200 || !data || !Array.isArray(data.products)) return null;
+  if (first.status !== 200 || !data || !Array.isArray(data.products)) { noteRefusal(stats, first.status); return null; }
   stats.pages = 1; stats.bytes += first.body.length;
   // the store may have redirected us (bare domain to www, or to a custom domain)
   const base = new URL(first.url).origin;
@@ -138,7 +145,7 @@ async function woo(origin, rules, stats) {
   const first = await safeGet(`${origin}${path}?per_page=${WOO_PAGE}&page=1`);
   stats.requests++;
   const data = json(first.body);
-  if (first.status !== 200 || !Array.isArray(data)) return null;
+  if (first.status !== 200 || !Array.isArray(data)) { noteRefusal(stats, first.status); return null; }
   stats.pages = 1; stats.bytes += first.body.length;
   const base = new URL(first.url).origin;
   let products = data, truncated = false;
@@ -514,6 +521,7 @@ export async function readCatalogue(input, stats = { requests: 0, pages: 0, byte
     if (w && w.blocked) return { host, unsupported: 'robots' };
     found = w;
   }
+  if (!found && stats.refused) return { host, unsupported: 'refused', answered: stats.refused };
   if (!found) return { host, unsupported: 'platform' };
   if (!found.items.length) return { host, unsupported: 'empty' };
   return { host, found, rules };
@@ -558,6 +566,7 @@ export async function collect(input) {
     platform: 'We can read Shopify and WooCommerce stores instantly. This address isn’t one of those, and may not be the business you meant.',
     empty: 'This store’s public catalogue is empty or switched off.',
     slow: 'This store’s catalogue is very large and took too long to read just now. Try again in a minute.',
+    refused: 'This store’s website turned our reader away just now, so we couldn’t read its catalogue. That says nothing about the store itself.',
   };
   const suggest = async (host) => {
     const tries = await Promise.all(nearbyHosts(host).map(probeShop));
@@ -575,7 +584,8 @@ export async function collect(input) {
   }
   if (r.unsupported) {
     const s = r.unsupported === 'platform' ? await suggest(r.host) : null;
-    return { ok: true, supported: false, reason: r.unsupported, host: r.host, message: messages[r.unsupported], ...(s ? { suggestion: s } : {}) };
+    return { ok: true, supported: false, reason: r.unsupported, host: r.host, message: messages[r.unsupported],
+      ...(r.answered ? { answered: r.answered } : {}), ...(s ? { suggestion: s } : {}) };
   }
   classifyCatalogue(r.found.items);
   const front = await readStorefront(r.found.base, r.rules, r.found.items, r.found.platform, stats);

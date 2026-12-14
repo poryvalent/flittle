@@ -434,7 +434,7 @@ async function lookup(value, { push = true } = {}) {
   let body = null, failed = false;
   try {
     // v= changes whenever the response shape changes, so cached answers from an older version are never reused
-    const res = await fetch(`/api/rival?v=5&u=${encodeURIComponent(site)}&hp=${encodeURIComponent(hp)}`, { headers: { accept: 'application/json' } });
+    const res = await fetch(`/api/rival?v=6&u=${encodeURIComponent(site)}&hp=${encodeURIComponent(hp)}`, { headers: { accept: 'application/json' } });
     body = await res.json().catch(() => null);
     failed = !res.ok;
   } catch { failed = true; }
@@ -443,7 +443,7 @@ async function lookup(value, { push = true } = {}) {
   if (!body) return note('We couldn’t finish that lookup', 'Check your connection and try again.', { bad: true });
   if (failed || body.ok === false) return note('That didn’t work', body.message || 'Try again in a moment.', { bad: true, host: body.code === 'input' || body.code === 'blocked' ? '' : host });
   if (!body.supported) {
-    const title = body.reason === 'robots' ? 'This store opts out' : body.reason === 'empty' ? 'Nothing to read here' : body.reason === 'slow' ? 'That store is slow to answer' : 'We can’t read this one instantly';
+    const title = body.reason === 'robots' ? 'This store opts out' : body.reason === 'empty' ? 'Nothing to read here' : body.reason === 'slow' ? 'That store is slow to answer' : body.reason === 'refused' ? 'That store turned us away' : 'We can’t read this one instantly';
     const extra = body.reason === 'robots' ? '' : ' Send it to us and we’ll build a tracker for it by hand.';
     note(title, body.message + extra, { host: body.reason === 'robots' ? '' : body.host || host });
     if (body.suggestion) {
