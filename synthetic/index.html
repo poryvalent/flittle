@@ -1,86 +1,502 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN" class="boot">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Synthetic Customers — Flittle</title>
-  <meta name="description" content="Explore your next idea with simulated audiences. Test messages, concepts and pricing, then check the important decisions with real customers.">
-  <meta name="theme-color" content="#000000">
-  <script src="/lib/entry-bootstrap.js"></script>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/synthetic/helvetica-neue-me.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/synthetic/style.css">
-  <script type="module" src="/lib/destination-entry.js"></script>
-  <script type="module" src="/synthetic/main.js"></script>
-  <link rel="stylesheet" href="/destination-entry.css">
-<link rel="stylesheet" href="/brand.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060606">
+<title>Synthetic Consumer Research · Flittle</title>
+<link rel="icon" href="../assets/mascot.svg">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <a class="skip-link" href="#audiences">Skip to content</a>
-  <header class="navbar">
-    <div class="navbar__inner">
-      <a class="site-back" href="/?destination=synthetic" aria-label="Back to catalogue"><span aria-hidden="true">←</span> Back</a>
-      <nav class="navbar__links" aria-label="Chapters">
-        <a href="#audiences" data-chapter="0" aria-current="location">Audiences</a>
-        <a href="#ideas" data-chapter="1">Ideas</a>
-        <a href="#confidence" data-chapter="2">Confidence</a>
-      </nav>
-      <div class="navbar__actions">
-        <a class="btn btn--primary navbar__cta" href="/panels/">Try Panels demo</a>
-        <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
-        </button>
-      </div>
-    </div>
-  </header>
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" inert>
-    <a href="#audiences" data-chapter="0">Audiences</a>
-    <a href="#ideas" data-chapter="1">Ideas</a>
-    <a href="#confidence" data-chapter="2">Confidence</a>
-    <a href="/?destination=synthetic">Back to catalogue ↗</a>
-    <a class="btn btn--primary" href="/panels/">Try Panels demo</a>
-  </nav>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
 
-  <main class="scroll-video" id="journey" aria-label="Explore synthetic customers">
-    <video id="scrollVideo" muted playsinline preload="auto" poster="/assets/synthetic/poster.jpg" aria-hidden="true" tabindex="-1">
-      <source media="(max-width: 768px)" src="/assets/synthetic/scroll-mobile.mp4" type="video/mp4">
-      <source src="/assets/synthetic/scroll-desktop.mp4" type="video/mp4">
-    </video>
-    <span class="chapter-anchor" id="audiences" style="--position:0" tabindex="-1"></span>
-    <span class="chapter-anchor" id="ideas" style="--position:0.38" tabindex="-1"></span>
-    <span class="chapter-anchor" id="confidence" style="--position:0.75" tabindex="-1"></span>
-  </main>
+  <!-- All parts use the same origin so the cover and inserts can move separately. -->
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5">
+      <path d="M-1 4 4-1M0 8 8 0" stroke="#142747" stroke-width=".85" opacity=".45"/>
+    </pattern>
+    <path id="flap" d="M12 57Q11 52 17 53L66 62L79 54L174 72Q179 73 178 79L164 151Q163 157 157 156L27 131Q22 130 22 124Z"/>
+  </defs>
+  <g id="file-back">
+    <path d="M20 130 58 106 201 134 164 163Z" fill="#293953" opacity=".18" stroke="none"/>
+    <path d="M48 110V18Q48 12 54 13L104 22L116 36L182 48Q188 49 188 55V130L162 155 23 130Z" fill="var(--shade)"/>
+    <path d="M44 113V21Q44 15 50 16L100 25L113 39L178 51Q184 52 184 58V133L162 155 23 130Z" fill="var(--pale)"/>
+    <path d="m53 24 32 6m-32 0 16 3" stroke-width="2.5"/>
+    <path d="m23 130 139 25 22-22-139-26Z" fill="#314572"/>
+    <path d="m162 155 22-22 4-62-17 21Z" fill="var(--shade)"/>
+    <path d="m162 155 22-22 4-62-17 21Z" fill="url(#hatch)"/>
+  </g>
+  <g id="sheets">
+    <path d="M38 115V32L172 56V136Z" fill="#fff8df"/>
+    <path d="M32 118V37L167 62V143Z" fill="#b6c8eb"/>
+    <path d="M30 119V44L162 68V148Z" fill="#fffdf5"/>
+  </g>
+  <g id="file-front">
+    <use href="#flap" transform="translate(3 -3)" fill="var(--pale)"/>
+    <use href="#flap" fill="var(--face)"/>
+    <path d="M17 58 66 67 80 59 171 76" stroke="#fff" opacity=".7" fill="none"/>
+    <path d="m25 122 136 26-1 5-135-25Z" fill="var(--shade)" stroke="none"/>
+    <path d="m32 119 20 4m-20-9 11 2m95 21 4 1m2 0 4 1m2 0 4 1" stroke-width="2.5"/>
+    <circle cx="153" cy="83" r="4" fill="#fff9e9"/>
+  </g>
+  <g id="file-charge">
+    <use href="#flap" fill="#ffdb68"/>
+    <path d="m25 122 136 26-1 5-135-25Z" fill="#ff975e" stroke="none"/>
+  </g>
+  <!-- Die-cut emblems on the front of the five folders. -->
+  <g id="terminal">
+    <rect x="-33" y="-23" width="66" height="49" rx="5" fill="#142747"/>
+    <rect x="-35" y="-26" width="66" height="49" rx="5" fill="#fffaf0"/>
+    <path d="M-35-12H31"/>
+    <circle cx="-27" cy="-19" r="2.4" fill="#ff866c"/><circle cx="-19" cy="-19" r="2.4" fill="#ffca56"/>
+    <path d="m-9-4-11 9 11 8M7-4l11 9-11 8M3-5l-8 20" fill="none" stroke-width="4"/>
+  </g>
+  <g id="chart">
+    <path d="M-33 24V3h15v21m8 0v-33H5v33m8 0v-48h15v48M-37 25h72" fill="#fffaf0" stroke-width="3"/>
+    <path d="M-33 17h15v7h-15zm23-8H5v15h-15zM13-7h15v31H13Z" fill="#9dcaff"/>
+    <path d="m-35-8 13-11 7 3 15-16m-10 0H0v10" stroke-width="4" fill="none"/>
+  </g>
+  <g id="people">
+    <g fill="#c0a7ff">
+      <circle cx="-22" cy="-10" r="12"/><path d="M-38 15a16 16 0 0 1 32 0Z"/>
+    </g>
+    <g fill="#ff9c89">
+      <circle cx="22" cy="-10" r="12"/><path d="M6 15a16 16 0 0 1 32 0Z"/>
+    </g>
+    <path d="M-22 26a22 22 0 0 1 44 0Z" fill="#fffaf0"/>
+    <rect x="-17" y="-23" width="34" height="28" rx="10" fill="#fffaf0"/>
+    <path d="M0-23v-7"/><circle cy="-31" r="3.5" fill="#ff6d61"/>
+    <rect x="-12" y="-16" width="24" height="15" rx="6" fill="#142747"/>
+    <path d="M-5-10v3m10-3v3" stroke="#fff" stroke-width="3"/>
+  </g>
+  <g id="gallery">
+    <rect x="-29" y="-29" width="56" height="49" rx="3" transform="rotate(-14)" fill="#ffbd71"/>
+    <rect x="-29" y="-22" width="62" height="49" rx="3" fill="#fffaf0"/>
+    <path d="M-23-16h50v31h-50Z" fill="#9ad6ff"/>
+    <circle cx="15" cy="-7" r="5" fill="#ffdc75"/>
+    <path d="M-23 10-7-7 5 6l7-6 15 12v3h-50Z" fill="#ff9380"/>
+  </g>
+  <g id="mail">
+    <rect x="-33" y="-19" width="69" height="46" rx="4" fill="#142747"/>
+    <rect x="-35" y="-22" width="69" height="46" rx="4" fill="#fffaf0"/>
+    <path d="m-33 21 26-22h14l25 22" fill="#ffe5da"/>
+    <path d="M-33-20 0 7 32-20" fill="#fffaf0"/>
+    <path d="M0 14C-31-5-6-17 0-6 7-17 29-5 0 14Z" fill="#ff716e"/>
+  </g>
 
-  <div class="content-overlay">
-    <section class="section-content section-content--1 active" data-section="0" aria-labelledby="audiences-title">
-      <div class="content">
-        <span class="eyebrow">01 / Synthetic customers</span>
-        <h1 id="audiences-title">Meet your audience.<br>Before you make your move.</h1>
-        <p>Explore how different customers might respond to your next idea. Start with a simulated audience, built around the people you want to reach.</p>
-        <a class="btn btn--primary" href="/panels/">Try Panels demo <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <section class="section-content section-content--2" data-section="1" aria-labelledby="ideas-title" inert>
-      <div class="content">
-        <span class="eyebrow">02 / Explore the possibilities</span>
-        <h2 id="ideas-title">A new idea.<br>A thousand perspectives.</h2>
-        <p>Compare messages, product concepts and prices. Look beyond a single answer to see where customer segments agree—and where they don’t.</p>
-        <a class="btn btn--primary" href="/panels/#simulator">Explore the simulator <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <section class="section-content section-content--3" data-section="2" aria-labelledby="confidence-title" inert>
-      <div class="content">
-        <span class="eyebrow">03 / Make the next move count</span>
-        <h2 id="confidence-title">Simulate possibilities.<br>Validate with people.</h2>
-        <p>Synthetic responses are a starting point, not proof of real demand. We help define the study, test the assumptions and plan what to check with real customers.</p>
-        <a class="btn btn--outline" href="/studio.html?view=connect">Build a study with us <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-  </div>
+<path id="arrow" d="M3 12h17m-7-7 7 7-7 7"/>
+<path id="external" d="M5 19 19 5M6.5 5H19v12.5"/>
+<path id="close" d="M5 5l14 14M5 19 19 5"/>
+<path id="reset" d="M3.5 10a8.5 8.5 0 1 1 1.2 7M3.5 4v6h6"/>
+<path id="down" d="M12 3v17M5 13l7 7 7-7"/>
+<path id="menu" d="M3 9h18M3 15h18"/>
+<path id="cursor" d="M3 2v19l5.1-5 3.8 8.1 4.3-2.2-3.8-7.5H20Z"/>
+<linearGradient id="foil" x1="0" x2="1" y1="0" y2="0">
+<stop stop-color="#000" stop-opacity=".35"/><stop offset=".06" stop-color="#fff" stop-opacity=".19"/><stop offset=".12" stop-color="#321b05" stop-opacity=".09"/><stop offset=".24" stop-color="#fff" stop-opacity=".06"/><stop offset=".52" stop-color="#fff" stop-opacity=".25"/><stop offset=".77" stop-color="#fff" stop-opacity=".03"/><stop offset=".9" stop-color="#351300" stop-opacity=".17"/><stop offset=".955" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#260901" stop-opacity=".35"/>
+</linearGradient>
+<linearGradient id="lip" x2="0" y2="1"><stop stop-color="#2e1100" stop-opacity=".28"/><stop offset=".25" stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-opacity="0"/><stop offset="1" stop-opacity=".14"/></linearGradient>
+<path id="bag" d="M32 13Q31 9 35 9H175Q179 9 178 13L179 54Q190 166 194 227L189 241Q147 251 105 250Q63 251 21 241L16 227Q22 136 31 54Z"/>
+<pattern id="crimp" x="0" y="0" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5h3" stroke="#2b1608" stroke-opacity=".26" stroke-width=".8"/></pattern>
+<g id="coffee" fill="#311c12" font-family="Inter,sans-serif" text-anchor="middle">
+ <use href="#bag" fill="currentColor"/><use href="#bag" fill="url(#foil)"/>
+ <rect x="32" y="10" width="146" height="13" fill="url(#crimp)"/>
+ <path d="M32 23H178V49H32Z" fill="url(#lip)"/><path d="M33 37H177" stroke="white" opacity=".33" stroke-width="2"/>
+ <path d="M30 65 26 177l16 55-20-21zm150 0-7 161 12-23-5-48Z" fill="#351300" opacity=".075"/>
+ <path d="M17 221Q103 236 193 221L189 241Q115 259 21 241Z" fill="url(#lip)"/>
+ <circle cx="105" cy="84" r="24" fill="#2c1c12"/>
+ <path d="M89 89Q97 79 103 93Q112 68 122 91M104 93v8" fill="none" stroke="currentColor" stroke-width="2"/>
+ <circle cx="105" cy="78" r="4" fill="currentColor"/>
+ <text x="104" y="143" font-weight="625" letter-spacing="-2.7" font-size="42">Demo</text>
+ <text x="104" y="166" font-weight="550" letter-spacing="-.85" font-size="21">Coffee Co.</text>
+ <path d="M61 178H149" stroke="#3a1c14" stroke-width=".8"/>
+ <text x="105" y="215" font-size="8" letter-spacing="1.5">250 G</text>
+</g>
 
-  <div class="journey-meta" aria-hidden="true"><span data-scroll-label>Scroll to explore</span><span class="journey-track"><i></i></span><span data-chapter-count>01 — 03</span></div>
-  <div class="media-status" role="status" hidden><span data-media-message></span><button type="button" data-retry hidden>Retry animation</button></div>
-  <a class="font-credit" href="https://www.onlinewebfonts.com/fonts" target="_blank" rel="noopener">Type: Web Fonts</a>
-  <noscript><style>.section-content{position:relative;opacity:1;inset:auto;min-height:90vh;pointer-events:auto}.section-content *{opacity:1!important;transform:none!important}.content-overlay{position:absolute;height:auto;pointer-events:auto}.section-content[inert]{display:none}</style></noscript>
-</body>
-</html>
+</defs></svg>
+
+<header>
+ <button class="brand" data-go="overview" aria-label="Flittle Research home"><span class="word">fli<img src="../assets/mascot.svg" alt="">le</span><span class="division">Research</span></button>
+ <nav class="seg" id="chapters" aria-label="Research sections"><i></i>
+ <button data-go="overview" aria-current="page">Overview</button><button data-go="approach">Approach</button><button data-go="panels">Panels</button><button data-go="graph">Knowledge graph</button><button data-go="publications">Publications</button>
+ </nav>
+ <div class="head-end"><button class="plan" data-sheet="brief">Plan a study <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#external"/></svg></button><button class="circle" id="mobileMenu" aria-label="Section menu" aria-controls="chapters" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#menu"/></svg></button></div>
+</header>
+<main>
+<section class="hero" id="overview">
+ <div class="copy">
+ <div class="label"><i class="spark"></i>Synthetic consumer research</div>
+ <h1>We study how<br>India chooses.</h1>
+ <p>Flittle is a technology consultancy. Our research team combines survey data with simulated audiences to help companies decide what to build, how to price it and what to test with customers.</p>
+ <div class="actions"><button class="primary" data-go="approach">How we work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></button><button class="textBtn" data-go="publications">Read our research <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#external"/></svg></button></div>
+ </div>
+ <div class="universe" role="group" aria-label="Explore the four India samples">
+ <canvas id="network" aria-hidden="true"></canvas>
+ <button class="sat" data-pop="0">Developers</button><button class="sat" data-pop="1">ChatGPT users</button><button class="sat" data-pop="2">Bengaluru</button><button class="sat" data-pop="3">Delhi NCT</button>
+ </div>
+ <div class="hero-base">
+ <div class="player"><button class="circle" id="replay" title="Replay entrance" aria-label="Replay entrance"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#reset"/></svg></button><button class="circle" id="pause" aria-label="Pause network" title="Pause network"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+ <button data-go="approach" class="scrollCue">Scroll to explore <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></button>
+ <button class="caption" data-go="graph">Explore the knowledge graph <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+ </div>
+</section>
+<section class="sheet light" id="approach">
+ <div class="wrap">
+ <div class="label"><i class="spark"></i>Our approach</div>
+ <div class="opening"><h2>One decision at a time.</h2><p>Bring us a choice between two products, prices or messages. We turn it into a study your team can use.</p></div>
+ <div class="process">
+ <div id="sketch" aria-hidden="true"><svg viewBox="0 0 480 320" id="diagram"></svg><span></span></div>
+ <div class="steps">
+ <details open><summary>Define the decision</summary><p>We agree on the customer group, the alternatives and the result that would change your plan. For a price test, we also give buyers the option to walk away.</p></details>
+ <details><summary>Build the audience</summary><p>We use relevant surveys and, when available, your own customer data to model groups of buyers. We keep household and individual evidence separate.</p></details>
+ <details><summary>Compare alternatives</summary><p>We change one feature at a time and compare the simulated response with a simple estimate from the available data. We flag cases where both methods give the same answer.</p></details>
+ <details><summary>Check with people</summary><p>You receive a comparison, its assumptions and a short list of questions for real customers. For a new field test, we agree on the scoring method before the answers come in.</p></details>
+ </div>
+ </div>
+ </div>
+</section>
+<section class="sheet" id="panels"><div class="wrap">
+ <div class="label"><i class="spark"></i>Our product</div>
+ <div class="opening"><h2>Flittle Panels</h2><p>Panels is the tool we use to set up a simulated audience and compare options. Try designing a question for a coffee brand.</p></div>
+ <div class="two demo">
+ <div class="copy">
+ <h3>What should we test?</h3>
+ <div class="seg" id="modes" role="group" aria-label="Select a scenario"><i></i><button aria-pressed="true">Price</button><button aria-pressed="false">Product</button><button aria-pressed="false">Message</button></div>
+ <div class="questions" aria-live="polite">
+ <p>Would buyers pay ₹50 more for the same 250 g bag? Show each group one price and let buyers decline.</p>
+ <p>Would buyers choose whole beans or ground coffee? Keep the roast, weight and price the same.</p>
+ <p>Do buyers care more about origin or freshness? Test two descriptions of the same coffee at the same price.</p>
+ </div>
+ <button class="textBtn" data-sheet="brief">Plan this study <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#external"/></svg></button>
+ <p class="fine">This example shows a study design. It contains no consumer responses.</p>
+ </div>
+  <div class="example pane" data-mode="0">
+ <div class="case-label"><span>Demo Coffee Co.</span><span>Illustrative brief</span></div>
+ <div class="packs">
+ <div class="pack">
+ <svg viewBox="0 0 210 258" role="img" aria-label="Coffee option A"><use href="#coffee"/><text x="105" y="196">GROUND</text></svg>
+ <b>₹399</b><span>250 g · Ground</span>
+ </div>
+ <div class="pack">
+ <svg viewBox="0 0 210 258" role="img" aria-label="Coffee option B"><use href="#coffee"/><text x="105" y="196">GROUND</text></svg>
+ <b>₹449</b><span>250 g · Ground</span>
+ </div>
+ </div>
+ <div class="offer"><span>Other choice</span>Neither</div>
+ </div>
+
+ </div>
+ </div></section>
+<section class="sheet map" id="graph"><div class="wrap">
+ <div class="label"><i class="spark"></i>Knowledge graph</div>
+ <div class="opening"><h2>Trace a finding.</h2><p>Follow a survey from its source to the people or households it describes. Select a question to see the result and how we interpret it.</p></div>
+ <div id="pops" class="seg" role="group" aria-label="Select a population"><i></i><button aria-pressed="true">Developers</button><button aria-pressed="false">ChatGPT</button><button aria-pressed="false">Bengaluru</button><button aria-pressed="false">Delhi NCT</button></div>
+ <div class="atlas">
+ <div class="branches" id="branches"><svg id="ties" aria-hidden="true"></svg><a id="source" target="_blank" rel="noopener"></a><div id="sample"></div><div id="topics" role="group" aria-label="Observed measures"></div></div>
+ <div class="insight" aria-live="polite"><div id="fieldLabel" class="label"></div><div id="share"></div><p id="meaning"></p><p id="limit" class="fine"></p><button id="related" class="textBtn">Read the research <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#external"/></svg></button></div>
+ </div>
+ <div class="mapnote">Lines connect sources, samples and measured answers. Each percentage describes the selected sample.</div>
+</div></section>
+<section class="sheet light" id="publications">
+ <div class="wrap">
+ <div class="label"><i class="spark"></i>Flittle Research &nbsp; / &nbsp; India</div>
+ <div class="opening"><h2>Publications</h2><p>Read our studies, examine the comparisons and see where the model fell short.</p></div>
+ <div class="seg" id="filters" role="group" aria-label="Filter publications"><i></i><button aria-pressed="true">All</button><button aria-pressed="false">Studies</button><button aria-pressed="false">Methods</button></div>
+ <div id="library"></div>
+ </div>
+</section>
+<section id="contact" class="sheet">
+ <h2>What are you deciding?</h2>
+ <p>Tell us about the choice, the audience and what is at stake.</p>
+ <button class="primary" data-sheet="brief">Plan a study <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#external"/></svg></button>
+</section>
+</main>
+<footer><button data-go="overview" class="brand"><span class="word">fli<img src="../assets/mascot.svg" alt="">le</span><span class="division">Research</span></button>
+<div><button data-go="panels">Panels</button><button data-go="publications">Publications</button><button data-go="overview">Back to top ↑</button></div></footer>
+<div id="entrance" aria-hidden="true">
+ <div class="floor"></div>
+ <svg class="folder" viewBox="0 0 200 164" fill="none" stroke="#142747" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <use href="#file-back"/><use class="paper" href="#sheets"/><g class="flap"><use href="#file-front"/><g transform="translate(95 107) rotate(11)"><use href="#people"/></g></g></svg>
+ <div class="portal"></div>
+</div>
+<div id="pointers" aria-hidden="true"></div>
+
+<dialog id="reader" aria-labelledby="title">
+ <div class="sheetTop"><button class="exit">← Publications</button><div><button id="print">Print / PDF</button><button class="close circle" aria-label="Close article" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button></div></div>
+ <article><div class="label" id="byline"></div><h2 id="title"></h2><div id="contents"></div>
+ <div class="paperlinks"><a id="download" download>Download data ↓</a><button id="trace">Explore this sample ↗</button></div>
+ </article>
+</dialog>
+<template id="articles"><article slug="ai" kind="Study" type="Retrospective" title="AI use rose faster than approval" deck="What three years of survey responses tell us about developers in India." pop="0" field="0">
+<p>In 2023, 45.6% of professional developers in India who answered Stack Overflow’s question used AI tools. By 2025, that share had reached 89.3%. Favourable views moved much less.</p>
+ <table><caption>Reported shares in each India sample</caption><thead><tr><th>Answer</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody>
+ <tr><th>Using AI</th><td>45.6%</td><td>68.9%</td><td>89.3%</td></tr>
+ <tr><th>Favourable</th><td>76.9%</td><td>78.7%</td><td>79.6%</td></tr></tbody></table>
+ <h3>What we’d ask next</h3>
+ <p>Using a tool, liking it and paying for it are different decisions. Before setting a price for a developer tool, ask who pays and how often they use it.</p>
+ <h3>How close was the estimate?</h3>
+ <p>Keeping 2023 shares left us 43.68 percentage points short on AI use in 2025. After seeing the results, we tested an adjusted trend based on 2023 and 2024. That produced a 90.47% estimate. The survey recorded 89.32% (1,497 of 1,676).</p>
+ <p>We compared the average absolute error across answer options for each question. The adjusted trend did best on usage. Reusing the 2024 results did best on attitudes.</p>
+ <table><caption>Average error in percentage points, 2025</caption><thead><tr><th>Method</th><th>Use</th><th>Attitude</th></tr></thead><tbody>
+ <tr><th>Keep 2023 shares</th><td>29.12</td><td>2.70</td></tr>
+ <tr><th>Repeat 2024 shares</th><td>13.63</td><td><strong>1.22</strong></td></tr>
+ <tr><th>Extend the trend</th><td>1.86</td><td>1.48</td></tr>
+ <tr><th>Flittle’s adjusted trend</th><td><strong>1.14</strong></td><td>1.37</td></tr></tbody></table>
+ <h3>Where the evidence ends</h3>
+ <p>These are separate volunteer samples. The 2025 survey offered more ways to report AI use. The model used group rates for each question. These comparisons cannot establish individual preferences, city differences or future accuracy.</p>
+ <p class="refs">Flittle’s analysis of the <a target="_blank" rel="noopener" href="https://survey.stackoverflow.co/">Stack Overflow Developer Survey</a> · <a target="_blank" rel="noopener" href="https://survey.stackoverflow.co/2025/methodology">Methodology</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a> · <a href="https://opendatacommons.org/licenses/dbcl/1-0/" rel="noopener" target="_blank">DbCL</a>.</p>
+
+<p class="refs">Usage question responses in 2023, 2024 and 2025 numbered 3,935, 2,991 and 1,676. Attitude counts were 3,244, 2,702 and 1,633. We omitted blank answers separately for each question.</p>
+</article>
+<article slug="beverages" kind="Study" type="Household study" title="Coffee at home in Bengaluru and Delhi" deck="What a household purchase record can tell us about a potential market." pop="2" field="0">
+<p>In the urban households we examined, coffee powder appeared more often in Bengaluru Urban district than in Delhi NCT. That gives a coffee brand a reason to ask about preparation habits before testing a particular roast.</p>
+<table><caption>Weighted share with a recorded entry, 2023–24 evaluation sample</caption><thead><tr><th>Item</th><th>Bengaluru</th><th>Delhi NCT</th></tr></thead><tbody><tr><th>Coffee powder</th><td>33.13%</td><td>13.94%</td></tr><tr><th>Tea leaves</th><td>68.79%</td><td>98.19%</td></tr><tr><th>Coffee cups</th><td>34.47%</td><td>3.01%</td></tr></tbody></table>
+<h3>What counts as a purchase?</h3>
+<p>We counted a beverage entry when the survey recorded a positive quantity or value. Households could record several items. A missing entry may reflect underreporting. The shares describe the selected households and cannot identify the person who used the product.</p>
+<h3>What we can take to a brand</h3>
+<p>Ask who buys coffee for the home, whether they prepare it there and which format they use. A preference test for a new blend would need answers from those buyers.</p>
+<h3>How we checked the result</h3>
+<p>We used survey weights for 414 urban households in Bengaluru Urban district and 613 in Delhi NCT from panels 9 and 10. No proposed beverage relationship passed our checks in Bengaluru. One in Delhi showed a possible association between two cold beverage categories, but the improvement in individual scores was uncertain.</p>
+<p class="refs">Source — <a href="https://microdata.gov.in/nada/index.php/catalog/237" target="_blank" rel="noopener">MoSPI Household Consumption Expenditure Survey 2023–24</a>, using <a href="https://github.com/advaitmoharir/hces_2023/tree/4ad86c589c7b280309721af16fad4365c9810b04/04_clean" target="_blank" rel="noopener">Advait Moharir’s prepared data</a>.</p>
+</article>
+<article slug="plus" kind="Study" type="Sample comparison" title="Who had ChatGPT Plus?" deck="A check on subscription status and the limits of using it to measure demand." pop="1" field="0">
+<p>In a study of 557 ChatGPT participants in India, 94 of the first 445 participants in our split had Plus status. We used that share to estimate the rate for the remaining 112 participants.</p>
+<table><caption>Plus status in the two groups</caption><thead><tr><th>Group</th><th>With Plus</th><th>Share</th></tr></thead><tbody><tr><th>Development</th><td>94 of 445</td><td>21.12%</td></tr><tr><th>Held out</th><td>22 of 112</td><td>19.64%</td></tr></tbody></table>
+<h3>The simple estimate tied the model</h3>
+<p>The gap was 1.48 percentage points. Adding profile information gave no measurable improvement over using the original group rate. At this sample size one participant changes the result by almost 0.9 points.</p>
+<h3>Who actually paid?</h3>
+<p>Having Plus tells us the account status. It leaves open whether a participant paid personally or someone else covered the cost. A pricing study should ask about the last payment and any employer reimbursement.</p>
+<p class="refs">Source — <a href="https://github.com/gvrkiran/how-people-use-chatgpt-data" target="_blank" rel="noopener">How People Use ChatGPT</a>. We used the India demographics file and a reproducible participant split. No conversation text was used. The sample cannot establish a national subscription rate.</p>
+</article>
+<article slug="languages" kind="Study" type="Retrospective" title="Where our developer estimates missed" deck="Four programming languages, a close call on JavaScript and a larger gap on Python." pop="0" field="2">
+<p>Among 1,516 professional developers in India who answered the programming languages question in 2025, 52.97% selected Python. Our estimate was 48.83%. That difference was more than twice the average gap across four languages.</p>
+<table><caption>Share selecting each language, India sample</caption><thead><tr><th>Language</th><th>Estimate</th><th>Survey</th></tr></thead><tbody><tr><th>Python</th><td>48.83%</td><td>52.97%</td></tr><tr><th>JavaScript</th><td>70.09%</td><td>70.25%</td></tr><tr><th>TypeScript</th><td>43.25%</td><td>45.25%</td></tr><tr><th>Go</th><td>13.63%</td><td>15.50%</td></tr></tbody></table>
+<h3>Would a simpler method work?</h3>
+<p>Yes. Extending the previous annual trend produced the same 2.04 percentage point average absolute gap as Flittle’s estimates. The largest miss was Python at 4.14 points. The smallest was JavaScript at 0.16.</p>
+<p>All four figures came from a single question with multiple selections. A respondent could choose several languages. These results describe one sample and give us no evidence that adding profile links improved these answers.</p>
+<p class="refs">Flittle analysis of the <a href="https://survey.stackoverflow.co/" target="_blank" rel="noopener">Stack Overflow Developer Survey</a>, 2023–25. The three language question counts were 3,897, 2,943 and 1,516. <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a> · <a href="https://opendatacommons.org/licenses/dbcl/1-0/" target="_blank" rel="noopener">DbCL</a>.</p>
+</article>
+<article slug="profiles" kind="Method" type="Methods note" title="When does a profile link help?" deck="A better description of who is in an audience can still leave survey answers unchanged." pop="0" field="1">
+<p>Imagine building a group of developers by drawing age, education and employer size independently. Each trait could have the right frequency, yet their combinations could look unlike those in the survey.</p>
+<h3>Checking the combinations</h3>
+<p>We compared a model that preserved a relationship between two traits with one that kept the same overall shares but treated the traits as independent. We checked both against the 2025 India sample of 1,846 professional developers.</p>
+<table><caption>Joint distribution error, in percentage points</caption><thead><tr><th>Pair</th><th>Independent</th><th>Linked</th></tr></thead><tbody><tr><th>Age and education</th><td>9.58</td><td>6.76</td></tr><tr><th>Age and employer size</th><td>13.42</td><td>9.24</td></tr></tbody></table>
+<p>The measure is total variation. It describes how much probability would have to move between groups to match the survey table. Lower values mean closer agreement.</p>
+<h3>Why we score answers separately</h3>
+<p>Both links improved the profile comparisons. Neither improved the estimates of AI use or programming language use. A business decision about adoption still needs evidence for adoption itself.</p>
+<p class="refs">Flittle’s retrospective comparison of <a target="_blank" rel="noopener" href="https://survey.stackoverflow.co/">Stack Overflow Developer Survey</a> India samples, 2023–25. <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a> · <a href="https://opendatacommons.org/licenses/dbcl/1-0/" target="_blank" rel="noopener">DbCL</a>.</p>
+</article>
+</template>
+<dialog id="brief" aria-labelledby="brief-title">
+ <div class="sheetTop"><span>Flittle Research &nbsp; / &nbsp; Study brief</span><button class="circle close" aria-label="Close study planner" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button></div>
+ <article>
+ <h2 id="brief-title">Plan a study.</h2>
+ <p>Start with one decision. Download a brief to share with your team or bring to Flittle.</p>
+ <form id="planner">
+ <label>What are you comparing?<select id="topic"><option>Price</option><option>Product</option><option>Message</option></select></label>
+ <label>Who are you trying to reach?<input id="audience" required maxlength="190" placeholder="e.g. Weekly coffee buyers in Bengaluru"></label>
+ <label>What do you need to decide?<textarea id="question" required maxlength="1000" rows="3" placeholder="e.g. Should we sell a 250 g bag at ₹399 or ₹449?"></textarea></label>
+ <div class="actions"><button class="primary" type="submit">Download brief ↓</button><a class="textBtn" href="https://www.flittle.space/studio.html?view=connect" rel="noopener" target="_blank">Contact Flittle ↗</a></div>
+ <small role="status">Private preview. Nothing is submitted.</small>
+ </form></article>
+</dialog>
+
+<script type="application/json" id="datasets">
+{
+  "graph": [
+    {
+      "name": "Developers",
+      "source": "Stack Overflow Developer Survey",
+      "area": "India · 2025",
+      "unit": "developers in the survey",
+      "url": "https://survey.stackoverflow.co/2025/methodology",
+      "fields": [
+        {
+          "label": "Use AI tools",
+          "observed": 89.32,
+          "n": 1676,
+          "paper": "ai"
+        },
+        {
+          "label": "View AI favourably",
+          "observed": 79.61,
+          "n": 1633,
+          "paper": "ai"
+        },
+        {
+          "label": "Selected Python",
+          "observed": 52.97,
+          "n": 1516,
+          "paper": "languages"
+        },
+        {
+          "label": "Selected JavaScript",
+          "observed": 70.25,
+          "n": 1516,
+          "paper": "languages"
+        },
+        {
+          "label": "Selected TypeScript",
+          "observed": 45.25,
+          "n": 1516,
+          "paper": "languages"
+        },
+        {
+          "label": "Selected Go",
+          "observed": 15.5,
+          "n": 1516,
+          "paper": "languages"
+        }
+      ]
+    },
+    {
+      "name": "ChatGPT",
+      "source": "How People Use ChatGPT",
+      "area": "India · Held-out sample",
+      "unit": "participants in the comparison",
+      "url": "https://github.com/gvrkiran/how-people-use-chatgpt-data",
+      "fields": [
+        {
+          "label": "Have Plus status",
+          "observed": 19.64,
+          "n": 112,
+          "paper": "plus"
+        }
+      ]
+    },
+    {
+      "name": "Bengaluru",
+      "source": "Household Consumption Expenditure Survey",
+      "area": "Bengaluru Urban district · 2023–24",
+      "unit": "urban households in the comparison",
+      "url": "https://microdata.gov.in/nada/index.php/catalog/237",
+      "fields": [
+        {
+          "label": "Coffee powder",
+          "observed": 33.13,
+          "n": 414,
+          "paper": "beverages"
+        },
+        {
+          "label": "Tea leaves",
+          "observed": 68.79,
+          "n": 414,
+          "paper": "beverages"
+        },
+        {
+          "label": "Tea cups",
+          "observed": 56.08,
+          "n": 414,
+          "paper": "beverages"
+        },
+        {
+          "label": "Coffee cups",
+          "observed": 34.47,
+          "n": 414,
+          "paper": "beverages"
+        },
+        {
+          "label": "Mineral water",
+          "observed": 13.69,
+          "n": 414,
+          "paper": "beverages"
+        }
+      ]
+    },
+    {
+      "name": "Delhi NCT",
+      "source": "Household Consumption Expenditure Survey",
+      "area": "Delhi NCT · 2023–24",
+      "unit": "urban households in the comparison",
+      "url": "https://microdata.gov.in/nada/index.php/catalog/237",
+      "fields": [
+        {
+          "label": "Coffee powder",
+          "observed": 13.94,
+          "n": 613,
+          "paper": "beverages"
+        },
+        {
+          "label": "Tea leaves",
+          "observed": 98.19,
+          "n": 613,
+          "paper": "beverages"
+        },
+        {
+          "label": "Tea cups",
+          "observed": 61.5,
+          "n": 613,
+          "paper": "beverages"
+        },
+        {
+          "label": "Coffee cups",
+          "observed": 3.01,
+          "n": 613,
+          "paper": "beverages"
+        },
+        {
+          "label": "Mineral water",
+          "observed": 21.5,
+          "n": 613,
+          "paper": "beverages"
+        }
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "slug": "ai",
+      "kind": "Study",
+      "type": "Retrospective",
+      "title": "AI use rose faster than approval",
+      "deck": "What three years of survey responses tell us about developers in India.",
+      "pop": "0",
+      "field": "0"
+    },
+    {
+      "slug": "beverages",
+      "kind": "Study",
+      "type": "Household study",
+      "title": "Coffee at home in Bengaluru and Delhi",
+      "deck": "What a household purchase record can tell us about a potential market.",
+      "pop": "2",
+      "field": "0"
+    },
+    {
+      "slug": "plus",
+      "kind": "Study",
+      "type": "Sample comparison",
+      "title": "Who had ChatGPT Plus?",
+      "deck": "A check on subscription status and the limits of using it to measure demand.",
+      "pop": "1",
+      "field": "0"
+    },
+    {
+      "slug": "languages",
+      "kind": "Study",
+      "type": "Retrospective",
+      "title": "Where our developer estimates missed",
+      "deck": "Four programming languages, a close call on JavaScript and a larger gap on Python.",
+      "pop": "0",
+      "field": "2"
+    },
+    {
+      "slug": "profiles",
+      "kind": "Method",
+      "type": "Methods note",
+      "title": "When does a profile link help?",
+      "deck": "A better description of who is in an audience can still leave survey answers unchanged.",
+      "pop": "0",
+      "field": "1"
+    }
+  ],
+  "files": {
+    "ai": "data:text/csv;base64,aW5kaWFfc2FtcGxlLHF1ZXN0aW9uLGFuc3dlcixjb21wYXJpc29uLGZsaXR0bGVfcGN0LG9ic2VydmVkX3BjdCxhYnNvbHV0ZV9nYXBfcHANClN0YWNrIE92ZXJmbG93IEluZGlhLEFJIHVzZSxVc2luZywyMDI1LDkwLjQ3NDkwMSw4OS4zMTk4MDksMS4xNTUwOTINClN0YWNrIE92ZXJmbG93IEluZGlhLEFJIHVzZSxQbGFuIHRvIHVzZSwyMDI1LDYuOTQyMTA1LDYuMzg0MjQ4LDAuNTU3ODU3DQpTdGFjayBPdmVyZmxvdyBJbmRpYSxBSSB1c2UsTm8gcGxhbnMsMjAyNSwyLjU4Mjk5NCw0LjI5NTk0MywxLjcxMjk0OQ0KU3RhY2sgT3ZlcmZsb3cgSW5kaWEsQXR0aXR1ZGUsRmF2b3VyYWJsZSwyMDI1LDgwLjE2MjMwNCw3OS42MDgwODMsMC41NTQyMjENClN0YWNrIE92ZXJmbG93IEluZGlhLEF0dGl0dWRlLEluZGlmZmVyZW50LDIwMjUsMTQuOTE3NDg0LDEyLjczNzI5MywyLjE4MDE5DQpTdGFjayBPdmVyZmxvdyBJbmRpYSxBdHRpdHVkZSxVbmZhdm91cmFibGUsMjAyNSw0LjQ3MTYzOSw1LjE0MzkwNywwLjY3MjI2OA0KU3RhY2sgT3ZlcmZsb3cgSW5kaWEsQXR0aXR1ZGUsVW5zdXJlLDIwMjUsMC40NDg1NzMsMi41MTA3MTYsMi4wNjIxNDMNCg==",
+    "languages": "data:text/csv;base64,aW5kaWFfc2FtcGxlLHF1ZXN0aW9uLGFuc3dlcixjb21wYXJpc29uLGZsaXR0bGVfcGN0LG9ic2VydmVkX3BjdCxhYnNvbHV0ZV9nYXBfcHANClN0YWNrIE92ZXJmbG93IEluZGlhLFB5dGhvbixTZWxlY3RlZCwyMDI1LDQ4LjgzMjY3MSw1Mi45NjgzMzgsNC4xMzU2NjcNClN0YWNrIE92ZXJmbG93IEluZGlhLFB5dGhvbixOb3Qgc2VsZWN0ZWQsMjAyNSw1MS4xNjczMjksNDcuMDMxNjYyLDQuMTM1NjY3DQpTdGFjayBPdmVyZmxvdyBJbmRpYSxKYXZhU2NyaXB0LFNlbGVjdGVkLDIwMjUsNzAuMDg4NDk0LDcwLjI1MDY2LDAuMTYyMTY1DQpTdGFjayBPdmVyZmxvdyBJbmRpYSxKYXZhU2NyaXB0LE5vdCBzZWxlY3RlZCwyMDI1LDI5LjkxMTUwNiwyOS43NDkzNCwwLjE2MjE2NQ0KU3RhY2sgT3ZlcmZsb3cgSW5kaWEsVHlwZVNjcmlwdCxTZWxlY3RlZCwyMDI1LDQzLjI1MDYzLDQ1LjI1MDY2LDIuMDAwMDI5DQpTdGFjayBPdmVyZmxvdyBJbmRpYSxUeXBlU2NyaXB0LE5vdCBzZWxlY3RlZCwyMDI1LDU2Ljc0OTM3LDU0Ljc0OTM0LDIuMDAwMDI5DQpTdGFjayBPdmVyZmxvdyBJbmRpYSxHbyxTZWxlY3RlZCwyMDI1LDEzLjYzMzE2NCwxNS41MDEzMTksMS44NjgxNTUNClN0YWNrIE92ZXJmbG93IEluZGlhLEdvLE5vdCBzZWxlY3RlZCwyMDI1LDg2LjM2NjgzNiw4NC40OTg2ODEsMS44NjgxNTUNCg==",
+    "plus": "data:text/csv;base64,aW5kaWFfc2FtcGxlLHF1ZXN0aW9uLGFuc3dlcixjb21wYXJpc29uLGZsaXR0bGVfcGN0LG9ic2VydmVkX3BjdCxhYnNvbHV0ZV9nYXBfcHANCkNoYXRHUFQgSW5kaWEsUGx1cyBzdGF0dXMsUGx1cyx0ZXN0LDIxLjEyMzU5NiwxOS42NDI4NTcsMS40ODA3MzgNCkNoYXRHUFQgSW5kaWEsUGx1cyBzdGF0dXMsTm8gUGx1cyx0ZXN0LDc4Ljg3NjQwNCw4MC4zNTcxNDMsMS40ODA3MzgNCg=="
+  }
+}
+</script>
+<script src="./main.js"></script>
+</body></html>
