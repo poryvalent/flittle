@@ -46,9 +46,23 @@ export function isAllowed(rules, path) {
   return best ? best.allow : true;
 }
 
+/** What a refusing answer said: its status, the path refused and how long it asked us to wait. */
+export function refusal(res, path) {
+  const raw = res.headers && res.headers['retry-after'];
+  let wait = null;
+  if (raw != null) {
+    const n = Number(raw);
+    wait = Number.isFinite(n) ? Math.max(0, Math.round(n)) : Math.max(0, Math.round((Date.parse(raw) - Date.now()) / 1000)) || null;
+  }
+  return { status: res.status, path, retryAfter: wait };
+}
+
 export async function loadRobots(origin) {
   try {
     const res = await safeGet(origin + '/robots.txt', { maxBytes: 512 * 1024, timeoutMs: 5000, accept: 'text/plain' });
+    // Too many requests (429, or Shopify's 430) means "back off", as Google's crawler reads it:
+    // nothing else is fetched, and the lookup reports the refusal.
+    if (res.status === 429 || res.status === 430) return Object.assign([{ allow: false, path: '/' }], { refused: refusal(res, '/robots.txt') });
     if (res.status >= 500) return [{ allow: false, path: '/' }];   // server error: assume no access
     if (res.status >= 400) return [];                                // no robots.txt: everything allowed
     return parseRobots(res.body);

@@ -446,6 +446,15 @@ async function lookup(value, { push = true } = {}) {
     const title = body.reason === 'robots' ? 'This store opts out' : body.reason === 'empty' ? 'Nothing to read here' : body.reason === 'slow' ? 'That store is slow to answer' : body.reason === 'refused' ? 'That store turned us away' : 'We can’t read this one instantly';
     const extra = body.reason === 'robots' ? '' : ' Send it to us and we’ll build a tracker for it by hand.';
     note(title, body.message + extra, { host: body.reason === 'robots' ? '' : body.host || host });
+    if (body.reason === 'refused') {
+      const wait = body.retryAfter;
+      const when = wait == null ? 'in a few minutes' : wait < 90 ? 'in a minute' : `in about ${Math.ceil(wait / 60)} minutes`;
+      const box = document.createElement('p');
+      box.className = 'rw-suggest';
+      box.innerHTML = `Stores sometimes turn readers away for a while when they’re busy. Try again ${esc(when)}. <button type="button" class="btn btn--quiet">Try again</button>`;
+      box.querySelector('button').addEventListener('click', () => lookup(site, { push: false }));
+      status.querySelector('.rw-note')?.append(box);
+    }
     if (body.suggestion) {
       const sg = body.suggestion;
       const box = document.createElement('p');

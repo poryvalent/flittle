@@ -16,7 +16,7 @@
 // to numbers as soon as they are read.
 
 import { safeGet, normaliseSite, FetchError } from './safe-fetch.mjs';
-import { loadRobots, isAllowed } from './robots.mjs';
+import { loadRobots, isAllowed, refusal } from './robots.mjs';
 import { classifyCatalogue } from './classify.mjs';
 import { readStorefront } from './storefront.mjs';
 
@@ -67,16 +67,28 @@ function item(p) {
 // Answers that mean the site turned our reader away (bot protection, rate limits, Shopify's 430),
 // not that the address isn't a shop. Kept apart so a refusal is never reported as "not Shopify".
 const REFUSALS = new Set([401, 403, 429, 430, 503]);
-function noteRefusal(stats, status) {
-  if (REFUSALS.has(status) && !stats.refused) stats.refused = status;
+function noteRefusal(stats, res, path) {
+  if (REFUSALS.has(res.status) && !stats.refused) stats.refused = refusal(res, path);
+}
+// A short Retry-After is honoured once: wait as asked, then ask again. Longer waits are reported.
+const MAX_WAIT_S = 3;
+async function politeGet(url, path, stats, opts) {
+  let res = await safeGet(url, opts);
+  const r = (res.status === 429 || res.status === 430) ? refusal(res, path) : null;
+  if (r && r.retryAfter != null && r.retryAfter <= MAX_WAIT_S) {
+    await new Promise((ok) => setTimeout(ok, Math.max(1, r.retryAfter) * 1000));
+    stats.requests++; stats.retried = (stats.retried || 0) + 1;
+    res = await safeGet(url, opts);
+  }
+  return res;
 }
 
 async function shopify(origin, rules, stats) {
   if (!isAllowed(rules, '/products.json')) return { blocked: true };
-  const first = await safeGet(`${origin}/products.json?limit=${SHOPIFY_PAGE}&page=1`);
+  const first = await politeGet(`${origin}/products.json?limit=${SHOPIFY_PAGE}&page=1`, '/products.json', stats);
   stats.requests++;
   const data = json(first.body);
-  if (first.status !== 200 || !data || !Array.isArray(data.products)) { noteRefusal(stats, first.status); return null; }
+  if (first.status !== 200 || !data || !Array.isArray(data.products)) { noteRefusal(stats, first, '/products.json'); return null; }
   stats.pages = 1; stats.bytes += first.body.length;
   // the store may have redirected us (bare domain to www, or to a custom domain)
   const base = new URL(first.url).origin;
@@ -145,7 +157,7 @@ async function woo(origin, rules, stats) {
   const first = await safeGet(`${origin}${path}?per_page=${WOO_PAGE}&page=1`);
   stats.requests++;
   const data = json(first.body);
-  if (first.status !== 200 || !Array.isArray(data)) { noteRefusal(stats, first.status); return null; }
+  if (first.status !== 200 || !Array.isArray(data)) { noteRefusal(stats, first, path); return null; }
   stats.pages = 1; stats.bytes += first.body.length;
   const base = new URL(first.url).origin;
   let products = data, truncated = false;
@@ -508,6 +520,7 @@ export async function readCatalogue(input, stats = { requests: 0, pages: 0, byte
   const { host, origin } = normaliseSite(input);
   const rules = await loadRobots(origin);
   stats.requests++;
+  if (rules.refused) return { host, unsupported: 'refused', refusal: rules.refused };
   let slow = false;
   let found = await shopify(origin, rules, stats).catch((e) => {
     if (e instanceof FetchError && ['blocked', 'unreachable', 'input'].includes(e.code)) throw e;
@@ -516,12 +529,14 @@ export async function readCatalogue(input, stats = { requests: 0, pages: 0, byte
   });
   if (slow) return { host, unsupported: 'slow' };
   if (found && found.blocked) return { host, unsupported: 'robots' };
+  // Shopify refused the feed: don't go on to ask the same server for WooCommerce's
+  if (!found && stats.refused) return { host, unsupported: 'refused', refusal: stats.refused };
   if (!found) {
     const w = await woo(origin, rules, stats).catch(() => null);
     if (w && w.blocked) return { host, unsupported: 'robots' };
     found = w;
   }
-  if (!found && stats.refused) return { host, unsupported: 'refused', answered: stats.refused };
+  if (!found && stats.refused) return { host, unsupported: 'refused', refusal: stats.refused };
   if (!found) return { host, unsupported: 'platform' };
   if (!found.items.length) return { host, unsupported: 'empty' };
   return { host, found, rules };
@@ -585,7 +600,8 @@ export async function collect(input) {
   if (r.unsupported) {
     const s = r.unsupported === 'platform' ? await suggest(r.host) : null;
     return { ok: true, supported: false, reason: r.unsupported, host: r.host, message: messages[r.unsupported],
-      ...(r.answered ? { answered: r.answered } : {}), ...(s ? { suggestion: s } : {}) };
+      ...(r.refusal ? { answered: r.refusal.status, refusedPath: r.refusal.path, retryAfter: r.refusal.retryAfter } : {}),
+      ...(s ? { suggestion: s } : {}) };
   }
   classifyCatalogue(r.found.items);
   const front = await readStorefront(r.found.base, r.rules, r.found.items, r.found.platform, stats);
