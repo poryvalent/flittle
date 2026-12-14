@@ -32,6 +32,85 @@ function menu(open){
 $('#mobileMenu').onclick=()=>{menu(!menuOpen);if(menuOpen)nav.querySelector('[aria-current]').focus({preventScroll:true})}
 document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)})
 history.scrollRestoration='manual'
+
+// Reveal each block as it crosses the viewport. Only a complete exit rearms it.
+// Keep the sheet itself in normal flow so anchor and history positions stay exact.
+const entrances=new Map()
+function entrySide(rect){
+ return rect.bottom<=0?-1:rect.top>=innerHeight?1:0
+}
+const incoming=new IntersectionObserver(entries=>{
+ for(const {target:el,isIntersecting,boundingClientRect:r} of entries){
+  const part=entrances.get(el)
+  // The entrance transform can move its own target back over the threshold.
+  // Measure its resting position once the animation releases the element.
+  if(!part||part.animation)continue
+  if(!isIntersecting){
+   part.direction=entrySide(r)
+   continue
+  }
+  const dir=part.direction
+  part.direction=0
+  if(!dir||!motion()||el.matches(':focus-within'))continue
+  const k=small.matches ? .6 : 1
+  const x=part.dx*dir*k,y=part.dy*dir*k
+  // Shorten the stagger for navigation clicks.
+  const fast=!!travel
+  part.animation=el.animate([
+    {opacity:.04,translate:x+'px '+y+'px'},
+    {opacity:1,translate:'0px 0px'}
+  ],{duration:fast?620:820,delay:part.delay*(fast ? .45 : 1),
+     easing:'cubic-bezier(.19,.86,.25,1)',fill:'backwards'})
+  part.animation.onfinish=part.animation.oncancel=()=>{
+   part.animation=null
+   if(el.isConnected)part.direction=entrySide(el.getBoundingClientRect())
+  }
+ }
+})
+function reveal(selector,dx,dy,delay=0){
+ for(const el of list(selector)){
+  if(entrances.has(el))continue
+  entrances.set(el,{dx,dy,delay,direction:0,animation:null})
+  incoming.observe(el)
+ }
+}
+function revealCards(){
+ for(const [el,part] of entrances){
+  if(el.isConnected)continue
+  part.animation?.cancel()
+  incoming.unobserve(el)
+  entrances.delete(el)
+ }
+ reveal('.card:first-child',0,56)
+ reveal('.card:nth-child(even)',-44,38)
+ reveal('.card:nth-child(odd):not(:first-child)',44,38,65)
+}
+function setupEntrances(){
+ const vectors={approach:[0,64],panels:[-68,52],graph:[90,0],publications:[0,58]}
+ for(const [id,[x,y]] of Object.entries(vectors)){
+  reveal('#'+id+' .wrap > .label',x*.35,-24)
+  reveal('#'+id+' .opening h2',x,y,25)
+  reveal('#'+id+' .opening p',x*.8,y*.8,85)
+ }
+ reveal('#sketch',0,74)
+ reveal('.steps',56,30,65)
+ reveal('.demo > .copy',-56,48)
+ reveal('.demo > .example',64,55,60)
+ reveal('#pops',72,0)
+ reveal('.atlas',96,0,35)
+ reveal('#filters',0,40)
+ reveal('#contact h2',-50,34)
+ reveal('#contact p',0,36,40)
+ reveal('#contact .primary',0,28,85)
+}
+function settleEntrances(){
+ for(const part of entrances.values())part.animation?.cancel()
+}
+// Keyboard focus should never wait behind a delayed reveal.
+document.addEventListener('focusin',e=>{
+ for(let el=e.target;el;el=el.parentElement)entrances.get(el)?.animation?.cancel()
+})
+
 function scene(id){
  if(active===id)return
  active=id
@@ -40,23 +119,35 @@ function scene(id){
 }
 function scrollState(){
  $('header').classList.toggle('small',scrollY>80)
+ paintScenes()
  if(!travel)scene(stops.slice(0,-1).filter(s=>s.getBoundingClientRect().top<innerHeight*.35).at(-1)?.id||'overview')
 }
 function save(){
  if(!$('dialog[open]'))history.replaceState({y:scrollY,mode,pop,item,filter},'')
 }
-function interrupt(){cancelAnimationFrame(travel);travel=0;if(playing)stopIntro();scrollState()}
+function interrupt(){
+ cancelAnimationFrame(travel)
+ travel=0
+ stopWheel()
+ if(playing)stopIntro()
+ scrollState()
+}
 function move(y,instant=false,after){
  cancelAnimationFrame(travel)
+ stopWheel()
  const from=scrollY,dist=clamp(y,0,document.documentElement.scrollHeight-innerHeight)-from
- const duration=!motion()||instant||Math.abs(dist)<4?0:Math.min(1070,510+Math.abs(dist)*.148),start=performance.now()
+ const travelDistance=Math.abs(dist)
+ const duration=!motion()||instant||travelDistance<4?0:Math.min(1480,430+Math.sqrt(travelDistance)*15)
+ const start=performance.now()
  function frame(now){
   const t=duration?clamp((now-start)/duration):1
-  scrollTo(0,from+dist*(t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2))
+  // Cosine easing gives a gentle departure and a soft landing even on long trips.
+  scrollTo(0,from+dist*(.5-.5*Math.cos(Math.PI*t)))
   if(t<1)travel=requestAnimationFrame(frame)
   else{travel=0;scrollState();save();after?.()}
  }
- frame(start)
+ if(duration)travel=requestAnimationFrame(frame)
+ else frame(start)
 }
 function go(id,push=true,after){
  interrupt();menu(false)
@@ -65,15 +156,61 @@ function go(id,push=true,after){
 }
 list('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))
 addEventListener('scroll',scrollState,{passive:true})
-for(const ev of ['wheel','pointerdown','touchstart'])addEventListener(ev,()=>{if(travel||playing)interrupt()},{passive:true})
+// A critically damped spring smooths stepped mouse wheels. Trackpad gestures,
+// touch, zoom, nested readers and keyboard scrolling retain native momentum.
+let wheelFrame=0,goal=0,positionY=0,velocity=0,previousTime=0,nativeUntil=0
+function stopWheel(){
+ cancelAnimationFrame(wheelFrame)
+ wheelFrame=0
+ velocity=0
+}
+function coast(now){
+ const dt=clamp((now-previousTime)/1000,0,.08)
+ previousTime=now
+ const w=17,err=positionY-goal,rate=velocity+w*err,decay=Math.exp(-w*dt)
+ positionY=goal+(err+rate*dt)*decay
+ velocity=(velocity-rate*w*dt)*decay
+ if(Math.abs(goal-positionY)<.45&&Math.abs(velocity)<10){
+  scrollTo(0,goal)
+  stopWheel()
+  return
+ }
+ scrollTo(0,positionY)
+ wheelFrame=requestAnimationFrame(coast)
+}
+function wheel(e){
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||!e.deltaY)return
+ if(playing||travel)interrupt()
+ if(!motion()||!e.cancelable||$('dialog[open]')||e.target.closest?.('input,textarea,select,[contenteditable]')){
+  stopWheel()
+  return
+ }
+ const now=performance.now(),mode=e.deltaMode
+ if(e.deltaX||(!mode&&(Math.abs(e.deltaY)<48||!Number.isInteger(e.deltaY))))nativeUntil=now+190
+ if(now<nativeUntil){stopWheel();return}
+ const delta=e.deltaY*(mode===1?36:mode===2?innerHeight:1)
+ const max=document.documentElement.scrollHeight-innerHeight
+ if(!wheelFrame||Math.abs(scrollY-positionY)>2||delta*(goal-positionY)<0){
+  // Discard residual travel on reversal, starting at the frame actually on screen.
+  stopWheel()
+  goal=positionY=scrollY
+  previousTime=now-8
+ }
+ goal=clamp(goal+delta,0,max)
+ if(!wheelFrame&&goal===scrollY)return
+ e.preventDefault()
+ if(!wheelFrame)wheelFrame=requestAnimationFrame(coast)
+}
+addEventListener('wheel',wheel,{passive:false})
+for(const ev of ['pointerdown','touchstart'])addEventListener(ev,()=>{if(wheelFrame||travel||playing)interrupt()},{passive:true})
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&menuOpen){menu(false);$('#mobileMenu').focus()}
- if(playing||travel)interrupt()
+ if(playing||travel||wheelFrame)interrupt()
  const g=e.target.closest('.seg')
  if(g&&['ArrowLeft','ArrowRight'].includes(e.key)){
   e.preventDefault()
   const buttons=Array.from(g.querySelectorAll('button')),b=buttons[(buttons.indexOf(e.target)+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length]
-  b.focus({preventScroll:true});if(g!==nav)b.click()
+  b.focus({preventScroll:true});b.click()
  }
 })
 function stopIntro(){
@@ -215,8 +352,200 @@ $('#pause').onclick=()=>{
  $('#pause path').setAttribute('d',pause?'M7 5l11 7-11 7Z':'M8 5v14M16 5v14')
  wake()
 }
-reduce.addEventListener('change',()=>{interrupt();wake()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stopIntro();else wake()})
+reduce.addEventListener('change',()=>{interrupt();settleEntrances();configureScenes();refresh();wake()})
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){stopWheel();if(playing)stopIntro();settleEntrances()}
+ else wake()
+})
+
+// Keep the document scrollable. Each surface pins only after its last row
+// is visible, while the following surface travels over it.
+const passage=$('.passage'),field=$('#audienceField'),buyers=$('#buyers'),ink=buyers.getContext('2d')
+const layers=list('main > *').map(track=>({
+ track,face:track.querySelector(':scope > .wrap, :scope > .hero')||track,
+ last:null
+}))
+const smooth=(a,b,x)=>{
+ const t=clamp((x-a)/(b-a))
+ return t*t*(3-2*t)
+}
+const heights=new ResizeObserver(entries=>{
+ for(const {target,borderBoxSize} of entries){
+  if(target===field){
+   layers.find(layer=>layer.track===passage).last=null
+   continue
+  }
+  const height=borderBoxSize?.[0]?.blockSize??target.offsetHeight
+  target.style.setProperty('--surface-height',height+'px')
+ }
+ paintScenes()
+})
+function configureScenes(){
+ heights.disconnect()
+ document.documentElement.classList.toggle('scroll-scenes',motion())
+ for(const layer of layers){
+  const {face,track}=layer
+  layer.last=null
+  face.style.removeProperty('transform')
+  face.style.removeProperty('opacity')
+  face.style.removeProperty('pointer-events')
+  face.style.removeProperty('--surface-height')
+  if(motion()&&face!==track)heights.observe(face)
+ }
+ if(motion())heights.observe(field)
+}
+function paintScenes(){
+ if(!motion())return
+ const height=field.clientHeight
+ if(!height)return
+ // Read all landmarks before the first paint write. The tracks never transform.
+ const progress=layers.map(({track})=>1+(scrollY-track.offsetTop)/height)
+ layers.forEach((layer,i)=>{
+  const {track,face}=layer
+  const arrive=progress[i],leave=clamp(progress[i+1]||0)
+  if(track===passage){
+   if(arrive>0&&leave<1&&layer.last!==arrive){
+    drawAudience(arrive)
+    layer.last=arrive
+   }
+   return
+  }
+  const key=leave>0?1+leave:clamp(arrive)
+  if(layer.last===key)return
+  layer.last=key
+  const enter=1-smooth(.04,.92,arrive)
+  const exit=smooth(.06,.97,leave)
+  const id=track.id
+  // A quiet lateral shift on the graph and papers. All text stays level.
+  const drift=id==='graph'?3:id==='publications'?-2:0
+  const zoom=id==='panels'?0:id==='contact' ? .09 : .21
+  const size=1-zoom*enter
+  face.style.transform=enter&&zoom?'translate3d('+drift*enter+'%,0,0) scale('+size+')':''
+  const arrival=id==='panels'?smooth(0,.38,arrive):1
+  const fade=id==='approach'?smooth(.05,.84,leave):exit
+  const alpha=arrival*(1-fade)
+  face.style.opacity=alpha===1?'':String(alpha)
+  face.style.pointerEvents=alpha<.15?'none':''
+ })
+}
+
+// Tab can land in a pinned section that the next card has already covered.
+// Reveal the control in its normal reading position without another animation.
+document.querySelector('main').addEventListener('focusin',({target})=>{
+ if(!motion()||!target.matches(':focus-visible'))return
+ const face=target.closest('.wrap,.hero')
+ if(!face)return
+ const r=target.getBoundingClientRect()
+ const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)
+ if(r.top>84&&r.bottom<innerHeight&&target.contains(hit)&&+getComputedStyle(face).opacity>.6)return
+ const bounds=face.getBoundingClientRect()
+ const localY=(r.top-bounds.top)*face.offsetWidth/bounds.width
+ const at=clamp(localY-innerHeight*.4,0,face.offsetHeight-field.clientHeight)
+ scrollTo(0,face.parentElement.offsetTop+at)
+})
+
+// One marker per simulated buyer. The 25/25 split shows assignment to
+// offers, never an estimate of how many people would buy either one.
+const bag=$('.sample-bag'),study=$('.experiment'),groups=list('.cohort')
+function drawAudience(t){
+ const width=field.clientWidth,height=field.clientHeight
+ if(!width||!height)return
+ const dpr=Math.min(devicePixelRatio,2)
+ const xres=Math.round(width*dpr),yres=Math.round(height*dpr)
+ if(buyers.width!==xres||buyers.height!==yres){buyers.width=xres;buyers.height=yres}
+ const expand=smooth(.46,1.07,t),release=smooth(1.46,2.17,t)
+ const inset=(13-7.5*expand)*(1-release)
+ const top=5.5*expand*(1-release),bottom=(54-48.5*expand)*(1-release)
+ const corner=Math.min(34,width*.052)*(1-release)
+ field.style.clipPath='inset('+top+'% '+inset+'% '+bottom+'% round '+corner+'px)'
+ field.style.opacity=String(1-smooth(1.65,2.35,t))
+ ink.setTransform(dpr,0,0,dpr,0,0)
+ ink.clearRect(0,0,width,height)
+
+ const portrait=width<=height,short=!portrait&&height<=560
+ const pitch=portrait?Math.min(width*.049,height*.025):Math.min(width*.023,height*.042)
+ const heading=smooth(short?.87:.76,1.04,t),offer=smooth(.96,1.18,t)
+ const exit=smooth(1.57,1.96,t)
+ const mid=width/2,spread=width*(portrait ? .23 : .27)
+ const rowY=height*(portrait ? .685 : short ? .584 : .523)
+ const centerY=height*(portrait ? .44 : short ? .63 : .61)
+ const rise=height*.085*exit
+ study.style.opacity=String(smooth(.29,.62,t)*(1-exit))
+ study.style.transform='translateY('+(-rise*.6)+'px)'
+ for(const line of study.querySelectorAll('.panel-question,p')){
+  line.style.opacity=String(heading)
+  line.style.transform='translateY('+(1-heading)*16+'px)'
+ }
+ bag.style.opacity=String(offer*(1-exit))
+ bag.style.transform='translateY('+((1-offer)*32-rise)+'px) scale('+(.8+.2*offer)+')'
+ groups.forEach((el,i)=>{
+  const show=smooth(1+i*.045,1.21+i*.045,t)
+  el.style.opacity=String(show*(1-exit))
+  el.style.transform='translate('+((i?1:-1)*(1-show)*28)+'px,'+((1-show)*15-rise)+'px)'
+ })
+
+ // The wider population falls away as the example panel takes shape.
+ const gather=smooth(.3,.82,t)
+ ink.fillStyle='#fff'
+ const gap=clamp(width/55,16,32)
+ for(let i=0;i<height/gap+2;i++){
+  for(let j=-2;j<width/gap+2;j++){
+   const u=j*gap/width,v=i*gap/height
+   const wave=Math.sin(5.6*u+v*2.8-2.3*t)
+   const x=(j+.5*(i&1))*gap+Math.sin(4*v+t*1.8)*gap*1.6
+   const y=gap*i+height*.055*wave
+   const edge=smooth(.23,.5,Math.abs(u-.5))
+   ink.globalAlpha=(.22+.07*wave)*((1-gather)*(1-smooth(.2,.55,t)*(1-edge))+.34*gather*edge)
+   if(ink.globalAlpha<.005)continue
+   ink.beginPath();ink.arc(x,y,gap*(.08+.021*wave-.023*(u-.5)),0,TAU);ink.fill()
+  }
+ }
+
+ const startY=height*(.31+.13*expand)
+ // All five rows share the vertical motion so they stay distinct on phones.
+ const groupY=startY+(rowY-startY)*smooth(.67,1.06,t)
+ ink.save()
+ ink.translate(0,-rise)
+ for(const side of [-1,1]){
+  const target=mid+side*spread
+  // Fine branches link the same pack to both groups.
+  if(t>1.08){
+   ink.lineWidth=.8
+   ink.strokeStyle='#fff'
+   ink.globalAlpha=.19*smooth(1.08,1.24,t)*(1-exit)
+   for(let j=0;j<25;j++){
+    const f=(j-12)/12
+    const x0=mid+side*(portrait?pitch*.85:Math.min(height*.088,width*.06))
+    const y0=centerY+(portrait?height*.048:f*pitch*.46)
+    const x1=target+(portrait?f*pitch*2.2:-side*pitch*2.85)
+    const y1=rowY+(portrait?-pitch*2.85:f*pitch*2.25)
+    const x=(x0+x1)/2,y=(y0+y1)/2
+    ink.beginPath();ink.moveTo(x0,y0)
+    if(portrait)ink.bezierCurveTo(x0,y,x1,y,x1,y1)
+    else ink.bezierCurveTo(x,y0,x,y1,x1,y1)
+    ink.stroke()
+   }
+  }
+  for(let j=0;j<25;j++){
+   const row=Math.floor(j/5)-2,col=j%5-2
+   const split=smooth(.71+(row+2)*.018,1.1+(row+2)*.018,t)
+   const spacing=pitch*(.65+.35*gather)
+   const x=mid+side*((2.5+col)*spacing+(spread-2.5*spacing)*split)
+   const y=groupY+row*spacing
+   const s=spacing
+   ink.globalAlpha=gather*(1-exit)
+   ink.beginPath();ink.arc(x,y-s*.152,s*.147,0,TAU);ink.fill()
+   ink.beginPath()
+   ink.moveTo(x-s*.285,y+s*.22)
+   ink.bezierCurveTo(x-s*.285,y-s*.036,x+s*.285,y-s*.036,x+s*.285,y+s*.22)
+   ink.quadraticCurveTo(x+s*.285,y+s*.29,x+s*.217,y+s*.29)
+   ink.lineTo(x-s*.217,y+s*.29)
+   ink.quadraticCurveTo(x-s*.285,y+s*.29,x-s*.285,y+s*.22)
+   ink.fill()
+  }
+ }
+ ink.restore()
+}
 
 // Four procedural illustrations accompany the research steps.
 function drawStep(n){
@@ -256,8 +585,17 @@ function changeMode(i,animated=true){
  [['Ground','250 g · ₹399','GROUND'],['Whole beans','250 g · ₹399','WHOLE BEANS']],
  [['Grown in Coorg','250 g · ₹399','COORG'],['Roasted today','250 g · ₹399','FRESH ROAST']]
  ][i]
+ const [question,description]=[
+  ['Would buyers pay ₹50 more?','Each group sees one price for the same 250 g bag. Buyers can say no.'],
+  ['Ground or whole beans?','Both groups see a 250 g bag for ₹399. Only the grind changes.'],
+  ['Which message matters more?','Each group sees one claim on the same ₹399 bag of coffee.']
+ ][i]
+ field.dataset.mode=i
+ study.querySelector('.panel-question').textContent=question
+ study.querySelector('p').textContent=description
  list('.pack').forEach((pack,j)=>{
   const [title,sub,face]=options[j]
+  groups[j].querySelector('b').textContent=title
   pack.querySelector('b').textContent=title;pack.querySelector('span').textContent=sub
   pack.querySelector('svg > text').textContent=face
  })
@@ -265,7 +603,9 @@ function changeMode(i,animated=true){
 }
 function connect(){
  const svg=$('#ties'),frame=svg.getBoundingClientRect(),vertical=small.matches
- const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x-frame.x,y:r.y-frame.y,w:r.width,h:r.height}}
+ // The SVG paths use local coordinates even while the sheet is scaling.
+ const factor=frame.width/svg.clientWidth||1
+ const rect=el=>{const r=el.getBoundingClientRect();return {x:(r.x-frame.x)/factor,y:(r.y-frame.y)/factor,w:r.width/factor,h:r.height/factor}}
  const path=(first,last,on)=>{
   const a=rect(first),b=rect(last)
   const x1=a.x+a.w*(vertical?.5:1),y1=a.y+a.h*(vertical?1:.5),x2=b.x+b.w*(vertical?.5:0),y2=b.y+b.h*(vertical?0:.5)
@@ -330,6 +670,7 @@ function library(n,fx=true){
   el.onclick=()=>openSheet(paper.slug)
   out.append(el)
  })
+ revealCards()
  if(fx)animate(out)
 }
 for(const [g,fn] of [['modes',changeMode],['pops',choosePop],['filters',library]]){
@@ -382,6 +723,14 @@ function closeSheet(immediate=false){
  sheet.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(12px) scale(.986)'}],{duration:215,easing:ease}).onfinish=done
 }
 list('[data-sheet]').forEach(b=>b.onclick=()=>openSheet('brief'))
+list('dialog,dialog textarea').forEach(el=>{
+ let hideThumb
+ el.addEventListener('scroll',()=>{
+  el.classList.add('scrolling')
+  clearTimeout(hideThumb)
+  hideThumb=setTimeout(()=>el.classList.remove('scrolling'),720)
+ },{passive:true})
+})
 list('dialog').forEach(d=>{
  d.oncancel=e=>{e.preventDefault();dismiss()}
  d.querySelector('.close').onclick=dismiss
@@ -413,14 +762,16 @@ function restore(s,first=false){
  }
 }
 addEventListener('popstate',e=>{interrupt();restore(e.state)})
-addEventListener('pagehide',()=>{save();stopIntro()})
+addEventListener('pagehide',()=>{save();interrupt();settleEntrances()})
 function refresh(){
  list('.seg').forEach(mark);connect();scrollState()
 }
 addEventListener('resize',()=>{if(!compact.matches)menu(false);refresh()})
+configureScenes()
 drawStep(0)
 restore(history.state,true)
 refresh();fitNetwork();wake()
+setupEntrances()
 if(!scrollY&&!$('dialog[open]')&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')playIntro()
 else stopIntro()
 document.fonts.ready.then(()=>{refresh();requestAnimationFrame(()=>document.documentElement.classList.remove('boot'))})
