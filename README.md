@@ -1,6 +1,6 @@
 # Flittle
 
-The `New` branch opens in an isometric playground. Drive with WASD, arrows, touch controls or a click on the floor. Hold Shift to sprint, or toggle Ã‚Â» on the touch pad. Drive through Flittle and the letters move aside. Park on a folder or select it to enter. The site uses HTML, CSS and ES modules with no build step.
+The `New` branch opens in an isometric playground. Drive with WASD, arrows, touch controls or a click on the floor. Hold Shift to sprint, or toggle » on the touch pad. Drive through Flittle and the letters move aside. Park on a folder or select it to enter. The site uses HTML, CSS and ES modules with no build step.
 
 ## Local preview
 
