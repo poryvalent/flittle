@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Discount Map</title>
+<meta name="claude:search" content="A data report mapping how 72 Indian consumer brands discount on their own websites, read on one day in December 2026. An interactive scatter map places every brand by how much of its catalogue sits below list price and how deep the cut goes, with category comparisons, a sortable table, dated forecasts and the method. Also called a discount benchmark or pricing study of Indian D2C brands.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Flittle">
+<meta property="og:title" content="The Discount Map: how 72 Indian consumer brands price on their own websites">
+<meta property="og:description" content="Half of 72 Indian consumer brands had most of their catalogue on sale on 16 December 2026. Every brand mapped, three pricing patterns, and forecasts we will score on 10 January.">
+<meta property="og:url" content="https://flittle.space/discount-map/">
+<meta property="og:image" content="https://flittle.space/discount-map/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Half of 72 Indian consumer brands had most of their catalogue on sale on 16 December 2026. Every brand mapped, three pricing patterns, and forecasts we will score on 10 January.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1116;--panel:#14161c;--card:#1c1f27;--ink:#f3f5fa;--ink2:#a3a8b8;--ink3:#7f8494;--rule:rgba(236,240,255,.14);--fill:rgba(236,240,255,.06);--glow:#8fd8ff;--ember:#ff3d5a;--disp:"Inter Tight","Inter",Helvetica,Arial,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;margin:0;color:var(--ink)}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:700;max-width:22ch}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:600;max-width:30ch}
+h3{font-size:19px;line-height:1.2;font-weight:600}
+p{margin:0;max-width:68ch;color:var(--ink2)}
+a{color:var(--glow)}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:14px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink3)}
+.top b{color:var(--ink);font-family:var(--disp);font-size:17px;font-weight:700}
+.top span:last-child{margin-left:auto}
+.hero{display:grid;gap:22px}
+.dek{font-size:18px;color:var(--ink2);max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-block:1px solid var(--rule)}
+.kpi{padding:16px 18px 16px 0;display:grid;gap:2px}
+.kpi+.kpi{padding-left:18px;border-left:1px solid var(--rule)}
+.kpi b{font:600 clamp(30px,3.4vw,44px)/1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--ink2)}
+.kpi.hot b{color:var(--ember)}
+@media(max-width:600px){.kpi+.kpi{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+.map{background:var(--panel);border-radius:18px;padding:clamp(14px,2vw,24px);display:grid;gap:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl input{font:16px "Inter",sans-serif;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:min(100%,240px)}
+.ctl input:focus-visible,.chip:focus-visible,th button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.chip{font:500 14px "Inter",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plot{position:relative}
+#sc{display:block;width:100%}
+#sc text{font:13px "Inter",sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;color:var(--ink2);width:230px;box-shadow:0 18px 40px -18px #000;opacity:0;transition:opacity .12s}
+.tip b{display:block;color:var(--ink);font-size:15px}
+.tip i{font-style:normal;color:var(--ink)}
+.note{font-size:14px;color:var(--ink3)}
+.sec{display:grid;gap:20px}
+.sec>p{font-size:17px}
+.bars{display:grid;gap:10px;max-width:760px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px;color:var(--ink2)}
+.bar div{height:22px;border-radius:0 4px 4px 0;background:var(--glow)}
+.bar.hot div{background:var(--ember)}
+.bar b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.way{background:var(--panel);border-radius:16px;padding:20px;display:grid;gap:12px;align-content:start}
+.way p{font-size:15px}
+.way ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.way li{display:flex;justify-content:space-between;gap:12px;font-size:15px;border-top:1px solid var(--rule);padding-top:6px}
+.way li span{color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.strip{display:grid;gap:4px}
+.srow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px;align-items:center;min-height:40px;border-top:1px solid var(--rule)}
+.srow span{font-size:14px;color:var(--ink2)}
+.srow span small{display:block;color:var(--ink3);font-size:13px}
+.track{position:relative;height:30px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--rule)}
+.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 2px var(--panel)}
+.dot.leg{background:var(--panel);border:2.5px solid var(--ember)}
+.med{position:absolute;top:3px;bottom:3px;width:2px;margin-left:-1px;background:var(--ink)}
+.axis{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px;font-size:13px;color:var(--ink3)}
+.axis div{display:flex;justify-content:space-between}
+.stripbox{background:var(--panel);border-radius:18px;padding:clamp(14px,2vw,24px);display:grid;gap:10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);align-items:center}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--glow);vertical-align:-1px;margin-right:6px}
+.key i.leg{background:transparent;border:2.5px solid var(--ember)}
+.key i.med{width:2px;height:14px;border-radius:0;background:var(--ink)}
+.fc{display:grid;gap:0;border-top:1px solid var(--rule)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:center}
+.f p{color:var(--ink);font-size:16px}
+.f small{display:block;color:var(--ink3);font-size:14px;margin-top:2px}
+.f b{font:600 clamp(26px,3vw,36px)/1 var(--disp);color:var(--ember);font-variant-numeric:tabular-nums;text-align:right}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--ink3);font-weight:500}
+th button{all:unset;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:4px}
+th button[aria-sort]{color:var(--ink)}
+td:first-child{color:var(--ink);font-weight:500}
+td{color:var(--ink2)}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 40px}
+.method p{font-size:15px}
+.method p b{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--rule);color:var(--ink3);font-size:14px}
+footer p{color:var(--ink3)}
+@media(max-width:600px){#cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#cats .chip{flex:none}.srow,.axis{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}.bar{grid-template-columns:7em minmax(0,1fr) 2.5em}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+@media print{.map,.stripbox,.way,.f,.bar,tr,h2,h3,.kpis{break-inside:avoid}.ctl,.tip{display:none}.band{padding-block:20px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/" style="color:inherit;text-decoration:none"><b>Flittle</b></a><span>The Discount Map</span><span>December 2026 edition</span></div>
+
+<header class="band"><div class="wrap hero">
+  <h1 id="headline">Half of 72 Indian consumer brands had most of their catalogue on sale on 16 December</h1>
+  <p class="dek">We read every product on each brand's own website on a single day, 16 December 2026, ahead of the January and Republic Day sales, and measured how far each one sat below its list price. Three pricing patterns stood out on the day, and a brand's category said more about how it discounts than whether it is a D2C start-up or an established name.</p>
+  <div class="kpis" id="kpis"></div>
+  <section class="map" id="map" aria-labelledby="map-title">
+    <h3 id="map-title">Every brand, by how much of its catalogue is below list price and how deep the typical cut is</h3>
+    <div class="ctl">
+      <input id="q" type="search" placeholder="Find a brand" aria-label="Find a brand" autocomplete="off">
+      <div class="ctl" id="cats" role="group" aria-label="Category"></div>
+    </div>
+    <div class="plot" id="plot"><svg id="sc" role="img" aria-label="Scatter plot of 72 brands: share of catalogue below list price against median discount"></svg><div class="tip" id="tip"></div></div>
+    <p class="note">Each dot is one brand. Each product counts once, at the size or colour its page opens on. Hover or tap a dot for its figures; the full table is below.</p>
+  </section>
+</div></header>
+
+<section class="band" id="normal"><div class="wrap sec">
+  <h2>On 16 December, being on sale was the norm</h2>
+  <p id="normal-text"></p>
+  <div class="bars" id="dist"></div>
+</div></section>
+
+<section class="band" id="strategies" style="background:var(--panel)"><div class="wrap sec">
+  <h2>Three pricing patterns</h2>
+  <p>Most brands sit between these. The extremes were clear on 16 December; the January reading will show whether they hold.</p>
+  <div class="three" id="ways"></div>
+</div></section>
+
+<section class="band" id="category"><div class="wrap sec">
+  <h2>Category explains more than age</h2>
+  <p id="cat-text">Electronics and mattress brands had nearly their whole catalogue on sale; the typical beauty or wellness brand had four-fifths of its catalogue at or near list price on its own site. Established brands (ringed) turned up at both ends: Borosil had 90% of its catalogue on sale, while Himalaya, Jockey and Lakmé had nothing 10.5% or more below list price.</p>
+  <div class="stripbox">
+    <div class="key"><span><i></i>D2C brand</span><span><i class="leg"></i>Established brand</span><span><i class="med"></i>Category median</span></div>
+    <div class="strip" id="strip"></div>
+    <div class="axis"><span></span><div><span>0%</span><span>Share of catalogue on sale</span><span>100%</span></div></div>
+    <p class="note" id="solo"></p>
+  </div>
+</div></section>
+
+<section class="band" id="forecasts" style="background:var(--panel)"><div class="wrap sec">
+  <h2>On the record: what we expect on 10 January 2027</h2>
+  <p>The January and Republic Day sales are next. We will read the same stores on 10 January with the same method and publish the score, misses included. A brand we cannot read that day is left out of its forecast.</p>
+  <div class="fc" id="fc"></div>
+</div></section>
+
+<section class="band" id="table"><div class="wrap sec">
+  <h2>All 72 brands</h2>
+  <p>Select a column heading to sort.</p>
+  <div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="method" style="background:var(--panel)"><div class="wrap sec">
+  <h2>How this was measured</h2>
+  <div class="method" id="method-body">
+    <p><b>Source.</b> Each brand's public product feed on its own website, read once on 16 December 2026 at about 12:29 IST, after checking that the site's robots.txt allows it. Marketplaces (Amazon, Flipkart, Nykaa, Myntra) and offline stores are not covered, so this describes how brands price on their own sites only.</p>
+    <p><b>List price.</b> The struck-through price the store shows next to the selling price. On Indian sites this is usually the MRP. "Below list price" means any gap. "On sale" means 10.5% or more below, so a round "10% off" counts as a markdown, not a sale. "Deep" means 40% or more below.</p>
+    <p><b>Counting.</b> Each product counts once, at the variant its page opens on (the first in stock). Free and ₹1 items and products tagged as free gifts are excluded. Each brand counts once in every summary, however large its catalogue.</p>
+    <p><b>Categories.</b> Assigned by Flittle, by what most of a brand's catalogue is: Atomberg, which mostly sells fans and appliances, is under Home & kitchen. "Established" means the brand's company was founded before 2000 and built its business in offline retail: Borosil, Campus, Duroflex, Himalaya, Jockey (Page Industries), Lakmé and Milton. Younger brands with large store networks, such as Go Colors, are counted as D2C by this rule.</p>
+    <p id="excluded"></p>
+    <p><b>Not measured.</b> Stock levels (some feeds mark stock unreliably), sales volumes, and whether a list price was ever charged. One day's reading cannot show how long a discount has run; later editions will.</p>
+  </div>
+</div></section>
+
+<section class="band" id="rival"><div class="wrap sec">
+  <h2>Don't see your brand?</h2>
+  <p>Rival Watch reads any Shopify or WooCommerce store live: prices, discounts and new launches, in seconds. <a href="/rival/">Check any store with Rival Watch</a>.</p>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>The Discount Map is a Flittle study. Corrections and questions: flittle.space. Brands named here may ask to see their figures.</p></div></footer>
+
+<script>
+{
+const D = [{"n": "4700BC", "s": "4700bc.com", "c": "Food & beverage", "g": "D2C", "p": 84, "b": 66.7, "o": 58.3, "d": 16.1, "x": 0.0, "m": 400.0}, {"n": "Aachho", "s": "aachho.com", "c": "Fashion", "g": "D2C", "p": 2066, "b": 98.5, "o": 98.5, "d": 75.0, "x": 95.5, "m": 1526.0}, {"n": "Amrutam", "s": "amrutam.co.in", "c": "Health & wellness", "g": "D2C", "p": 115, "b": 27.0, "o": 9.6, "d": 8.0, "x": 0.0, "m": 449.0}, {"n": "Atomberg", "s": "atomberg.com", "c": "Home & kitchen", "g": "D2C", "p": 57, "b": 89.5, "o": 89.5, "d": 39.9, "x": 43.9, "m": 4149.0}, {"n": "Beardo", "s": "beardo.in", "c": "Beauty & personal care", "g": "D2C", "p": 630, "b": 77.5, "o": 69.7, "d": 35.9, "x": 32.7, "m": 499.0}, {"n": "Minimalist", "s": "beminimalist.co", "c": "Beauty & personal care", "g": "D2C", "p": 83, "b": 100.0, "o": 14.5, "d": 5.0, "x": 0.0, "m": 569.0}, {"n": "Birds of Paradyes", "s": "birdsofparadyes.com", "c": "Beauty & personal care", "g": "D2C", "p": 94, "b": 52.1, "o": 40.4, "d": 24.6, "x": 0.0, "m": 592.0}, {"n": "BlissClub", "s": "blissclub.com", "c": "Fashion", "g": "D2C", "p": 250, "b": 98.8, "o": 94.0, "d": 20.7, "x": 10.0, "m": 1499.0}, {"n": "Blue Tokai", "s": "bluetokaicoffee.com", "c": "Food & beverage", "g": "D2C", "p": 192, "b": 26.6, "o": 2.6, "d": 10.0, "x": 0.0, "m": 875.0}, {"n": "boAt", "s": "boat-lifestyle.com", "c": "Electronics", "g": "D2C", "p": 1057, "b": 99.1, "o": 98.9, "d": 64.9, "x": 93.7, "m": 1599.0}, {"n": "Bombay Shaving Company", "s": "bombayshavingcompany.com", "c": "Beauty & personal care", "g": "D2C", "p": 232, "b": 21.1, "o": 18.5, "d": 45.1, "x": 12.5, "m": 424.0}, {"n": "Boult", "s": "boultaudio.com", "c": "Electronics", "g": "D2C", "p": 418, "b": 77.5, "o": 75.6, "d": 64.2, "x": 68.4, "m": 2299.0}, {"n": "Bummer", "s": "bummer.in", "c": "Fashion", "g": "D2C", "p": 210, "b": 74.3, "o": 55.2, "d": 27.9, "x": 1.9, "m": 429.0}, {"n": "Campus", "s": "campusshoes.com", "c": "Footwear & accessories", "g": "Legacy", "p": 3768, "b": 80.4, "o": 72.9, "d": 33.5, "x": 30.8, "m": 1139.0}, {"n": "Chumbak", "s": "chumbak.com", "c": "Home & kitchen", "g": "D2C", "p": 2151, "b": 58.8, "o": 55.7, "d": 30.0, "x": 20.7, "m": 1499.0}, {"n": "Creatures of Habit", "s": "creaturesofhabit.in", "c": "Fashion", "g": "D2C", "p": 629, "b": 7.0, "o": 3.2, "d": 10.0, "x": 0.0, "m": 3499.0}, {"n": "Cubelelo", "s": "cubelelo.com", "c": "Hobbies", "g": "Retailer", "p": 429, "b": 70.2, "o": 58.5, "d": 22.2, "x": 11.2, "m": 999.0}, {"n": "Pilgrim", "s": "discoverpilgrim.com", "c": "Beauty & personal care", "g": "D2C", "p": 210, "b": 17.6, "o": 17.6, "d": 30.0, "x": 7.1, "m": 595.0}, {"n": "Dot & Key", "s": "dotandkey.com", "c": "Beauty & personal care", "g": "D2C", "p": 148, "b": 2.7, "o": 2.7, "d": 25.2, "x": 0.0, "m": 550.0}, {"n": "Dr. Sheth's", "s": "drsheths.com", "c": "Beauty & personal care", "g": "D2C", "p": 133, "b": 40.6, "o": 40.6, "d": 40.0, "x": 15.0, "m": 509.0}, {"n": "Duroflex", "s": "duroflexworld.com", "c": "Sleep & mattresses", "g": "Legacy", "p": 413, "b": 100.0, "o": 84.5, "d": 25.0, "x": 10.9, "m": 45199.0}, {"n": "Epigamia", "s": "epigamia.com", "c": "Food & beverage", "g": "D2C", "p": 756, "b": 40.0, "o": 36.8, "d": 19.9, "x": 0.0, "m": 165.0}, {"n": "Foxtale", "s": "foxtale.in", "c": "Beauty & personal care", "g": "D2C", "p": 339, "b": 10.3, "o": 9.4, "d": 50.1, "x": 6.5, "m": 399.0}, {"n": "Fully Filmy", "s": "fullyfilmy.in", "c": "Fashion", "g": "D2C", "p": 1364, "b": 95.8, "o": 88.8, "d": 20.1, "x": 2.6, "m": 599.0}, {"n": "Go Colors", "s": "gocolors.com", "c": "Fashion", "g": "D2C", "p": 1872, "b": 21.4, "o": 21.4, "d": 30.0, "x": 2.1, "m": 899.0}, {"n": "Noise", "s": "gonoise.com", "c": "Electronics", "g": "D2C", "p": 945, "b": 85.1, "o": 83.7, "d": 61.1, "x": 74.0, "m": 1899.0}, {"n": "Happilo", "s": "happilo.com", "c": "Food & beverage", "g": "D2C", "p": 134, "b": 97.8, "o": 97.8, "d": 15.0, "x": 0.0, "m": 336.0}, {"n": "Heads Up For Tails", "s": "headsupfortails.com", "c": "Pets", "g": "D2C", "p": 2100, "b": 52.4, "o": 27.9, "d": 12.0, "x": 4.0, "m": 690.0}, {"n": "Himalaya", "s": "himalayawellness.in", "c": "Beauty & personal care", "g": "Legacy", "p": 440, "b": 0.0, "o": 0.0, "d": 0, "x": 0.0, "m": 210.0}, {"n": "House of Chikankari", "s": "houseofchikankari.in", "c": "Fashion", "g": "D2C", "p": 909, "b": 92.6, "o": 82.7, "d": 29.9, "x": 27.1, "m": 2080.0}, {"n": "SUGAR Cosmetics", "s": "in.sugarcosmetics.com", "c": "Beauty & personal care", "g": "D2C", "p": 312, "b": 53.8, "o": 39.4, "d": 20.8, "x": 12.2, "m": 499.0}, {"n": "Jockey", "s": "jockey.in", "c": "Fashion", "g": "Legacy", "p": 3778, "b": 10.6, "o": 0.2, "d": 4.4, "x": 0.0, "m": 679.0}, {"n": "Just Herbs", "s": "justherbs.in", "c": "Beauty & personal care", "g": "D2C", "p": 1106, "b": 45.0, "o": 36.1, "d": 33.6, "x": 21.1, "m": 421.0}, {"n": "KNYA", "s": "knyamed.com", "c": "Fashion", "g": "D2C", "p": 422, "b": 2.4, "o": 1.2, "d": 11.2, "x": 0.0, "m": 1199.0}, {"n": "Lakmé", "s": "lakmeindia.com", "c": "Beauty & personal care", "g": "Legacy", "p": 295, "b": 97.3, "o": 0.0, "d": 5.0, "x": 0.0, "m": 569.0}, {"n": "mCaffeine", "s": "mcaffeine.com", "c": "Beauty & personal care", "g": "D2C", "p": 159, "b": 23.9, "o": 23.9, "d": 25.0, "x": 2.5, "m": 499.0}, {"n": "Milton", "s": "milton.in", "c": "Home & kitchen", "g": "Legacy", "p": 1407, "b": 61.2, "o": 55.1, "d": 17.6, "x": 4.3, "m": 439.0}, {"n": "Mokobara", "s": "mokobara.com", "c": "Footwear & accessories", "g": "D2C", "p": 126, "b": 98.4, "o": 96.0, "d": 40.0, "x": 50.8, "m": 6399.0}, {"n": "Bombae", "s": "mybombae.in", "c": "Beauty & personal care", "g": "D2C", "p": 149, "b": 22.1, "o": 20.8, "d": 38.9, "x": 10.1, "m": 399.0}, {"n": "Borosil", "s": "myborosil.com", "c": "Home & kitchen", "g": "Legacy", "p": 3034, "b": 92.0, "o": 90.0, "d": 22.2, "x": 13.3, "m": 700.0}, {"n": "Sleepyhead", "s": "mysleepyhead.com", "c": "Sleep & mattresses", "g": "D2C", "p": 311, "b": 100.0, "o": 96.1, "d": 23.6, "x": 4.2, "m": 15999.0}, {"n": "Neeman's", "s": "neemans.com", "c": "Footwear & accessories", "g": "D2C", "p": 696, "b": 94.7, "o": 89.7, "d": 37.9, "x": 45.7, "m": 1999.0}, {"n": "Open Secret", "s": "opensecret.in", "c": "Food & beverage", "g": "D2C", "p": 108, "b": 57.4, "o": 49.1, "d": 20.8, "x": 12.0, "m": 674.0}, {"n": "OZiva", "s": "oziva.in", "c": "Health & wellness", "g": "D2C", "p": 327, "b": 30.6, "o": 23.5, "d": 26.1, "x": 8.0, "m": 879.0}, {"n": "Pant Project", "s": "pantproject.com", "c": "Fashion", "g": "D2C", "p": 927, "b": 31.1, "o": 30.9, "d": 54.4, "x": 27.8, "m": 3990.0}, {"n": "Pee Safe", "s": "peesafe.com", "c": "Beauty & personal care", "g": "D2C", "p": 355, "b": 15.8, "o": 13.5, "d": 30.0, "x": 0.3, "m": 327.0}, {"n": "Plum", "s": "plumgoodness.com", "c": "Beauty & personal care", "g": "D2C", "p": 401, "b": 11.2, "o": 2.2, "d": 5.2, "x": 2.2, "m": 575.0}, {"n": "Portronics", "s": "portronics.com", "c": "Electronics", "g": "D2C", "p": 793, "b": 100.0, "o": 98.7, "d": 50.0, "x": 75.4, "m": 949.0}, {"n": "Power Gummies", "s": "powergummies.com", "c": "Health & wellness", "g": "D2C", "p": 20, "b": 0.0, "o": 0.0, "d": 0, "x": 0.0, "m": 849.0}, {"n": "Rage Coffee", "s": "ragecoffee.com", "c": "Food & beverage", "g": "D2C", "p": 40, "b": 42.5, "o": 40.0, "d": 30.0, "x": 12.5, "m": 450.0}, {"n": "R for Rabbit", "s": "rforrabbit.com", "c": "Kids & baby", "g": "D2C", "p": 1174, "b": 98.6, "o": 76.1, "d": 20.6, "x": 1.3, "m": 1345.0}, {"n": "Setu", "s": "setu.in", "c": "Health & wellness", "g": "D2C", "p": 38, "b": 68.4, "o": 63.2, "d": 23.3, "x": 2.6, "m": 847.0}, {"n": "Sleepycat", "s": "sleepycat.in", "c": "Sleep & mattresses", "g": "D2C", "p": 94, "b": 100.0, "o": 61.7, "d": 14.4, "x": 6.4, "m": 1949.0}, {"n": "Sleepy Owl", "s": "sleepyowl.co", "c": "Food & beverage", "g": "D2C", "p": 69, "b": 97.1, "o": 66.7, "d": 16.8, "x": 15.9, "m": 750.0}, {"n": "Slurrp Farm", "s": "slurrpfarm.com", "c": "Food & beverage", "g": "D2C", "p": 131, "b": 66.4, "o": 48.1, "d": 20.0, "x": 1.5, "m": 264.0}, {"n": "Subko", "s": "subko.coffee", "c": "Food & beverage", "g": "D2C", "p": 55, "b": 0.0, "o": 0.0, "d": 0, "x": 0.0, "m": 595.0}, {"n": "SuperBottoms", "s": "superbottoms.com", "c": "Kids & baby", "g": "D2C", "p": 780, "b": 91.7, "o": 75.9, "d": 27.7, "x": 28.1, "m": 566.0}, {"n": "Swiss Beauty", "s": "swissbeauty.in", "c": "Beauty & personal care", "g": "D2C", "p": 460, "b": 32.2, "o": 31.3, "d": 25.0, "x": 2.6, "m": 399.0}, {"n": "The Man Company", "s": "themancompany.com", "c": "Beauty & personal care", "g": "D2C", "p": 730, "b": 60.8, "o": 52.0, "d": 40.0, "x": 30.6, "m": 499.0}, {"n": "The Mom's Co.", "s": "themomsco.com", "c": "Kids & baby", "g": "D2C", "p": 28, "b": 96.4, "o": 96.4, "d": 28.8, "x": 28.6, "m": 492.0}, {"n": "The Sleep Company", "s": "thesleepcompany.in", "c": "Sleep & mattresses", "g": "D2C", "p": 88, "b": 100.0, "o": 100.0, "d": 37.0, "x": 40.9, "m": 19794.0}, {"n": "Third Wave Coffee", "s": "thirdwavecoffeeroasters.com", "c": "Food & beverage", "g": "D2C", "p": 28, "b": 57.1, "o": 3.6, "d": 10.0, "x": 0.0, "m": 665.0}, {"n": "Traya", "s": "traya.health", "c": "Health & wellness", "g": "D2C", "p": 52, "b": 0.0, "o": 0.0, "d": 0, "x": 0.0, "m": 525.0}, {"n": "True Elements", "s": "true-elements.com", "c": "Food & beverage", "g": "D2C", "p": 92, "b": 3.3, "o": 3.3, "d": 20.0, "x": 0.0, "m": 350.0}, {"n": "Two Brothers Organic Farms", "s": "twobrothersindiashop.com", "c": "Food & beverage", "g": "D2C", "p": 109, "b": 0.9, "o": 0.9, "d": 17.6, "x": 0.0, "m": 525.0}, {"n": "Ugaoo", "s": "ugaoo.com", "c": "Plants & garden", "g": "D2C", "p": 1175, "b": 73.9, "o": 71.6, "d": 31.7, "x": 18.4, "m": 495.0}, {"n": "Urban Monkey", "s": "urbanmonkey.com", "c": "Fashion", "g": "D2C", "p": 902, "b": 15.3, "o": 15.3, "d": 40.1, "x": 8.8, "m": 1350.0}, {"n": "VAHDAM", "s": "vahdam.com", "c": "Food & beverage", "g": "D2C", "p": 184, "b": 81.0, "o": 63.0, "d": 20.0, "x": 15.8, "m": 20.0}, {"n": "Wellbeing Nutrition", "s": "wellbeingnutrition.com", "c": "Health & wellness", "g": "D2C", "p": 148, "b": 76.3, "o": 75.7, "d": 20.0, "x": 1.4, "m": 878.0}, {"n": "Wonderchef", "s": "wonderchef.com", "c": "Home & kitchen", "g": "D2C", "p": 1142, "b": 93.3, "o": 92.4, "d": 52.3, "x": 78.4, "m": 1354.0}, {"n": "XYXX", "s": "xyxxcrew.com", "c": "Fashion", "g": "D2C", "p": 762, "b": 87.0, "o": 73.9, "d": 25.0, "x": 21.4, "m": 899.0}, {"n": "Yoga Bar", "s": "yogabars.in", "c": "Food & beverage", "g": "D2C", "p": 58, "b": 82.8, "o": 75.9, "d": 23.8, "x": 10.3, "m": 394.0}];
+const META = {"day": "2026-12-16", "time_ist": "12:29 IST", "partial": ["DeoDap", "House of Rare", "Kushal's", "Libas", "Mulmul", "Nestasia", "Nurserylive", "Okhai", "Snitch", "Supertails", "Westside", "iTokri"], "not_read": ["bombayshirtcompany.com", "bonkerscorner.com", "buywow.in", "clinikally.com", "damensch.com", "fablestreet.com", "giva.co", "kapiva.in", "koskii.com", "letstryfoods.com", "moxiebeauty.in", "plixlife.com", "thewholetruthfoods.com", "vaaree.com"], "blocked_today": ["mydesignation.com", "suta.in"], "listed": 100};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = v => Math.round(v) + '%';
+const med = xs => { const s = [...xs].sort((a, b) => a - b), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; };
+const N = D.length;
+
+// Key figures
+const half = D.filter(r => r.o >= 50).length;
+const deep = D.filter(r => r.x >= 50).sort((a, b) => b.x - a.x);
+const little = D.filter(r => r.b >= 80 && r.d < 10).sort((a, b) => b.b - a.b);
+const full = D.filter(r => r.b <= 5).sort((a, b) => a.b - b.b || a.n.localeCompare(b.n));
+document.getElementById('kpis').innerHTML = [
+  [half + ' of ' + N, 'brands had at least half their catalogue on sale', true],
+  [pct(med(D.map(r => r.o))), 'of the typical brand’s catalogue was on sale'],
+  [deep.length, 'brands had half their catalogue 40% or more below list price'],
+  [full.length, 'brands had almost nothing below list price'],
+].map(([v, l, hot]) => `<div class="kpi${hot ? ' hot' : ''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+
+// Distribution
+const bins = [['Under 5%', 0, 5], ['5% to 25%', 5, 25], ['25% to 50%', 25, 50], ['50% to 75%', 50, 75], ['75% or more', 75, 101]];
+const cnt = bins.map(([l, lo, hi]) => [l, D.filter(r => r.o >= lo && r.o < hi).length, lo >= 50]);
+const top = Math.max(...cnt.map(c => c[1]));
+document.getElementById('dist').innerHTML = '<p class="note">Brands by share of catalogue on sale (10.5% or more below list price)</p>' +
+  cnt.map(([l, c, hot]) => `<div class="bar${hot ? ' hot' : ''}"><span>${esc(l)}</span><div style="width:${(c / top * 100).toFixed(1)}%"></div><b>${c}</b></div>`).join('');
+const over75 = D.filter(r => r.o >= 75).length;
+document.getElementById('normal-text').textContent =
+  `On a Wednesday in mid-December, ${over75} of the ${N} brands had three-quarters or more of their catalogue on sale. ` +
+  `For these brands, most products were selling below the struck-through price on the day. Whether that holds through the year is what later readings will show.`;
+
+// Three ways
+const li = (rows, f) => rows.map(r => `<li>${esc(r.n)}<span>${esc(f(r))}</span></li>`).join('');
+document.getElementById('ways').innerHTML = [
+  ['Deep and broad', `Half or more of the catalogue at 40% or more below list price on the day.`, li(deep, r => pct(r.x) + ' at 40%+ off')],
+  ['Small and broad', `Nearly everything below list price, but typically by only a few per cent.`, li(little, r => pct(r.b) + ' below, typical cut ' + pct(r.d))],
+  ['Full price', `5% of the catalogue or less below list price on the day.`, li(full, r => pct(r.b) + ' below')],
+].map(([h, p, l]) => `<div class="way"><h3>${esc(h)}</h3><p>${esc(p)}</p><ul>${l}</ul></div>`).join('');
+
+// Category strip
+const cats = [...new Set(D.map(r => r.c))].map(c => ({ c, rows: D.filter(r => r.c === c) }))
+  .map(o => ({ ...o, m: med(o.rows.map(r => r.o)) })).sort((a, b) => b.m - a.m);
+const big = cats.filter(o => o.rows.length >= 3), solo = cats.filter(o => o.rows.length < 3);
+document.getElementById('strip').innerHTML = big.map(({ c, rows, m }) =>
+  `<div class="srow"><span>${esc(c)}<small>${rows.length} brand${rows.length > 1 ? 's' : ''} · median ${pct(m)}</small></span><div class="track"><div class="med" style="left:${m}%"></div>` +
+  rows.map(r => `<div class="dot${r.g === 'Legacy' ? ' leg' : ''}" data-i="${D.indexOf(r)}" style="left:${r.o}%"></div>`).join('') + '</div></div>').join('');
+
+document.getElementById('solo').textContent = solo.length ? `Not shown: categories with fewer than 3 brands (${solo.map(o => o.c + ': ' + o.rows.map(r => r.n).join(' and ')).join('; ')}). They are in the map and the table.` : '';
+
+// Forecasts (probabilities are Flittle's judgement, set on 16 Dec 2026)
+const fash = D.filter(r => r.c === 'Fashion');
+const get = n => D.find(r => r.n === n);
+const F = [
+  [`The typical fashion brand will have more of its catalogue on sale than today.`, `Median across ${fash.length} fashion brands, today ${pct(med(fash.map(r => r.o)))}.`, 75],
+  [`At least 55% of the brands we can read will have half or more of their catalogue on sale.`, `Today ${pct(half / N * 100)} (${half} of ${N}).`, 50],
+  [`boAt will still have 90% or more of its catalogue on sale.`, `Today ${pct(get('boAt').o)}.`, 90],
+  [`Himalaya will still have nothing below list price.`, `Today ${pct(get('Himalaya').b)} below list.`, 85],
+];
+document.getElementById('fc').innerHTML = F.map(([s, t, p]) => `<div class="f"><p>${esc(s)}<small>${esc(t)}</small></p><b>${p}%</b></div>`).join('') +
+  '<p class="note" style="padding-top:12px">The percentage is our probability that the statement is true on 10 January 2027.</p>';
+
+// Exclusions
+document.getElementById('excluded').innerHTML = `<b>Who is missing.</b> We started from a list of ${META.listed} well-known Indian consumer brands. ` +
+  `${esc(META.not_read.length)} could not be read (no public product feed, a feed disallowed by robots.txt, or a dead address), and ${esc(META.blocked_today.length)} disallowed reading on the day. ` +
+  `${esc(META.partial.length)} have catalogues over 5,000 products that we read only in part, so they are left out rather than shown on a biased sample: ${esc(META.partial.join(', '))}.`;
+
+// Table
+const cols = [['n', 'Brand'], ['c', 'Category'], ['p', 'Products'], ['b', 'Below list'], ['o', 'On sale'], ['d', 'Typical cut'], ['x', '40%+ off']];
+let sortKey = 'o', dir = -1;
+const thead = document.querySelector('#tbl thead'), tbody = document.querySelector('#tbl tbody');
+function table() {
+  thead.innerHTML = '<tr>' + cols.map(([k, l]) => `<th><button type="button" id="sort-${k}" data-k="${k}"${k === sortKey ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}>${esc(l)}${k === sortKey ? (dir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('') + '</tr>';
+  const rows = [...D].sort((a, b) => (typeof a[sortKey] === 'string' ? a[sortKey].localeCompare(b[sortKey]) : a[sortKey] - b[sortKey]) * dir);
+  tbody.innerHTML = rows.map(r => `<tr><td>${esc(r.n)}${r.g === 'Legacy' ? ' <span style="color:var(--ink3);font-weight:400">(est.)</span>' : ''}</td><td>${esc(r.c)}</td><td>${r.p.toLocaleString('en-IN')}</td><td>${pct(r.b)}</td><td>${pct(r.o)}</td><td>${r.d ? pct(r.d) : '–'}</td><td>${pct(r.x)}</td></tr>`).join('');
+}
+thead.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (k === sortKey) dir = -dir; else { sortKey = k; dir = (k === 'n' || k === 'c') ? 1 : -1; } table(); });
+table();
+
+// Scatter
+const svg = document.getElementById('sc'), plot = document.getElementById('plot'), tip = document.getElementById('tip');
+const q = document.getElementById('q'), catBox = document.getElementById('cats');
+let cat = 'All', pts = [];
+const catNames = ['All', ...cats.map(o => o.c)];
+catBox.innerHTML = catNames.map((c, i) => `<button type="button" class="chip" id="cat-${i}" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+catBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; for (const x of catBox.children) x.setAttribute('aria-pressed', x.dataset.c === cat); draw(); });
+q.addEventListener('input', draw);
+const LABELS = { 'boAt': [-8, -12, 'end'], 'Aachho': [-8, -12, 'end'], 'Portronics': [-10, 18, 'end'], 'The Sleep Company': [-10, 4, 'end'], 'Minimalist': [-10, -10, 'end'] };
+const NARROW_SKIP = new Set(['The Sleep Company', 'Portronics']);
+function draw() {
+  const W = svg.clientWidth || plot.clientWidth, narrow = W < 560, H = Math.round(narrow ? Math.max(380, W * 1.05) : Math.min(560, Math.max(320, W * 0.62)));
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  const m = { l: 44, r: 14, t: 14, b: 44 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const X = v => m.l + v / 100 * iw, Y = v => m.t + ih - v / 80 * ih;
+  const term = q.value.trim().toLowerCase();
+  const on = r => (cat === 'All' || r.c === cat) && (!term || r.n.toLowerCase().includes(term));
+  let s = '';
+  // zones
+  s += `<rect x="${X(60)}" y="${Y(80)}" width="${X(100) - X(60)}" height="${Y(40) - Y(80)}" fill="rgba(255,61,90,.07)"/>`;
+  s += `<rect x="${X(80)}" y="${Y(10)}" width="${X(100) - X(80)}" height="${Y(0) - Y(10)}" fill="rgba(143,216,255,.08)"/>`;
+  s += `<rect x="${X(0)}" y="${Y(80)}" width="${X(6) - X(0)}" height="${ih}" fill="rgba(236,240,255,.05)"/>`;
+  s += `<text x="${X(61)}" y="${Y(80) + 18}" fill="var(--ink2)">Deep and broad</text>`;
+  if (!narrow) s += `<text x="${X(81)}" y="${Y(10) - 6}" fill="var(--ink2)">Small and broad</text>`;
+  s += `<text x="${X(7)}" y="${Y(80) + 18}" fill="var(--ink2)">Full price</text>`;
+  // grid
+  for (const v of [0, 20, 40, 60, 80]) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" fill="var(--ink3)">${v}%</text>`;
+  for (const v of [0, 25, 50, 75, 100]) s += `<text x="${X(v)}" y="${H - m.b + 20}" text-anchor="${v === 0 ? 'start' : v === 100 ? 'end' : 'middle'}" fill="var(--ink3)">${v}%</text>`;
+  s += `<text x="${W - m.r}" y="${H - 6}" text-anchor="end" fill="var(--ink2)">Share of catalogue below list price →</text>`;
+  s += `<text transform="translate(12,${m.t + ih / 2}) rotate(-90)" text-anchor="middle" fill="var(--ink2)">Typical cut on discounted products</text>`;
+  pts = D.map((r, i) => ({ r, i, x: X(r.b), y: Y(Math.min(r.d, 80)), on: on(r) }));
+  const hi = term || cat !== 'All';
+  for (const p of pts.filter(p => !p.on)) s += `<circle cx="${p.x}" cy="${p.y}" r="5" fill="var(--ink3)" opacity=".35"/>`;
+  for (const p of pts.filter(p => p.on)) s += `<circle cx="${p.x}" cy="${p.y}" r="${hi ? 7 : 5.5}" fill="${hi ? 'var(--ember)' : 'var(--glow)'}" stroke="var(--panel)" stroke-width="2"/>`;
+  const lab = hi ? pts.filter(p => p.on).slice(0, 12).map(p => [p, [8, 4, 'start']]) : pts.filter(p => LABELS[p.r.n] && !(narrow && NARROW_SKIP.has(p.r.n))).map(p => [p, LABELS[p.r.n]]);
+  for (const [p, [dx, dy, a]] of lab) {
+    let anchor = a, ddx = dx;
+    if (hi && p.x > W * 0.75) { anchor = 'end'; ddx = -8; }
+    s += `<text x="${p.x + ddx}" y="${p.y + dy}" text-anchor="${anchor}" fill="var(--ink)" font-weight="600">${esc(p.r.n === 'Minimalist' && !hi ? 'Minimalist, Lakmé' : p.r.n)}</text>`;
+  }
+  if (!hi) { const z = full.length; s += `<text x="${X(0) + 10}" y="${Y(0) - 10}" fill="var(--ink)" font-weight="600">${narrow ? z + ' at full price' : z + ' brands incl. Himalaya, Traya'}</text>`; }
+  svg.innerHTML = s;
+}
+function showTip(r, x, y) {
+  tip.innerHTML = `<b>${esc(r.n)}</b>${esc(r.c)}${r.g === 'Legacy' ? ' · established' : ''}<br><i>${pct(r.b)}</i> below list price · <i>${pct(r.o)}</i> on sale<br>Typical cut <i>${r.d ? pct(r.d) : '–'}</i> · <i>${pct(r.x)}</i> at 40%+ off<br>${r.p.toLocaleString('en-IN')} products read`;
+  const box = tip.offsetParent.getBoundingClientRect();
+  let lx = x - box.left + 14, ly = y - box.top + 14;
+  if (lx + 240 > box.width) lx = x - box.left - 244;
+  if (lx < 0) lx = 4;
+  tip.style.left = lx + 'px'; tip.style.top = ly + 'px'; tip.style.opacity = 1;
+}
+const hide = () => { tip.style.opacity = 0; };
+function nearest(e) {
+  const b = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, k = vb.width / b.width;
+  const mx = (e.clientX - b.left) * k, my = (e.clientY - b.top) * k;
+  let best = null, bd = 18 * k;
+  for (const p of pts) { if (!p.on && (q.value || cat !== 'All')) continue; const d = Math.hypot(p.x - mx, p.y - my); if (d < bd) { bd = d; best = p; } }
+  return best;
+}
+svg.addEventListener('pointermove', e => { const p = nearest(e); p ? showTip(p.r, e.clientX, e.clientY) : hide(); });
+svg.addEventListener('pointerleave', hide);
+document.getElementById('strip').addEventListener('pointerover', e => { const d = e.target.closest('.dot'); if (d) showStrip(d); });
+document.getElementById('strip').addEventListener('pointerout', e => { if (e.target.closest('.dot')) stripTip.style.opacity = 0; });
+const stripTip = tip.cloneNode(); document.querySelector('.stripbox').style.position = 'relative'; document.querySelector('.stripbox').appendChild(stripTip);
+function showStrip(d) {
+  const r = D[+d.dataset.i], b = d.getBoundingClientRect(), box = stripTip.offsetParent.getBoundingClientRect();
+  stripTip.innerHTML = `<b>${esc(r.n)}</b>${pct(r.o)} of catalogue on sale${r.g === 'Legacy' ? ' · established' : ''}`;
+  let lx = b.left - box.left + 16; if (lx + 240 > box.width) lx = b.left - box.left - 244; if (lx < 0) lx = 4;
+  stripTip.style.left = lx + 'px'; stripTip.style.top = (b.top - box.top + 16) + 'px'; stripTip.style.opacity = 1;
+}
+const ro = new ResizeObserver(draw); ro.observe(plot);
+draw();
+}
+</script>
+</body>
+</html>
